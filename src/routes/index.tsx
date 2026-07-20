@@ -1,24 +1,184 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Star, Users, Calendar, Palette } from "lucide-react";
+import hero from "@/assets/hero.jpg";
+import about from "@/assets/about.jpg";
+import parade from "@/assets/parade.jpg";
+import leader from "@/assets/leader.jpg";
+import g3 from "@/assets/g3.jpg";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { CountUp } from "@/components/site/CountUp";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Seagull Band — Coastal Majesty at Carnival Calabar" },
+      { name: "description", content: "Seagull Band brings Coastal Majesty to Carnival Calabar. Established 2009. 190+ members. Led by Senator Florence Ita-Giwa." },
+      { property: "og:title", content: "Seagull Band — Coastal Majesty" },
+      { property: "og:description", content: "One of the leading bands of Carnival Calabar. Coastal Majesty in red and gold." },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const stats = [
+  { icon: Users, value: 190, suffix: "+", label: "Members" },
+  { icon: Calendar, value: 2009, suffix: "", label: "Established" },
+  { icon: Star, value: 4.7, suffix: "", label: "Rating", decimal: true },
+  { icon: Palette, value: 0, suffix: "", label: "Official Colour", static: "Red" },
+];
+
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="bg-background">
+      <Nav />
+
+      {/* HERO */}
+      <section className="relative h-screen min-h-[720px] w-full overflow-hidden">
+        <img src={hero} alt="Seagull Band performers" className="absolute inset-0 h-full w-full object-cover ken-burns" width={1920} height={1200} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(20,10,10,0.55) 0%, rgba(20,10,10,0.3) 40%, rgba(20,10,10,0.85) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 70% 40%, transparent 30%, rgba(20,10,10,0.5) 80%)" }} />
+
+        <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-24 md:px-16 md:pb-32">
+          <div className="mx-auto w-full max-w-7xl reveal">
+            <div className="flex items-center gap-4 text-gold">
+              <span className="h-px w-16 bg-gold" />
+              <span className="eyebrow !text-gold">Carnival Calabar · Est. 2009</span>
+            </div>
+            <h1 className="mt-6 font-display text-[clamp(3rem,10vw,9.5rem)] leading-[0.85] text-ivory text-balance">
+              Coastal <br />
+              <em className="not-italic text-gold-shimmer">Majesty.</em>
+            </h1>
+            <div className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-8">
+              <p className="max-w-xl text-lg md:text-xl text-ivory/85 leading-relaxed">
+                Where the rhythm of the sea meets the fire of Carnival. Seagull Band — 190 souls dressed in crimson and gold, telling the story of Cross River State.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/about"
+                  className="group inline-flex items-center gap-3 rounded-full bg-carnival px-7 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-crimson"
+                >
+                  Discover the story
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/performances"
+                  className="inline-flex items-center gap-3 rounded-full border border-ivory/40 px-7 py-4 text-sm font-medium tracking-wide text-ivory backdrop-blur transition hover:bg-ivory/10"
+                >
+                  Watch performances
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/60 text-[10px] tracking-[0.4em] uppercase">
+          Scroll
+          <span className="mt-3 block h-8 w-px bg-ivory/40 animate-pulse" />
+        </div>
+      </section>
+
+      {/* STATS */}
+      <section className="border-b border-border/60 bg-ivory">
+        <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-border/60">
+          {stats.map((s, i) => (
+            <div key={i} className="p-8 md:p-12 group">
+              <s.icon className="h-5 w-5 text-carnival" />
+              <div className="mt-6 font-display text-5xl md:text-6xl text-crimson">
+                {s.static ? s.static : s.decimal ? (
+                  <span>4.<CountUp end={7} /></span>
+                ) : (
+                  <CountUp end={s.value} suffix={s.suffix} />
+                )}
+              </div>
+              <div className="mt-3 eyebrow">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROLOGUE */}
+      <section className="mx-auto max-w-7xl px-6 py-24 md:py-40">
+        <div className="grid gap-16 md:grid-cols-12 md:gap-24 items-center">
+          <div className="md:col-span-5">
+            <div className="eyebrow">Chapter I · Prologue</div>
+            <h2 className="mt-5 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+              A band born of the coast, crowned in crimson.
+            </h2>
+          </div>
+          <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg leading-relaxed text-foreground/80">
+            <p className="first-letter:font-display first-letter:text-6xl first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-carnival first-letter:leading-none">
+              Established in 2009, Seagull Band has become one of Carnival Calabar's most respected bands. Inspired by the theme <em className="text-carnival not-italic">Coastal Majesty</em>, we are known for spectacular red costumes, elaborate cultural displays, graceful choreography and vibrant storytelling.
+            </p>
+            <p>
+              With over 190 members, we continue to push the boundaries of carnival artistry while celebrating the cultural heritage of Cross River State.
+            </p>
+            <Link to="/about" className="inline-flex items-center gap-2 text-carnival hover:text-crimson font-medium">
+              Read the full story <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* IMAGE STRIP */}
+      <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
+        <img src={parade} alt="Carnival parade" loading="lazy" className="absolute inset-0 h-full w-full object-cover" width={1600} height={1000} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(20,10,10,0.7) 0%, transparent 50%, rgba(20,10,10,0.6) 100%)" }} />
+        <div className="relative z-10 h-full flex items-center px-6 md:px-16">
+          <div className="max-w-2xl">
+            <div className="eyebrow !text-gold">On the streets of Calabar</div>
+            <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-tight text-balance">
+              Africa's Biggest Street Party — and we bring the tide.
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      {/* LEADERSHIP TEASER */}
+      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+        <div className="grid gap-12 md:grid-cols-12 items-center">
+          <div className="md:col-span-5 relative">
+            <div className="absolute -inset-4 rounded-sm bg-gradient-to-br from-gold/30 to-carnival/20 blur-2xl" />
+            <img src={leader} alt="Senator Florence Ita-Giwa" loading="lazy" width={1200} height={1500} className="relative w-full aspect-[4/5] object-cover rounded-sm shadow-elegant" style={{ boxShadow: "var(--shadow-elegant)" }} />
+          </div>
+          <div className="md:col-span-6 md:col-start-7">
+            <div className="eyebrow">Leadership</div>
+            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+              Senator Florence Ita-Giwa.
+            </h2>
+            <div className="mt-4 gold-line w-24" />
+            <p className="mt-6 text-lg leading-relaxed text-foreground/80">
+              Under her stewardship, Seagull Band has grown into a symbol of grace, power and cultural pride — carrying the coastal spirit of Cross River State to the world stage.
+            </p>
+            <Link to="/leadership" className="mt-8 inline-flex items-center gap-3 rounded-full border border-crimson/30 px-6 py-3 text-sm font-medium text-crimson hover:bg-crimson hover:text-ivory transition">
+              Meet the leadership <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative overflow-hidden">
+        <img src={g3} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-crimson/85 mix-blend-multiply" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, var(--crimson) 0%, transparent 60%)" }} />
+        <div className="relative mx-auto max-w-5xl px-6 py-28 md:py-40 text-center">
+          <div className="eyebrow !text-gold">Join the tide</div>
+          <h2 className="mt-6 font-display text-5xl md:text-7xl text-ivory leading-[1] text-balance">
+            Come feel the coastal pulse of Carnival Calabar.
+          </h2>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link to="/gallery" className="inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition">
+              View the gallery <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/contact" className="inline-flex items-center gap-3 rounded-full border border-ivory/50 px-8 py-4 text-sm font-medium text-ivory hover:bg-ivory/10 transition">
+              Get in touch
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }

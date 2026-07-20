@@ -1,0 +1,72 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell, PageHeader } from "@/components/site/PageShell";
+import { CountUp } from "@/components/site/CountUp";
+import about from "@/assets/about.jpg";
+import g3 from "@/assets/g3.jpg";
+import { Users, Calendar, Star, Palette } from "lucide-react";
+
+export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "About — Seagull Band" },
+      { name: "description", content: "Established 2009. 190+ members. The story of Seagull Band and its Coastal Majesty theme at Carnival Calabar." },
+      { property: "og:title", content: "About Seagull Band" },
+      { property: "og:description", content: "The story of Coastal Majesty — one of the leading bands of Carnival Calabar." },
+    ],
+  }),
+  component: About,
+});
+
+function About() {
+  return (
+    <PageShell>
+      <PageHeader
+        eyebrow="About the band"
+        title="The song of the sea, in crimson and gold."
+        intro="Established in 2009, Seagull Band has become one of Carnival Calabar's most respected bands — celebrated for spectacular red costumes, elaborate cultural displays, graceful choreography and vibrant storytelling."
+        image={g3}
+      />
+
+      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+        <div className="grid gap-16 md:grid-cols-12 items-start">
+          <div className="md:col-span-5">
+            <img src={about} alt="Detail of a Seagull costume" loading="lazy" width={1200} height={1500} className="w-full aspect-[4/5] object-cover rounded-sm" />
+          </div>
+          <div className="md:col-span-6 md:col-start-7 space-y-6 text-lg leading-relaxed text-foreground/80">
+            <div className="eyebrow">Our essence</div>
+            <h2 className="font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
+              Inspired by the coast. Devoted to the culture.
+            </h2>
+            <p>
+              Inspired by the theme <em className="not-italic text-carnival">Coastal Majesty</em>, the band brings the movement of the ocean, the light of the sun on water, and the pride of Cross River State into every step, every colour, every crown.
+            </p>
+            <p>
+              With over 190 members, Seagull continues to push the boundaries of carnival artistry — a living, moving portrait of grace and power.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-crimson text-ivory">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+          <div className="eyebrow !text-gold">By the numbers</div>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl text-ivory">A legacy in figures.</h2>
+          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { icon: Users, top: <><CountUp end={190} />+</>, label: "Members" },
+              { icon: Calendar, top: <CountUp end={2009} />, label: "Established" },
+              { icon: Star, top: <>4.<CountUp end={7} /></>, label: "Rating" },
+              { icon: Palette, top: "Red", label: "Official Colour" },
+            ].map((s, i) => (
+              <div key={i} className="border-l border-gold/40 pl-6">
+                <s.icon className="h-5 w-5 text-gold" />
+                <div className="mt-4 font-display text-5xl md:text-6xl text-ivory">{s.top}</div>
+                <div className="mt-2 eyebrow !text-gold">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </PageShell>
+  );
+}
