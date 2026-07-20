@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { CountUp } from "@/components/site/CountUp";
-import about from "@/assets/about.jpg";
-import g3 from "@/assets/g3.jpg";
+import { img } from "@/assets/images";
+const { about, g3 } = img;
 import { Users, Calendar, Star, Palette } from "lucide-react";
 
 export const Route = createFileRoute("/about")({

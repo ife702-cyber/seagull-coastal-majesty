@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
-import leader from "@/assets/leader.jpg";
+import { img } from "@/assets/images";
+const leader = img.leader;
 import { Quote } from "lucide-react";
 
 export const Route = createFileRoute("/leadership")({

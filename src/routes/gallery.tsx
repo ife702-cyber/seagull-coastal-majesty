@@ -2,15 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { X } from "lucide-react";
-import hero from "@/assets/hero.jpg";
-import about from "@/assets/about.jpg";
-import parade from "@/assets/parade.jpg";
-import g1 from "@/assets/g1.jpg";
-import g2 from "@/assets/g2.jpg";
-import g3 from "@/assets/g3.jpg";
-import g4 from "@/assets/g4.jpg";
-import history from "@/assets/history.jpg";
-import awardsImg from "@/assets/awards.jpg";
+import { img } from "@/assets/images";
+const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg } = img;
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({

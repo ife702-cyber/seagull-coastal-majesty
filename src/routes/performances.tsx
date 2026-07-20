@@ -1,10 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
-import parade from "@/assets/parade.jpg";
-import g1 from "@/assets/g1.jpg";
-import g3 from "@/assets/g3.jpg";
-import g4 from "@/assets/g4.jpg";
-import hero from "@/assets/hero.jpg";
+import { img } from "@/assets/images";
+const { parade, g1, g3, g4, hero } = img;
 import { Play } from "lucide-react";
 
 export const Route = createFileRoute("/performances")({
