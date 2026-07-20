@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
-import g2 from "@/assets/g2.jpg";
+import { img } from "@/assets/images";
+const g2 = img.g2;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
