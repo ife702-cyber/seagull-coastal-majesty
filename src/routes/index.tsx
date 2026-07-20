@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Star, Users, Calendar, Palette } from "lucide-react";
-import hero from "@/assets/hero.jpg";
+import heroAsset from "@/assets/hero-seagull.jpg.asset.json";
+const hero = heroAsset.url;
 import about from "@/assets/about.jpg";
 import parade from "@/assets/parade.jpg";
 import leader from "@/assets/leader.jpg";
