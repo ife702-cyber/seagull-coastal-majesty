@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
-import awardsImg from "@/assets/awards.jpg";
+import { img } from "@/assets/images";
+const awardsImg = img.awards;
 import { Trophy } from "lucide-react";
 
 export const Route = createFileRoute("/awards")({
