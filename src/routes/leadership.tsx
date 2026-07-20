@@ -50,9 +50,9 @@ function Leadership() {
             <img
               src={leader}
               alt="Senator Florence Ita-Giwa"
-              width={1200}
-              height={1500}
-              className="relative w-full max-w-md mx-auto aspect-[4/5] object-cover rounded-sm"
+              width={420}
+              height={729}
+              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[center_20%] rounded-sm"
               style={{ boxShadow: "var(--shadow-elegant)" }}
             />
             <div className="absolute -bottom-6 left-6 md:left-16 bg-crimson text-ivory px-6 py-4 rounded-sm">
