@@ -53,7 +53,7 @@ function About() {
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-ivory">A legacy in figures.</h2>
           <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { icon: Users, top: <><CountUp end={190} />+</>, label: "Members" },
+              { icon: Users, top: <><CountUp end={500} />+</>, label: "Active Members" },
               { icon: Calendar, top: <CountUp end={2009} />, label: "Established" },
               { icon: Star, top: <>4.<CountUp end={7} /></>, label: "Rating" },
               { icon: Palette, top: "Red", label: "Official Colour" },
