@@ -22,8 +22,8 @@ function About() {
     <PageShell>
       <PageHeader
         eyebrow="About the band"
-        title="The song of the sea, in crimson and gold."
-        intro="Established in 2009, Seagull Band has become one of Carnival Calabar's most respected bands — celebrated for spectacular red costumes, elaborate cultural displays, graceful choreography and vibrant storytelling."
+        title="One band. 500 souls. A living carnival."
+        intro="Founded in 2009 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival — renowned for spectacular costumes, energetic performances, and a tradition of excellence."
         image={g3}
       />
 
