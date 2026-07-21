@@ -32,7 +32,7 @@ export function Nav() {
           ? "bg-ivory/85 backdrop-blur-md border-b border-border/60"
           : "bg-transparent"
       }`}
-      style={scrolled ? undefined : { background: "linear-gradient(180deg, rgba(20,10,10,0.35), transparent)" }}
+      style={scrolled ? undefined : { background: "linear-gradient(180deg, rgba(15,30,45,0.4), transparent)" }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:py-5">
         <Link to="/" className="group flex items-center gap-3">
