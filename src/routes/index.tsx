@@ -9,17 +9,17 @@ import { CountUp } from "@/components/site/CountUp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Seagull Band — Coastal Majesty at Carnival Calabar" },
-      { name: "description", content: "Seagull Band brings Coastal Majesty to Carnival Calabar. Established 2009. 190+ members. Led by Senator Florence Ita-Giwa." },
-      { property: "og:title", content: "Seagull Band — Coastal Majesty" },
-      { property: "og:description", content: "One of the leading bands of Carnival Calabar. Coastal Majesty in red and gold." },
+      { title: "Seagull Band — Rethinking Our Collective Destiny · Carnival Calabar 2026" },
+      { name: "description", content: "Seagull Band brings the 2026 Calabar Carnival theme, Rethinking Our Collective Destiny, to life. Established 2009. 500+ active members. Led by Senator Florence Ita-Giwa." },
+      { property: "og:title", content: "Seagull Band — Rethinking Our Collective Destiny" },
+      { property: "og:description", content: "One of the leading bands of Carnival Calabar. The 2026 theme, brought to life in crimson and gold." },
     ],
   }),
   component: Home,
 });
 
 const stats = [
-  { icon: Users, value: 190, suffix: "+", label: "Members" },
+  { icon: Users, value: 500, suffix: "+", label: "Active Members" },
   { icon: Calendar, value: 2009, suffix: "", label: "Established" },
   { icon: Star, value: 4.7, suffix: "", label: "Rating", decimal: true },
   { icon: Palette, value: 0, suffix: "", label: "Official Colour", static: "Red" },
