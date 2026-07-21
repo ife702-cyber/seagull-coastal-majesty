@@ -18,13 +18,13 @@ export const Route = createFileRoute("/gallery")({
 });
 
 const images = [
-  { src: hero, alt: "Performers at sunset", span: "row-span-2" },
-  { src: g1, alt: "Dancer mid-performance", span: "row-span-2" },
-  { src: g2, alt: "Costume detail", span: "" },
-  { src: about, alt: "Portrait in headdress", span: "row-span-2" },
-  { src: parade, alt: "Parade at dusk", span: "" },
-  { src: g3, alt: "Group of performers", span: "" },
-  { src: g4, alt: "Solo performer", span: "row-span-2" },
+  { src: hero, alt: "Performers at sunset — 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: g1, alt: "Dancer mid-performance — 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: g2, alt: "Costume detail — 2025 · Coastal Majesty", span: "" },
+  { src: about, alt: "Portrait in headdress — 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: parade, alt: "Parade at dusk — 2025 · Coastal Majesty", span: "" },
+  { src: g3, alt: "Group of performers — 2025 · Coastal Majesty", span: "" },
+  { src: g4, alt: "Solo performer — 2025 · Coastal Majesty", span: "row-span-2" },
   { src: history, alt: "Archival photograph", span: "" },
   { src: awardsImg, alt: "Award trophy", span: "" },
 ];
