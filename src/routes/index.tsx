@@ -221,7 +221,7 @@ function Home() {
         <div className="relative mx-auto max-w-5xl px-6 py-28 md:py-40 text-center">
           <div className="eyebrow !text-gold">Join the tide</div>
           <h2 className="mt-6 font-display text-5xl md:text-7xl text-ivory leading-[1] text-balance">
-            Come feel the coastal pulse of Carnival Calabar.
+            Be part of Rethinking Our Collective Destiny.
           </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link to="/gallery" className="inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition">
