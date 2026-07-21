@@ -33,8 +33,8 @@ function Home() {
       {/* HERO */}
       <section className="relative h-screen min-h-[720px] w-full overflow-hidden">
         <img src={hero} alt="Seagull Band performers" className="absolute inset-0 h-full w-full object-cover ken-burns" width={1920} height={1200} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(20,10,10,0.55) 0%, rgba(20,10,10,0.3) 40%, rgba(20,10,10,0.85) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 70% 40%, transparent 30%, rgba(20,10,10,0.5) 80%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(15,30,45,0.55) 0%, rgba(15,30,45,0.3) 40%, rgba(15,30,45,0.85) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 70% 40%, transparent 30%, rgba(15,30,45,0.5) 80%)" }} />
 
         <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-24 md:px-16 md:pb-32">
           <div className="mx-auto w-full max-w-7xl reveal">
@@ -120,7 +120,7 @@ function Home() {
       {/* IMAGE STRIP */}
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
         <img src={parade} alt="Carnival parade" loading="lazy" className="absolute inset-0 h-full w-full object-cover" width={1600} height={1000} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(20,10,10,0.7) 0%, transparent 50%, rgba(20,10,10,0.6) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(15,30,45,0.7) 0%, transparent 50%, rgba(15,30,45,0.6) 100%)" }} />
         <div className="relative z-10 h-full flex items-center px-6 md:px-16">
           <div className="max-w-2xl">
             <div className="eyebrow !text-gold">On the streets of Calabar</div>
