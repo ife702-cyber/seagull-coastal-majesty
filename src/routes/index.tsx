@@ -9,17 +9,17 @@ import { CountUp } from "@/components/site/CountUp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Seagull Band — Coastal Majesty at Carnival Calabar" },
-      { name: "description", content: "Seagull Band brings Coastal Majesty to Carnival Calabar. Established 2009. 190+ members. Led by Senator Florence Ita-Giwa." },
-      { property: "og:title", content: "Seagull Band — Coastal Majesty" },
-      { property: "og:description", content: "One of the leading bands of Carnival Calabar. Coastal Majesty in red and gold." },
+      { title: "Seagull Band — Rethinking Our Collective Destiny · Carnival Calabar 2026" },
+      { name: "description", content: "Seagull Band brings the 2026 Calabar Carnival theme, Rethinking Our Collective Destiny, to life. Established 2009. 500+ active members. Led by Senator Florence Ita-Giwa." },
+      { property: "og:title", content: "Seagull Band — Rethinking Our Collective Destiny" },
+      { property: "og:description", content: "One of the leading bands of Carnival Calabar. The 2026 theme, brought to life in crimson and gold." },
     ],
   }),
   component: Home,
 });
 
 const stats = [
-  { icon: Users, value: 190, suffix: "+", label: "Members" },
+  { icon: Users, value: 500, suffix: "+", label: "Active Members" },
   { icon: Calendar, value: 2009, suffix: "", label: "Established" },
   { icon: Star, value: 4.7, suffix: "", label: "Rating", decimal: true },
   { icon: Palette, value: 0, suffix: "", label: "Official Colour", static: "Red" },
@@ -40,15 +40,15 @@ function Home() {
           <div className="mx-auto w-full max-w-7xl reveal">
             <div className="flex items-center gap-4 text-gold">
               <span className="h-px w-16 bg-gold" />
-              <span className="eyebrow !text-gold">Carnival Calabar · Est. 2009</span>
+              <span className="eyebrow !text-gold">2026 Calabar Carnival Theme</span>
             </div>
             <h1 className="mt-6 font-display text-[clamp(3rem,10vw,9.5rem)] leading-[0.85] text-ivory text-balance">
-              Coastal <br />
-              <em className="not-italic text-gold-shimmer">Majesty.</em>
+              Rethinking Our <br />
+              <em className="not-italic text-gold-shimmer">Collective Destiny.</em>
             </h1>
             <div className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-8">
               <p className="max-w-xl text-lg md:text-xl text-ivory/85 leading-relaxed">
-                Where the rhythm of the sea meets the fire of Carnival. Seagull Band — 190 souls dressed in crimson and gold, telling the story of Cross River State.
+                Join Seagull Band as we bring the 2026 Calabar Carnival theme, <em className="not-italic text-gold">Rethinking Our Collective Destiny</em>, to life through breathtaking costumes, cultural excellence, creativity, and unforgettable performances.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -105,10 +105,10 @@ function Home() {
           </div>
           <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg leading-relaxed text-foreground/80">
             <p className="first-letter:font-display first-letter:text-6xl first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-carnival first-letter:leading-none">
-              Established in 2009, Seagull Band has become one of Carnival Calabar's most respected bands. Inspired by the theme <em className="text-carnival not-italic">Coastal Majesty</em>, we are known for spectacular red costumes, elaborate cultural displays, graceful choreography and vibrant storytelling.
+              Founded in 2009 under the leadership of <em className="text-carnival not-italic">Senator Florence Ita-Giwa</em>, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival.
             </p>
             <p>
-              With over 190 members, we continue to push the boundaries of carnival artistry while celebrating the cultural heritage of Cross River State.
+              With over 500 active members, the band is renowned for spectacular costumes, energetic performances, creativity, and a tradition of excellence that continues to captivate audiences year after year.
             </p>
             <Link to="/about" className="inline-flex items-center gap-2 text-carnival hover:text-crimson font-medium">
               Read the full story <ArrowRight className="h-4 w-4" />
@@ -131,7 +131,66 @@ function Home() {
         </div>
       </section>
 
+      {/* ANNUAL THEMES */}
+      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+        <div className="flex items-end justify-between flex-wrap gap-6">
+          <div>
+            <div className="eyebrow">Chapter II · Annual Carnival Themes</div>
+            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance max-w-3xl">
+              A new story, told every year.
+            </h2>
+          </div>
+          <p className="max-w-md text-foreground/70 leading-relaxed">
+            Each edition of the Calabar Carnival gives Seagull a new theme — a new lens through which to imagine, craft, and perform.
+          </p>
+        </div>
+
+        <div className="mt-16 grid gap-8 md:grid-cols-2">
+          {[
+            {
+              year: "2026",
+              status: "Current",
+              title: "Rethinking Our Collective Destiny",
+              body: "A bold meditation on unity, imagination, and the future we build together — brought to the streets in crimson, gold, and unmistakable Seagull grandeur.",
+              featured: true,
+            },
+            {
+              year: "2025",
+              status: "Previous",
+              title: "Coastal Majesty",
+              body: "An ode to the ocean, the sun on the water, and the pride of Cross River State — the theme that crowned Seagull among the carnival's most elegant bands.",
+              featured: false,
+            },
+          ].map((t) => (
+            <article
+              key={t.year}
+              className={`group relative overflow-hidden rounded-sm border p-8 md:p-10 transition ${
+                t.featured
+                  ? "bg-crimson text-ivory border-crimson"
+                  : "bg-ivory text-foreground border-border/60 hover:border-gold"
+              }`}
+            >
+              <div className={`flex items-center justify-between eyebrow ${t.featured ? "!text-gold" : ""}`}>
+                <span>{t.status} theme</span>
+                <span>{t.year}</span>
+              </div>
+              <div className={`mt-8 font-display text-6xl md:text-7xl leading-none ${t.featured ? "text-ivory" : "text-crimson"}`}>
+                {t.year}
+              </div>
+              <div className={`mt-4 h-px w-16 ${t.featured ? "bg-gold" : "bg-carnival"}`} />
+              <h3 className={`mt-6 font-display text-2xl md:text-3xl leading-tight ${t.featured ? "text-ivory" : "text-foreground"}`}>
+                {t.title}
+              </h3>
+              <p className={`mt-4 leading-relaxed ${t.featured ? "text-ivory/85" : "text-foreground/75"}`}>
+                {t.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* LEADERSHIP TEASER */}
+
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="grid gap-12 md:grid-cols-12 items-center">
           <div className="md:col-span-5 relative">
@@ -162,7 +221,7 @@ function Home() {
         <div className="relative mx-auto max-w-5xl px-6 py-28 md:py-40 text-center">
           <div className="eyebrow !text-gold">Join the tide</div>
           <h2 className="mt-6 font-display text-5xl md:text-7xl text-ivory leading-[1] text-balance">
-            Come feel the coastal pulse of Carnival Calabar.
+            Be part of Rethinking Our Collective Destiny.
           </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link to="/gallery" className="inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition">

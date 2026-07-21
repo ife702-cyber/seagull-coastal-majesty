@@ -9,9 +9,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — Seagull Band" },
-      { name: "description", content: "Established 2009. 190+ members. The story of Seagull Band and its Coastal Majesty theme at Carnival Calabar." },
+      { name: "description", content: "Founded in 2009 under Senator Florence Ita-Giwa. 500+ active members. The story of Seagull Band at Carnival Calabar — bringing the 2026 theme, Rethinking Our Collective Destiny, to life." },
       { property: "og:title", content: "About Seagull Band" },
-      { property: "og:description", content: "The story of Coastal Majesty — one of the leading bands of Carnival Calabar." },
+      { property: "og:description", content: "One of the largest and most celebrated bands of Carnival Calabar." },
     ],
   }),
   component: About,
@@ -22,8 +22,8 @@ function About() {
     <PageShell>
       <PageHeader
         eyebrow="About the band"
-        title="The song of the sea, in crimson and gold."
-        intro="Established in 2009, Seagull Band has become one of Carnival Calabar's most respected bands — celebrated for spectacular red costumes, elaborate cultural displays, graceful choreography and vibrant storytelling."
+        title="One band. 500 souls. A living carnival."
+        intro="Founded in 2009 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival — renowned for spectacular costumes, energetic performances, and a tradition of excellence."
         image={g3}
       />
 
@@ -35,13 +35,13 @@ function About() {
           <div className="md:col-span-6 md:col-start-7 space-y-6 text-lg leading-relaxed text-foreground/80">
             <div className="eyebrow">Our essence</div>
             <h2 className="font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
-              Inspired by the coast. Devoted to the culture.
+              Creativity, culture, and community — on a scale few can match.
             </h2>
             <p>
-              Inspired by the theme <em className="not-italic text-carnival">Coastal Majesty</em>, the band brings the movement of the ocean, the light of the sun on water, and the pride of Cross River State into every step, every colour, every crown.
+              With over <em className="not-italic text-carnival">500 active members</em>, Seagull Band brings craft, choreography, and pageantry together in one of the carnival's most ambitious performances — a living, moving portrait of Cross River State.
             </p>
             <p>
-              With over 190 members, Seagull continues to push the boundaries of carnival artistry — a living, moving portrait of grace and power.
+              For the 2026 edition, we carry the theme <em className="not-italic text-carnival">Rethinking Our Collective Destiny</em> to the streets of Calabar — an invitation to imagine, together, what comes next.
             </p>
           </div>
         </div>
@@ -53,7 +53,7 @@ function About() {
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-ivory">A legacy in figures.</h2>
           <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { icon: Users, top: <><CountUp end={190} />+</>, label: "Members" },
+              { icon: Users, top: <><CountUp end={500} />+</>, label: "Active Members" },
               { icon: Calendar, top: <CountUp end={2009} />, label: "Established" },
               { icon: Star, top: <>4.<CountUp end={7} /></>, label: "Rating" },
               { icon: Palette, top: "Red", label: "Official Colour" },
