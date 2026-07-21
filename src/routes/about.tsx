@@ -35,13 +35,13 @@ function About() {
           <div className="md:col-span-6 md:col-start-7 space-y-6 text-lg leading-relaxed text-foreground/80">
             <div className="eyebrow">Our essence</div>
             <h2 className="font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
-              Inspired by the coast. Devoted to the culture.
+              Creativity, culture, and community — on a scale few can match.
             </h2>
             <p>
-              Inspired by the theme <em className="not-italic text-carnival">Coastal Majesty</em>, the band brings the movement of the ocean, the light of the sun on water, and the pride of Cross River State into every step, every colour, every crown.
+              With over <em className="not-italic text-carnival">500 active members</em>, Seagull Band brings craft, choreography, and pageantry together in one of the carnival's most ambitious performances — a living, moving portrait of Cross River State.
             </p>
             <p>
-              With over 190 members, Seagull continues to push the boundaries of carnival artistry — a living, moving portrait of grace and power.
+              For the 2026 edition, we carry the theme <em className="not-italic text-carnival">Rethinking Our Collective Destiny</em> to the streets of Calabar — an invitation to imagine, together, what comes next.
             </p>
           </div>
         </div>
