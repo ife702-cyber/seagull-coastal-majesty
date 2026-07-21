@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { SeagullLogo } from "./Logo";
 
 const links = [
   { to: "/", label: "Home" },
@@ -31,21 +32,11 @@ export function Nav() {
           ? "bg-ivory/85 backdrop-blur-md border-b border-border/60"
           : "bg-transparent"
       }`}
-      style={scrolled ? undefined : { background: "linear-gradient(180deg, rgba(20,10,10,0.35), transparent)" }}
+      style={scrolled ? undefined : { background: "linear-gradient(180deg, rgba(15,30,45,0.4), transparent)" }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:py-5">
         <Link to="/" className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/60 bg-crimson text-ivory font-display text-lg">
-            S
-          </span>
-          <span className="flex min-w-0 flex-col leading-none">
-            <span className={`font-display text-lg tracking-wide ${scrolled ? "text-crimson" : "text-ivory"}`}>
-              Seagull Band
-            </span>
-            <span className={`text-[10px] uppercase tracking-[0.28em] ${scrolled ? "text-muted-foreground" : "text-gold-soft"}`}>
-              Coastal Majesty · Est. 2009
-            </span>
-          </span>
+          <SeagullLogo tone={scrolled ? "dark" : "light"} />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">

@@ -38,7 +38,7 @@ function Performances() {
           <article key={i} className={`grid gap-10 md:gap-16 md:grid-cols-12 items-center ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
             <div className="md:col-span-7 relative group overflow-hidden rounded-sm">
               <img src={s.img} alt={s.name} loading="lazy" className="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 50%, rgba(20,10,10,0.7))" }} />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 50%, rgba(15,30,45,0.7))" }} />
               <div className="absolute bottom-6 left-6 flex items-center gap-3">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-gold text-crimson">
                   <Play className="h-5 w-5 fill-current" />
