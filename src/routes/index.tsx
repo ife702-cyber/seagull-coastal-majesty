@@ -40,15 +40,15 @@ function Home() {
           <div className="mx-auto w-full max-w-7xl reveal">
             <div className="flex items-center gap-4 text-gold">
               <span className="h-px w-16 bg-gold" />
-              <span className="eyebrow !text-gold">Carnival Calabar · Est. 2009</span>
+              <span className="eyebrow !text-gold">2026 Calabar Carnival Theme</span>
             </div>
             <h1 className="mt-6 font-display text-[clamp(3rem,10vw,9.5rem)] leading-[0.85] text-ivory text-balance">
-              Coastal <br />
-              <em className="not-italic text-gold-shimmer">Majesty.</em>
+              Rethinking Our <br />
+              <em className="not-italic text-gold-shimmer">Collective Destiny.</em>
             </h1>
             <div className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-8">
               <p className="max-w-xl text-lg md:text-xl text-ivory/85 leading-relaxed">
-                Where the rhythm of the sea meets the fire of Carnival. Seagull Band — 190 souls dressed in crimson and gold, telling the story of Cross River State.
+                Join Seagull Band as we bring the 2026 Calabar Carnival theme, <em className="not-italic text-gold">Rethinking Our Collective Destiny</em>, to life through breathtaking costumes, cultural excellence, creativity, and unforgettable performances.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
