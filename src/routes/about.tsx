@@ -9,9 +9,9 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About — Seagull Band" },
-      { name: "description", content: "Established 2009. 190+ members. The story of Seagull Band and its Coastal Majesty theme at Carnival Calabar." },
+      { name: "description", content: "Founded in 2009 under Senator Florence Ita-Giwa. 500+ active members. The story of Seagull Band at Carnival Calabar — bringing the 2026 theme, Rethinking Our Collective Destiny, to life." },
       { property: "og:title", content: "About Seagull Band" },
-      { property: "og:description", content: "The story of Coastal Majesty — one of the leading bands of Carnival Calabar." },
+      { property: "og:description", content: "One of the largest and most celebrated bands of Carnival Calabar." },
     ],
   }),
   component: About,
