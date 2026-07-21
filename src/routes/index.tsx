@@ -131,7 +131,66 @@ function Home() {
         </div>
       </section>
 
+      {/* ANNUAL THEMES */}
+      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+        <div className="flex items-end justify-between flex-wrap gap-6">
+          <div>
+            <div className="eyebrow">Chapter II · Annual Carnival Themes</div>
+            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance max-w-3xl">
+              A new story, told every year.
+            </h2>
+          </div>
+          <p className="max-w-md text-foreground/70 leading-relaxed">
+            Each edition of the Calabar Carnival gives Seagull a new theme — a new lens through which to imagine, craft, and perform.
+          </p>
+        </div>
+
+        <div className="mt-16 grid gap-8 md:grid-cols-2">
+          {[
+            {
+              year: "2026",
+              status: "Current",
+              title: "Rethinking Our Collective Destiny",
+              body: "A bold meditation on unity, imagination, and the future we build together — brought to the streets in crimson, gold, and unmistakable Seagull grandeur.",
+              featured: true,
+            },
+            {
+              year: "2025",
+              status: "Previous",
+              title: "Coastal Majesty",
+              body: "An ode to the ocean, the sun on the water, and the pride of Cross River State — the theme that crowned Seagull among the carnival's most elegant bands.",
+              featured: false,
+            },
+          ].map((t) => (
+            <article
+              key={t.year}
+              className={`group relative overflow-hidden rounded-sm border p-8 md:p-10 transition ${
+                t.featured
+                  ? "bg-crimson text-ivory border-crimson"
+                  : "bg-ivory text-foreground border-border/60 hover:border-gold"
+              }`}
+            >
+              <div className={`flex items-center justify-between eyebrow ${t.featured ? "!text-gold" : ""}`}>
+                <span>{t.status} theme</span>
+                <span>{t.year}</span>
+              </div>
+              <div className={`mt-8 font-display text-6xl md:text-7xl leading-none ${t.featured ? "text-ivory" : "text-crimson"}`}>
+                {t.year}
+              </div>
+              <div className={`mt-4 h-px w-16 ${t.featured ? "bg-gold" : "bg-carnival"}`} />
+              <h3 className={`mt-6 font-display text-2xl md:text-3xl leading-tight ${t.featured ? "text-ivory" : "text-foreground"}`}>
+                {t.title}
+              </h3>
+              <p className={`mt-4 leading-relaxed ${t.featured ? "text-ivory/85" : "text-foreground/75"}`}>
+                {t.body}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* LEADERSHIP TEASER */}
+
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="grid gap-12 md:grid-cols-12 items-center">
           <div className="md:col-span-5 relative">
