@@ -105,10 +105,10 @@ function Home() {
           </div>
           <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg leading-relaxed text-foreground/80">
             <p className="first-letter:font-display first-letter:text-6xl first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-carnival first-letter:leading-none">
-              Established in 2009, Seagull Band has become one of Carnival Calabar's most respected bands. Inspired by the theme <em className="text-carnival not-italic">Coastal Majesty</em>, we are known for spectacular red costumes, elaborate cultural displays, graceful choreography and vibrant storytelling.
+              Founded in 2009 under the leadership of <em className="text-carnival not-italic">Senator Florence Ita-Giwa</em>, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival.
             </p>
             <p>
-              With over 190 members, we continue to push the boundaries of carnival artistry while celebrating the cultural heritage of Cross River State.
+              With over 500 active members, the band is renowned for spectacular costumes, energetic performances, creativity, and a tradition of excellence that continues to captivate audiences year after year.
             </p>
             <Link to="/about" className="inline-flex items-center gap-2 text-carnival hover:text-crimson font-medium">
               Read the full story <ArrowRight className="h-4 w-4" />
