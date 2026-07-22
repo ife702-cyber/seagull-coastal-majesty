@@ -9,19 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SponsorshipRouteImport } from './routes/sponsorship'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as PerformancesRouteImport } from './routes/performances'
+import { Route as NewsRouteImport } from './routes/news'
 import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CarnivalExperienceRouteImport } from './routes/carnival-experience'
+import { Route as BeyondDecemberRouteImport } from './routes/beyond-december'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SponsorshipRoute = SponsorshipRouteImport.update({
+  id: '/sponsorship',
+  path: '/sponsorship',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerformancesRoute = PerformancesRouteImport.update({
@@ -29,9 +45,19 @@ const PerformancesRoute = PerformancesRouteImport.update({
   path: '/performances',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeadershipRoute = LeadershipRouteImport.update({
   id: '/leadership',
   path: '/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryRoute = HistoryRouteImport.update({
@@ -47,6 +73,16 @@ const GalleryRoute = GalleryRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarnivalExperienceRoute = CarnivalExperienceRouteImport.update({
+  id: '/carnival-experience',
+  path: '/carnival-experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeyondDecemberRoute = BeyondDecemberRouteImport.update({
+  id: '/beyond-december',
+  path: '/beyond-december',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AwardsRoute = AwardsRouteImport.update({
@@ -69,35 +105,53 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/awards': typeof AwardsRoute
+  '/beyond-december': typeof BeyondDecemberRoute
+  '/carnival-experience': typeof CarnivalExperienceRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/history': typeof HistoryRoute
+  '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sponsorship': typeof SponsorshipRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/awards': typeof AwardsRoute
+  '/beyond-december': typeof BeyondDecemberRoute
+  '/carnival-experience': typeof CarnivalExperienceRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/history': typeof HistoryRoute
+  '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sponsorship': typeof SponsorshipRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/awards': typeof AwardsRoute
+  '/beyond-december': typeof BeyondDecemberRoute
+  '/carnival-experience': typeof CarnivalExperienceRoute
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/history': typeof HistoryRoute
+  '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
+  '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sponsorship': typeof SponsorshipRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,55 +159,93 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/awards'
+    | '/beyond-december'
+    | '/carnival-experience'
     | '/contact'
     | '/gallery'
     | '/history'
+    | '/join'
     | '/leadership'
+    | '/news'
     | '/performances'
+    | '/shop'
     | '/sitemap.xml'
+    | '/sponsorship'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/awards'
+    | '/beyond-december'
+    | '/carnival-experience'
     | '/contact'
     | '/gallery'
     | '/history'
+    | '/join'
     | '/leadership'
+    | '/news'
     | '/performances'
+    | '/shop'
     | '/sitemap.xml'
+    | '/sponsorship'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/awards'
+    | '/beyond-december'
+    | '/carnival-experience'
     | '/contact'
     | '/gallery'
     | '/history'
+    | '/join'
     | '/leadership'
+    | '/news'
     | '/performances'
+    | '/shop'
     | '/sitemap.xml'
+    | '/sponsorship'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AwardsRoute: typeof AwardsRoute
+  BeyondDecemberRoute: typeof BeyondDecemberRoute
+  CarnivalExperienceRoute: typeof CarnivalExperienceRoute
   ContactRoute: typeof ContactRoute
   GalleryRoute: typeof GalleryRoute
   HistoryRoute: typeof HistoryRoute
+  JoinRoute: typeof JoinRoute
   LeadershipRoute: typeof LeadershipRoute
+  NewsRoute: typeof NewsRoute
   PerformancesRoute: typeof PerformancesRoute
+  ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SponsorshipRoute: typeof SponsorshipRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sponsorship': {
+      id: '/sponsorship'
+      path: '/sponsorship'
+      fullPath: '/sponsorship'
+      preLoaderRoute: typeof SponsorshipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/performances': {
@@ -163,11 +255,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerformancesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leadership': {
       id: '/leadership'
       path: '/leadership'
       fullPath: '/leadership'
       preLoaderRoute: typeof LeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history': {
@@ -189,6 +295,20 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carnival-experience': {
+      id: '/carnival-experience'
+      path: '/carnival-experience'
+      fullPath: '/carnival-experience'
+      preLoaderRoute: typeof CarnivalExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beyond-december': {
+      id: '/beyond-december'
+      path: '/beyond-december'
+      fullPath: '/beyond-december'
+      preLoaderRoute: typeof BeyondDecemberRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/awards': {
@@ -219,12 +339,18 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AwardsRoute: AwardsRoute,
+  BeyondDecemberRoute: BeyondDecemberRoute,
+  CarnivalExperienceRoute: CarnivalExperienceRoute,
   ContactRoute: ContactRoute,
   GalleryRoute: GalleryRoute,
   HistoryRoute: HistoryRoute,
+  JoinRoute: JoinRoute,
   LeadershipRoute: LeadershipRoute,
+  NewsRoute: NewsRoute,
   PerformancesRoute: PerformancesRoute,
+  ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SponsorshipRoute: SponsorshipRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
