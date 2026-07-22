@@ -43,7 +43,7 @@ function BeyondDecember() {
         </div>
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           {programmes.map((p) => (
-            <article key={p.title} className="group relative rounded-sm border border-border/70 bg-ivory-warm p-10 hover:border-carnival transition">
+            <article key={p.title} className="group relative rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] p-10 hover:border-carnival transition">
               <p.icon className="h-7 w-7 text-carnival" />
               <h3 className="mt-6 font-display text-3xl text-crimson">{p.title}</h3>
               <p className="mt-4 text-foreground/75 leading-relaxed">{p.body}</p>

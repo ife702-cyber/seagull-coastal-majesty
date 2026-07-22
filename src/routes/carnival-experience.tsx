@@ -56,7 +56,7 @@ function CarnivalExperience() {
       </section>
 
       {/* PILLARS */}
-      <section className="bg-ivory-warm border-y border-border/60">
+      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
           <div className="max-w-3xl">
             <div className="eyebrow">Four movements</div>

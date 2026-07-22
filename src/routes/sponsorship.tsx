@@ -42,7 +42,7 @@ function Sponsorship() {
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="grid gap-6 md:grid-cols-3">
           {reach.map((r) => (
-            <div key={r.label} className="rounded-sm border border-border/70 bg-ivory-warm p-10">
+            <div key={r.label} className="rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] p-10">
               <r.icon className="h-6 w-6 text-carnival" />
               <div className="mt-6 font-display text-5xl md:text-6xl text-crimson">{r.top}</div>
               <div className="mt-3 eyebrow">{r.label}</div>

@@ -37,7 +37,7 @@ function Shop() {
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="grid gap-8 md:grid-cols-2">
           {collections.map((c) => (
-            <article key={c.title} className="group relative overflow-hidden rounded-sm border border-border/60 bg-ivory-warm">
+            <article key={c.title} className="group relative overflow-hidden rounded-sm border border-border/60 bg-[color:var(--ivory-deep)]">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img src={c.image} alt={c.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 40%, rgba(15,30,45,0.55) 100%)" }} />
@@ -54,7 +54,7 @@ function Shop() {
           ))}
         </div>
 
-        <div className="mt-20 rounded-sm border border-border/70 bg-ivory-warm p-10 md:p-14 text-center">
+        <div className="mt-20 rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] p-10 md:p-14 text-center">
           <div className="eyebrow">Storefront launching soon</div>
           <h2 className="mt-4 font-display text-3xl md:text-4xl text-crimson leading-tight text-balance">
             Be first to shop the 2026 collection.

@@ -73,7 +73,7 @@ function Join() {
               className={`relative flex flex-col rounded-sm border p-10 transition ${
                 t.featured
                   ? "bg-crimson text-ivory border-crimson lg:-mt-6"
-                  : "bg-ivory-warm text-foreground border-border/70 hover:border-carnival"
+                  : "bg-[color:var(--ivory-deep)] text-foreground border-border/70 hover:border-carnival"
               }`}
             >
               <div className={`eyebrow ${t.featured ? "!text-gold" : ""}`}>{t.tag}</div>
@@ -103,7 +103,7 @@ function Join() {
         </div>
       </section>
 
-      <section className="bg-ivory-warm border-t border-border/60">
+      <section className="bg-[color:var(--ivory-deep)] border-t border-border/60">
         <div className="mx-auto max-w-7xl px-6 py-20 grid gap-12 md:grid-cols-2 items-center">
           <div>
             <div className="eyebrow">The season</div>
