@@ -37,7 +37,7 @@ function Gallery() {
       <PageHeader
         eyebrow="Gallery"
         title="Frames of Coastal Majesty."
-        intro="A curated visual archive — portraits, textures, and streets alive with red and gold."
+        intro="A curated visual archive — portraits, textures, and streets alive with light and movement."
         image={g4}
       />
 
