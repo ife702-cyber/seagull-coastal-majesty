@@ -40,18 +40,17 @@
 :root {
   --radius: 0.5rem;
 
-  /* Coastal Seagull palette
-     Tokens keep historical names for compatibility but now map to the
-     ocean-inspired palette: Ocean Blue, Soft Gull Gray, Off White,
-     Seafoam Green, Charcoal. */
-  --ivory: #F9FAFB;           /* Off White background */
-  --ivory-deep: #EEF2F6;      /* Slightly deeper off white */
-  --crimson: #2E6F95;         /* Primary — Ocean Blue */
-  --carnival: #2E6F95;        /* Primary accent — Ocean Blue */
-  --carnival-bright: #3B85B0; /* Brighter ocean */
-  --gold: #7FB8A4;            /* Accent — Seafoam Green */
-  --gold-soft: #D8DEE5;       /* Soft Gull Gray */
-  --charcoal: #2F3437;        /* Text — Charcoal */
+  /* Refined coastal-carnival palette
+     Deep crimson accents on soft ivory, with charcoal text and light-gray
+     dividers. Tokens keep historical names for compatibility. */
+  --ivory: #FAF8F5;           /* Soft Ivory background */
+  --ivory-deep: #F1EDE6;      /* Slightly deeper ivory */
+  --crimson: #8B1E2D;         /* Primary — Deep Crimson */
+  --carnival: #8B1E2D;        /* Accent — Deep Crimson */
+  --carnival-bright: #A8283A; /* Brighter crimson hover */
+  --gold: #B08542;            /* Muted antique gold accent */
+  --gold-soft: #E8E8E8;       /* Light Gray for borders/dividers */
+  --charcoal: #2F2F2F;        /* Text — Charcoal */
 
   --background: var(--ivory);
   --foreground: var(--charcoal);
@@ -63,21 +62,22 @@
   --primary-foreground: var(--ivory);
   --secondary: var(--gold-soft);
   --secondary-foreground: var(--crimson);
-  --muted: #EEF2F6;
-  --muted-foreground: #5B6469;
+  --muted: #F1EDE6;
+  --muted-foreground: #6B6B6B;
   --accent: var(--gold);
   --accent-foreground: var(--crimson);
   --destructive: oklch(0.55 0.22 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: #D8DEE5;
-  --input: #D8DEE5;
+  --border: #E8E8E8;
+  --input: #E8E8E8;
   --ring: var(--crimson);
 
-  --gradient-royal: linear-gradient(135deg, #1E4F6F 0%, var(--crimson) 55%, var(--gold) 100%);
+  --gradient-royal: linear-gradient(135deg, #5C1420 0%, var(--crimson) 55%, var(--gold) 100%);
   --gradient-ivory: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-deep) 100%);
   --shadow-elegant: 0 30px 80px -30px color-mix(in oklab, var(--crimson) 35%, transparent);
   --shadow-gold: 0 20px 60px -20px color-mix(in oklab, var(--gold) 55%, transparent);
 }
+
 
 .dark {
   --background: oklch(0.16 0.03 25);

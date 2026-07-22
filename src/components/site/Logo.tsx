@@ -9,7 +9,8 @@ type LogoProps = {
  * inherits the surrounding text color and adapts to light/dark backgrounds.
  */
 export function SeagullMark({ className, tone = "dark" }: LogoProps) {
-  const wave = tone === "light" ? "rgba(255,255,255,0.55)" : "#7FB8A4";
+  const wave = tone === "light" ? "rgba(255,255,255,0.6)" : "#B08542";
+
   return (
     <svg
       viewBox="0 0 64 64"

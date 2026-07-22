@@ -22,8 +22,9 @@ const stats = [
   { icon: Users, value: 500, suffix: "+", label: "Active Members" },
   { icon: Calendar, value: 2009, suffix: "", label: "Established" },
   { icon: Star, value: 4.7, suffix: "", label: "Rating", decimal: true },
-  { icon: Palette, value: 0, suffix: "", label: "Official Colour", static: "Red" },
+  { icon: Palette, value: 0, suffix: "", label: "Home", static: "Calabar" },
 ];
+
 
 function Home() {
   return (
