@@ -56,7 +56,7 @@ function About() {
               { icon: Users, top: <><CountUp end={500} />+</>, label: "Active Members" },
               { icon: Calendar, top: <CountUp end={2009} />, label: "Established" },
               { icon: Star, top: <>4.<CountUp end={7} /></>, label: "Rating" },
-              { icon: Palette, top: "Red", label: "Official Colour" },
+              { icon: Palette, top: "Calabar", label: "Home" },
             ].map((s, i) => (
               <div key={i} className="border-l border-gold/40 pl-6">
                 <s.icon className="h-5 w-5 text-gold" />
