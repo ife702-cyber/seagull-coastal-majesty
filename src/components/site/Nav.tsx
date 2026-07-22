@@ -6,11 +6,13 @@ import { SeagullLogo } from "./Logo";
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/history", label: "History" },
-  { to: "/leadership", label: "Leadership" },
-  { to: "/awards", label: "Awards" },
+  { to: "/carnival-experience", label: "Carnival Experience" },
+  { to: "/beyond-december", label: "Beyond December" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/performances", label: "Performances" },
+  { to: "/join", label: "Join the Band" },
+  { to: "/sponsorship", label: "Sponsorship" },
+  { to: "/shop", label: "Shop" },
+  { to: "/news", label: "News" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -34,18 +36,18 @@ export function Nav() {
       }`}
       style={scrolled ? undefined : { background: "linear-gradient(180deg, rgba(15,30,45,0.4), transparent)" }}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:py-5">
-        <Link to="/" className="group flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:py-5">
+        <Link to="/" className="group flex shrink-0 items-center gap-3">
           <SeagullLogo tone={scrolled ? "dark" : "light"} />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden xl:flex items-center gap-6">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
               activeOptions={{ exact: l.to === "/" }}
-              className={`relative text-sm tracking-wide transition-colors ${
+              className={`relative text-[13px] tracking-wide transition-colors ${
                 scrolled ? "text-foreground/80 hover:text-crimson" : "text-ivory/85 hover:text-ivory"
               }`}
               activeProps={{ className: "!text-carnival font-medium" }}
@@ -57,17 +59,18 @@ export function Nav() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className={`lg:hidden grid h-10 w-10 place-items-center rounded-full border ${
+          className={`xl:hidden grid h-10 w-10 place-items-center rounded-full border ${
             scrolled ? "border-border text-crimson" : "border-ivory/40 text-ivory"
           }`}
           aria-label="Toggle menu"
+          aria-expanded={open}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open && (
-        <div className="lg:hidden bg-ivory border-t border-border">
+        <div className="xl:hidden bg-ivory border-t border-border max-h-[80vh] overflow-y-auto">
           <nav className="flex flex-col p-6 gap-1">
             {links.map((l) => (
               <Link

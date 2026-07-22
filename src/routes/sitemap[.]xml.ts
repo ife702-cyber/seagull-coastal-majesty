@@ -10,12 +10,18 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries = [
           { path: "/", priority: "1.0" },
           { path: "/about", priority: "0.9" },
-          { path: "/history", priority: "0.8" },
-          { path: "/leadership", priority: "0.8" },
-          { path: "/awards", priority: "0.8" },
+          { path: "/carnival-experience", priority: "0.9" },
+          { path: "/beyond-december", priority: "0.9" },
           { path: "/gallery", priority: "0.8" },
-          { path: "/performances", priority: "0.8" },
+          { path: "/join", priority: "0.8" },
+          { path: "/sponsorship", priority: "0.8" },
+          { path: "/shop", priority: "0.7" },
+          { path: "/news", priority: "0.8" },
           { path: "/contact", priority: "0.7" },
+          { path: "/history", priority: "0.6" },
+          { path: "/leadership", priority: "0.6" },
+          { path: "/awards", priority: "0.6" },
+          { path: "/performances", priority: "0.7" },
         ];
         const urls = entries.map(
           (e) =>
