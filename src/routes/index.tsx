@@ -240,14 +240,8 @@ function Home() {
             Cross River State to millions each year. A founding band, a school for craft, and a
             global cultural ambassador.
           </p>
-              Four reasons Seagull leads the boulevard.
-            </h2>
-          </div>
-          <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-            A founding band of Carnival Calabar, a school for craft, and a global cultural
-            ambassador — carried by 500+ performers and two decades of unbroken excellence.
-          </p>
         </div>
+
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {whyPillars.map((p) => (
