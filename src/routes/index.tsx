@@ -150,105 +150,98 @@ function Home() {
       <Nav />
 
       {/* ============ HERO ============ */}
-      <section className="relative h-screen min-h-[760px] w-full overflow-hidden">
+      <section className="relative h-screen min-h-[720px] w-full overflow-hidden">
         <HeroMedia />
 
-        {/* cinematic gradients */}
+        {/* 50% dark overlay for readability */}
+        <div className="absolute inset-0 bg-black/50" />
+
+        {/* subtle bottom vignette */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10,20,30,0.55) 0%, rgba(10,20,30,0.35) 35%, rgba(10,20,30,0.9) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 75% 30%, transparent 20%, rgba(10,20,30,0.6) 80%)",
+              "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 100%)",
           }}
         />
 
         {/* grain */}
         <div
-          className="absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none"
+          className="absolute inset-0 opacity-[0.06] mix-blend-overlay pointer-events-none"
           style={{
             backgroundImage:
               "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>\")",
           }}
         />
 
-        {/* content */}
-        <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-20 md:px-14 md:pb-28">
-          <div className="mx-auto w-full max-w-7xl reveal">
-            <div className="flex items-center gap-4 text-gold">
-              <span className="h-px w-16 bg-gold" />
-              <span className="eyebrow !text-gold">Since 2004 · Carnival Calabar</span>
-            </div>
-            <h1 className="mt-6 font-display text-[clamp(2.75rem,8.5vw,8.5rem)] leading-[0.9] text-ivory text-balance max-w-[18ch]">
-              For Over 20 Years, We've Led{" "}
-              <em className="not-italic text-gold-shimmer">Africa's Biggest Street Party.</em>
-            </h1>
-            <div className="mt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-              <p className="max-w-xl text-lg md:text-xl text-ivory/85 leading-relaxed">
-                Seagull Band is a founding force of the Calabar Carnival — 500 performers strong,
-                two decades of craft, and a living cultural institution that carries the coastal
-                spirit of Cross River State to millions each year.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/join"
-                  className="group inline-flex items-center gap-3 rounded-full bg-carnival px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-[color:var(--carnival-bright)]"
-                >
-                  Join the Band
-                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  to="/sponsorship"
-                  className="inline-flex items-center gap-3 rounded-full border border-ivory/45 bg-ivory/5 backdrop-blur px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-ivory/15"
-                >
-                  Sponsor Seagull
-                </Link>
-              </div>
+        {/* content — centered, editorial, generous whitespace */}
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
+          <div className="reveal flex flex-col items-center">
+            {/* Logo mark */}
+            <div className="mb-14 md:mb-20">
+              <span className="font-display text-3xl md:text-4xl tracking-[0.35em] text-ivory/95">
+                SEAGULL
+              </span>
             </div>
 
-            {/* inline stats strip (hero-integrated) */}
-            <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-ivory/15 border border-ivory/15 backdrop-blur-md rounded-sm overflow-hidden">
-              {heroStats.map((s) => (
-                <div key={s.label} className="bg-[rgba(10,20,30,0.35)] p-5 md:p-7">
-                  <s.icon className="h-4 w-4 text-gold" />
-                  <div className="mt-3 font-display text-3xl md:text-5xl text-ivory leading-none">
-                    {s.static ? s.static : <CountUp end={s.value} suffix={s.suffix} />}
-                  </div>
-                  <div className="mt-2 text-[10px] tracking-[0.3em] uppercase text-ivory/70">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
+            {/* Small label */}
+            <div className="mb-12 md:mb-16 text-[10px] md:text-[11px] tracking-[0.45em] uppercase text-gold">
+              Calabar Carnival · December 2026
+            </div>
+
+            {/* Headline */}
+            <h1 className="font-display text-[clamp(2.75rem,7vw,7rem)] leading-[0.95] text-ivory text-balance max-w-[16ch]">
+              A Carnival, Staged as a <em className="not-italic text-gold-shimmer">Story.</em>
+            </h1>
+
+            {/* Supporting sentence — max 2 lines */}
+            <p className="mt-12 md:mt-16 max-w-xl text-base md:text-lg text-ivory/80 leading-relaxed text-balance">
+              Two decades on the boulevard, staged with the craft of a couture house.
+            </p>
+
+            {/* CTAs */}
+            <div className="mt-16 md:mt-20 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/join"
+                className="group inline-flex items-center gap-3 rounded-full bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold"
+              >
+                Join the Band
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/carnival-experience"
+                className="group inline-flex items-center gap-3 rounded-full border border-ivory/50 px-9 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-ivory/10"
+              >
+                <Play className="h-3.5 w-3.5" />
+                Watch the Film
+              </Link>
             </div>
           </div>
         </div>
 
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/60 text-[10px] tracking-[0.4em] uppercase">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/50 text-[10px] tracking-[0.5em] uppercase">
           Scroll
-          <span className="mt-3 block h-6 w-px bg-ivory/40 animate-pulse" />
+          <span className="mt-3 block h-8 w-px bg-ivory/30 animate-pulse" />
         </div>
       </section>
 
-      {/* ============ WHY SEA GULL ============ */}
+      {/* ============ WHY SEA GULL / ABOUT ============ */}
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="grid gap-10 md:grid-cols-12 items-end">
           <div className="md:col-span-6">
-            <div className="eyebrow">Why Seagull</div>
+            <div className="eyebrow">About Seagull</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-              Four reasons Seagull leads the boulevard.
+              For over 20 years, we've led Africa's biggest street party.
             </h2>
           </div>
           <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-            A founding band of Carnival Calabar, a school for craft, and a global cultural
-            ambassador — carried by 500+ performers and two decades of unbroken excellence.
+            Seagull Band is a founding force of the Calabar Carnival — 500 performers strong, two
+            decades of craft, and a living cultural institution that carries the coastal spirit of
+            Cross River State to millions each year. A founding band, a school for craft, and a
+            global cultural ambassador.
           </p>
         </div>
+
 
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {whyPillars.map((p) => (
