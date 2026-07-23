@@ -225,12 +225,21 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ WHY SEA GULL ============ */}
+      {/* ============ WHY SEA GULL / ABOUT ============ */}
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="grid gap-10 md:grid-cols-12 items-end">
           <div className="md:col-span-6">
-            <div className="eyebrow">Why Seagull</div>
+            <div className="eyebrow">About Seagull</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+              For over 20 years, we've led Africa's biggest street party.
+            </h2>
+          </div>
+          <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
+            Seagull Band is a founding force of the Calabar Carnival — 500 performers strong, two
+            decades of craft, and a living cultural institution that carries the coastal spirit of
+            Cross River State to millions each year. A founding band, a school for craft, and a
+            global cultural ambassador.
+          </p>
               Four reasons Seagull leads the boulevard.
             </h2>
           </div>
