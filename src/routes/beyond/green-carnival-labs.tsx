@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from "react";
 export const Route = createFileRoute("/beyond/green-carnival-labs")({
   head: () => ({
     meta: [
-      { title: "Green Carnival Labs — Beyond December" },
-      { name: "description", content: "Seagull's sustainability initiative — recycled materials, tree planting, and measurable environmental impact for Carnival Calabar." },
+      { title: "Green Carnival Labs, Beyond December" },
+      { name: "description", content: "Seagull's sustainability initiative, recycled materials, tree planting, and measurable environmental impact for Carnival Calabar." },
       { property: "og:title", content: "Green Carnival Labs" },
       { property: "og:description", content: "Sustainability, recycling, tree planting and annual impact reports." },
       { property: "og:image", content: img.g1 },
@@ -50,9 +50,9 @@ function TreeCounter() {
 }
 
 const initiatives = [
-  { icon: Recycle, title: "Recycled Costumes", body: "Feathers, fabrics and framing salvaged and re-woven into new season pieces — closing the loop on carnival waste." },
+  { icon: Recycle, title: "Recycled Costumes", body: "Feathers, fabrics and framing salvaged and re-woven into new season pieces, closing the loop on carnival waste." },
   { icon: Leaf, title: "Bio-Materials Lab", body: "R&D with local suppliers on plant-based sequins, natural dyes and compostable structural elements." },
-  { icon: TreePine, title: "Coastal Reforestation", body: "Mangrove and native tree planting along the Cross River estuary — one tree for every costume made." },
+  { icon: TreePine, title: "Coastal Reforestation", body: "Mangrove and native tree planting along the Cross River estuary, one tree for every costume made." },
   { icon: Wind, title: "Low-Carbon Parade", body: "Solar-charged float lighting, generator phase-out plan, and route logistics designed to cut emissions year on year." },
 ];
 
@@ -75,7 +75,7 @@ function Green() {
       <PageHeader
         eyebrow="Beyond December · Sustainability"
         title="A greener carnival, made on the coast."
-        intro="Green Carnival Labs is Seagull's sustainability programme — recycled materials, bio-innovation, tree planting and a measurable path to a low-carbon parade."
+        intro="Green Carnival Labs is Seagull's sustainability programme, recycled materials, bio-innovation, tree planting and a measurable path to a low-carbon parade."
         image={img.g1}
       />
 
@@ -119,7 +119,7 @@ function Green() {
         <div className="max-w-3xl">
           <div className="eyebrow">Annual reports</div>
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-crimson leading-tight">Read the receipts.</h2>
-          <p className="mt-6 text-foreground/75 leading-relaxed">Every year we publish a full sustainability report — methodology, wins and the honest gaps.</p>
+          <p className="mt-6 text-foreground/75 leading-relaxed">Every year we publish a full sustainability report, methodology, wins and the honest gaps.</p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {reports.map((r) => (

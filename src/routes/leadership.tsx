@@ -7,9 +7,9 @@ import { Quote } from "lucide-react";
 export const Route = createFileRoute("/leadership")({
   head: () => ({
     meta: [
-      { title: "Leadership — Senator Florence Ita-Giwa" },
+      { title: "Leadership, Senator Florence Ita-Giwa" },
       { name: "description", content: "Seagull Band is led by Senator Florence Ita-Giwa, whose vision has shaped its identity and success." },
-      { property: "og:title", content: "Leadership — Seagull Band" },
+      { property: "og:title", content: "Leadership: Seagull Band" },
       { property: "og:description", content: "Meet the leader behind Coastal Majesty." },
     ],
   }),
@@ -67,9 +67,9 @@ function Leadership() {
         <div className="mx-auto max-w-4xl px-6 py-28 md:py-36 text-center">
           <Quote className="mx-auto h-10 w-10 text-gold" />
           <p className="mt-8 font-display text-3xl md:text-5xl leading-tight text-ivory text-balance">
-            "Carnival is our stage — and the coast is our story. Every crimson feather carries the pride of Cross River."
+            "Carnival is our stage, and the coast is our story. Every crimson feather carries the pride of Cross River."
           </p>
-          <div className="mt-10 eyebrow !text-gold">— Senator Florence Ita-Giwa</div>
+          <div className="mt-10 eyebrow !text-gold">Senator Florence Ita-Giwa</div>
         </div>
       </section>
     </PageShell>

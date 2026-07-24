@@ -7,9 +7,9 @@ import { ArrowRight, Calendar, Clock, GraduationCap, Landmark, Megaphone, Sparkl
 export const Route = createFileRoute("/news")({
   head: () => ({
     meta: [
-      { title: "News & Journal — Seagull Band" },
+      { title: "News & Journal: Seagull Band" },
       { name: "description", content: "Dispatches from the Seagull atelier, dry-run announcements, academy applications, museum updates and the 2026 Carnival Calabar countdown." },
-      { property: "og:title", content: "Seagull Band — News & Journal" },
+      { property: "og:title", content: "Seagull Band: News & Journal" },
       { property: "og:description", content: "Announcements, editorial features and press from the atelier and the boulevard." },
       { property: "og:image", content: img.history },
       { name: "twitter:image", content: img.history },
@@ -70,7 +70,7 @@ const posts = [
     date: "Jun 20, 2026",
     tag: "Dry Run",
     readTime: "3 min read",
-    title: "First dry run of the season — Marian Road, 14 June",
+    title: "First dry run of the season, Marian Road, 14 June",
     excerpt: "Frontline and mass sections meet for the season's opening rehearsal on the boulevard.",
     image: img.parade,
     slug: "dry-run-june",
@@ -80,7 +80,7 @@ const posts = [
 const events = [
   { date: "14 Jun 2026", label: "Season opening dry run", place: "Marian Road, Calabar" },
   { date: "22 Aug 2026", label: "Academy application deadline", place: "Online" },
-  { date: "05 Sep 2026", label: "Costume unveiling — 2026 collection", place: "Seagull Atelier" },
+  { date: "05 Sep 2026", label: "Costume unveiling, 2026 collection", place: "Seagull Atelier" },
   { date: "18 Oct 2026", label: "Public dry run & band showcase", place: "U.J. Esuene Stadium" },
   { date: "19 Dec 2026", label: "Carnival Calabar Boulevard Procession", place: "Calabar" },
 ];
@@ -108,7 +108,7 @@ function News() {
       <PageHeader
         eyebrow="News & Journal"
         title="Dispatches from the band."
-        intro="Announcements, editorial features, dry-run schedules, academy news and museum updates — from the atelier to the boulevard."
+        intro="Announcements, editorial features, dry-run schedules, academy news and museum updates, from the atelier to the boulevard."
         image={img.history}
       />
 
@@ -183,7 +183,7 @@ function News() {
               <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson">Season 2026.</h2>
               <div className="mt-4 gold-line w-16" />
             </div>
-            <p className="max-w-md text-foreground/70">Dry runs, showcases, applications and the boulevard procession — key dates for the 2026 season.</p>
+            <p className="max-w-md text-foreground/70">Dry runs, showcases, applications and the boulevard procession, key dates for the 2026 season.</p>
           </div>
           <div className="mt-12 divide-y divide-border/70 border-t border-b border-border/70">
             {events.map((e) => (
@@ -202,7 +202,7 @@ function News() {
         {[
           { icon: Megaphone, tag: "Dry Runs", title: "2026 rehearsal calendar published", body: "Six public dry-run dates announced across Calabar between June and November." },
           { icon: GraduationCap, tag: "Academy", title: "Applications open for Sept 2026 intake", body: "Dance, drum, and costume-design tracks. Scholarships available for Cross River residents." },
-          { icon: Landmark, tag: "Museum", title: "House of Culture — construction diary", body: "Monthly updates from the waterfront site as the museum moves toward its 2027 opening." },
+          { icon: Landmark, tag: "Museum", title: "House of Culture, construction diary", body: "Monthly updates from the waterfront site as the museum moves toward its 2027 opening." },
         ].map((c) => (
           <article key={c.title} className="rounded-sm border border-border/60 bg-card p-8">
             <div className="grid h-11 w-11 place-items-center rounded-full bg-carnival/10 text-carnival"><c.icon className="h-4 w-4" /></div>
@@ -224,7 +224,7 @@ function News() {
             Get dispatches from the atelier.
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-foreground/75">
-            Monthly editorial letters — announcements, dry-run dates, and stories from the boulevard.
+            Monthly editorial letters, announcements, dry-run dates, and stories from the boulevard.
           </p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-8 mx-auto flex max-w-md flex-col sm:flex-row gap-3">
             <input type="email" placeholder="Your email" className="flex-1 rounded-full border border-border bg-ivory px-6 py-3 text-sm outline-none focus:border-crimson" />

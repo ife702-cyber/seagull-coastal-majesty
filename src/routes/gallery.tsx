@@ -8,9 +8,9 @@ const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg } = img;
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery — Seagull Band" },
+      { title: "Gallery: Seagull Band" },
       { name: "description", content: "Portraits, details and moments from Seagull Band's performances at Carnival Calabar." },
-      { property: "og:title", content: "Gallery — Seagull Band" },
+      { property: "og:title", content: "Gallery: Seagull Band" },
       { property: "og:description", content: "A visual archive of Coastal Majesty." },
     ],
   }),
@@ -18,13 +18,13 @@ export const Route = createFileRoute("/gallery")({
 });
 
 const images = [
-  { src: hero, alt: "Performers at sunset — 2025 · Coastal Majesty", span: "row-span-2" },
-  { src: g1, alt: "Dancer mid-performance — 2025 · Coastal Majesty", span: "row-span-2" },
-  { src: g2, alt: "Costume detail — 2025 · Coastal Majesty", span: "" },
-  { src: about, alt: "Portrait in headdress — 2025 · Coastal Majesty", span: "row-span-2" },
-  { src: parade, alt: "Parade at dusk — 2025 · Coastal Majesty", span: "" },
-  { src: g3, alt: "Group of performers — 2025 · Coastal Majesty", span: "" },
-  { src: g4, alt: "Solo performer — 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: hero, alt: "Performers at sunset, 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: g1, alt: "Dancer mid-performance, 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: g2, alt: "Costume detail, 2025 · Coastal Majesty", span: "" },
+  { src: about, alt: "Portrait in headdress, 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: parade, alt: "Parade at dusk, 2025 · Coastal Majesty", span: "" },
+  { src: g3, alt: "Group of performers, 2025 · Coastal Majesty", span: "" },
+  { src: g4, alt: "Solo performer, 2025 · Coastal Majesty", span: "row-span-2" },
   { src: history, alt: "Archival photograph", span: "" },
   { src: awardsImg, alt: "Award trophy", span: "" },
 ];
@@ -37,7 +37,7 @@ function Gallery() {
       <PageHeader
         eyebrow="Gallery"
         title="Frames of Coastal Majesty."
-        intro="A curated visual archive — portraits, textures, and streets alive with light and movement."
+        intro="A curated visual archive, portraits, textures, and streets alive with light and movement."
         image={g4}
       />
 

@@ -21,9 +21,9 @@ import {
 export const Route = createFileRoute("/sponsorship")({
   head: () => ({
     meta: [
-      { title: "Corporate Partnerships — Seagull Band" },
+      { title: "Corporate Partnerships: Seagull Band" },
       { name: "description", content: "Partner with Seagull Band, one of Africa's leading cultural institutions. Sponsorship packages, ESG opportunities and brand activations at Calabar Carnival 2026." },
-      { property: "og:title", content: "Corporate Partnerships — Seagull Band" },
+      { property: "og:title", content: "Corporate Partnerships: Seagull Band" },
       { property: "og:description", content: "Audience reach, media exposure, tourism impact and ESG opportunities for global partners." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,10 +37,10 @@ export const Route = createFileRoute("/sponsorship")({
 const whyPillars = [
   { icon: Users, title: "Audience Reach", body: "500+ performers on the boulevard, 2M+ live spectators and an engaged diaspora audience across three continents." },
   { icon: Tv, title: "Media Exposure", body: "National broadcast, tier-1 press coverage and premium digital storytelling reaching an estimated 40M viewers annually." },
-  { icon: Plane, title: "Tourism Impact", body: "A cornerstone of Cross River State's cultural tourism economy — driving flights, hospitality and hospitality spend." },
+  { icon: Plane, title: "Tourism Impact", body: "A cornerstone of Cross River State's cultural tourism economy, driving flights, hospitality and hospitality spend." },
   { icon: HeartHandshake, title: "Community Development", body: "Year-round employment for hundreds of artisans, dancers and youth across our academies and ateliers." },
   { icon: Leaf, title: "ESG Opportunities", body: "Sustainability, cultural preservation and youth empowerment programmes aligned to global ESG frameworks." },
-  { icon: Globe2, title: "Global Platform", body: "A cultural export from Nigeria to the world — from Lagos and Accra to London, Atlanta and beyond." },
+  { icon: Globe2, title: "Global Platform", body: "A cultural export from Nigeria to the world, from Lagos and Accra to London, Atlanta and beyond." },
 ];
 
 const stats = [
@@ -71,7 +71,7 @@ const matrix: Array<{ feature: string; values: (boolean | string)[] }> = [
 
 const testimonials = [
   { quote: "Partnering with Seagull Band gave our brand an authenticity and scale no traditional media campaign could match. It is culture, and it is craft.", name: "Group Head, Marketing", org: "Leading Nigerian Bank" },
-  { quote: "The professionalism of the Seagull team — from creative brief to activation — matched anything we've experienced with global cultural institutions.", name: "Regional Director", org: "Global Consumer Brand" },
+  { quote: "The professionalism of the Seagull team, from creative brief to activation, matched anything we've experienced with global cultural institutions.", name: "Regional Director", org: "Global Consumer Brand" },
   { quote: "Their commitment to community and sustainability made this an obvious ESG partnership for our foundation.", name: "Executive Trustee", org: "Corporate Foundation" },
 ];
 
@@ -274,7 +274,7 @@ function Sponsorship() {
           </div>
 
           <form
-            onSubmit={(e) => { e.preventDefault(); alert("Thank you — our partnerships team will be in touch."); }}
+            onSubmit={(e) => { e.preventDefault(); alert("Thank you, our partnerships team will be in touch."); }}
             className="grid gap-4"
           >
             <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -317,7 +317,7 @@ function Sponsorship() {
               A rare opportunity to be inscribed on the founding donor wall of Nigeria's first carnival museum. Founding donors receive permanent recognition, private previews and lifetime programme access.
             </p>
             <form
-              onSubmit={(e) => { e.preventDefault(); alert("Thank you — a founding donor liaison will contact you personally."); }}
+              onSubmit={(e) => { e.preventDefault(); alert("Thank you, a founding donor liaison will contact you personally."); }}
               className="mt-10 grid gap-4"
             >
               <input required placeholder="Full name (as it should appear on the donor wall)" value={museum.name} onChange={(e) => setMuseum({ ...museum, name: e.target.value })}
@@ -327,10 +327,10 @@ function Sponsorship() {
               <select value={museum.amount} onChange={(e) => setMuseum({ ...museum, amount: e.target.value })}
                 className="rounded-sm border border-border bg-white px-4 py-3 text-sm text-charcoal focus:border-crimson focus:outline-none">
                 <option value="">Select contribution tier</option>
-                <option>Patron — ₦10M</option>
-                <option>Benefactor — ₦25M</option>
-                <option>Founding Donor — ₦50M+</option>
-                <option>Corporate Founding Partner — ₦100M+</option>
+                <option>Patron, ₦10M</option>
+                <option>Benefactor, ₦25M</option>
+                <option>Founding Donor, ₦50M+</option>
+                <option>Corporate Founding Partner, ₦100M+</option>
               </select>
               <textarea rows={3} placeholder="Dedication or intent (optional)" value={museum.intent} onChange={(e) => setMuseum({ ...museum, intent: e.target.value })}
                 className="rounded-sm border border-border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-muted-foreground/60 focus:border-crimson focus:outline-none" />

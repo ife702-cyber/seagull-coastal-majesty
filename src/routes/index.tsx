@@ -20,17 +20,17 @@ import { CountUp } from "@/components/site/CountUp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Seagull Band — Leading Africa's Biggest Street Party Since 2004" },
+      { title: "Seagull Band: Leading Africa's Biggest Street Party Since 2004" },
       {
         name: "description",
         content:
-          "For over 20 years, Seagull Band has led the Calabar Carnival — Africa's Biggest Street Party. 500+ members, award-winning performances, and a cultural legacy reaching millions.",
+          "For over 20 years, Seagull Band has led the Calabar Carnival, Africa's Biggest Street Party. 500+ members, award-winning performances, and a cultural legacy reaching millions.",
       },
-      { property: "og:title", content: "Seagull Band — Africa's Biggest Street Party" },
+      { property: "og:title", content: "Seagull Band: Africa's Biggest Street Party" },
       {
         property: "og:description",
         content:
-          "Two decades of cultural excellence. Join the band, sponsor the movement, or witness the 2026 procession — Rethinking Our Collective Destiny.",
+          "Two decades of cultural excellence. Join the band, sponsor the movement, or witness the 2026 procession, Rethinking Our Collective Destiny.",
       },
       { property: "og:image", content: img.hero },
       { name: "twitter:image", content: img.hero },
@@ -174,7 +174,7 @@ function Home() {
           }}
         />
 
-        {/* content — centered, editorial, generous whitespace */}
+        {/* content, centered, editorial, generous whitespace */}
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
           <div className="reveal flex flex-col items-center">
             {/* Logo mark */}
@@ -184,17 +184,15 @@ function Home() {
               </span>
             </div>
 
-            {/* Small label */}
-            <div className="mb-12 md:mb-16 text-[10px] md:text-[11px] tracking-[0.45em] uppercase text-gold">
-              Calabar Carnival · December 2026
-            </div>
+
+
 
             {/* Headline */}
             <h1 className="font-display text-[clamp(2.75rem,7vw,7rem)] leading-[0.95] text-ivory text-balance max-w-[16ch]">
               A Carnival, Staged as a <em className="not-italic text-gold-shimmer">Story.</em>
             </h1>
 
-            {/* Supporting sentence — max 2 lines */}
+            {/* Supporting sentence, max 2 lines */}
             <p className="mt-12 md:mt-16 max-w-xl text-base md:text-lg text-ivory/80 leading-relaxed text-balance">
               Two decades on the boulevard, staged with the craft of a couture house.
             </p>
@@ -235,7 +233,7 @@ function Home() {
             </h2>
           </div>
           <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-            Seagull Band is a founding force of the Calabar Carnival — 500 performers strong, two
+            Seagull Band is a founding force of the Calabar Carnival, 500 performers strong, two
             decades of craft, and a living cultural institution that carries the coastal spirit of
             Cross River State to millions each year. A founding band, a school for craft, and a
             global cultural ambassador.
@@ -278,7 +276,7 @@ function Home() {
             <div className="max-w-2xl">
               <div className="eyebrow !text-gold">On the streets of Calabar</div>
               <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-tight text-balance">
-                Africa's Biggest Street Party — and we bring the tide.
+                Africa's Biggest Street Party, and we bring the tide.
               </h2>
               <Link
                 to="/carnival-experience"
@@ -341,7 +339,7 @@ function Home() {
               </h2>
             </div>
             <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-              Rehearsals, open studios and the December procession — mark your calendar for the
+              Rehearsals, open studios and the December procession, mark your calendar for the
               2026 Seagull season.
             </p>
           </div>
@@ -529,7 +527,7 @@ function Home() {
           Follow the road to Carnival 2026.
         </h2>
         <p className="mt-6 max-w-xl mx-auto text-foreground/70 leading-relaxed">
-          Studio dispatches, rehearsal previews and the definitive Seagull season calendar — sent
+          Studio dispatches, rehearsal previews and the definitive Seagull season calendar, sent
           once a month, never more.
         </p>
         <form

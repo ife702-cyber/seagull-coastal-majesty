@@ -6,9 +6,9 @@ import { GraduationCap, HandHeart, Globe2, Palette, ArrowRight } from "lucide-re
 export const Route = createFileRoute("/beyond-december")({
   head: () => ({
     meta: [
-      { title: "Beyond December — Seagull Band" },
-      { name: "description", content: "Seagull Band's year-round work: cultural education, community outreach, artisan development, and international ambassadorship — carrying the coastal spirit far beyond Carnival Calabar." },
-      { property: "og:title", content: "Beyond December — Year-round with Seagull Band" },
+      { title: "Beyond December: Seagull Band" },
+      { name: "description", content: "Seagull Band's year-round work: cultural education, community outreach, artisan development, and international ambassadorship, carrying the coastal spirit far beyond Carnival Calabar." },
+      { property: "og:title", content: "Beyond December, Year-round with Seagull Band" },
       { property: "og:description", content: "Education, community, craft and international ambassadorship." },
       { property: "og:image", content: img.about },
       { name: "twitter:image", content: img.about },
@@ -18,17 +18,17 @@ export const Route = createFileRoute("/beyond-december")({
 });
 
 const programmes = [
-  { icon: GraduationCap, title: "Cultural Academy", body: "Workshops in dance, drum, costume design and stagecraft — training the next generation of Cross River performers." },
-  { icon: HandHeart, title: "Community Outreach", body: "Health drives, school visits and youth mentorship across Calabar and beyond — carnival as service, not just spectacle." },
-  { icon: Palette, title: "Artisan Atelier", body: "A year-round studio for feather-workers, beaders, and tailors — preserving craft and creating livelihoods." },
+  { icon: GraduationCap, title: "Cultural Academy", body: "Workshops in dance, drum, costume design and stagecraft, training the next generation of Cross River performers." },
+  { icon: HandHeart, title: "Community Outreach", body: "Health drives, school visits and youth mentorship across Calabar and beyond, carnival as service, not just spectacle." },
+  { icon: Palette, title: "Artisan Atelier", body: "A year-round studio for feather-workers, beaders, and tailors, preserving craft and creating livelihoods." },
   { icon: Globe2, title: "Cultural Diplomacy", body: "Delegations, exhibitions and appearances that carry the coastal story of Cross River State to international stages." },
 ];
 
 const hubs = [
-  { to: "/beyond/house-of-culture", eyebrow: "Flagship", title: "House of Culture & Museum", body: "A permanent home for the coastal story — galleries, archives, donor wall and a virtual museum preview.", image: img.stage },
-  { to: "/beyond/siarp", eyebrow: "Residency", title: "S.I.A.R.P.", body: "The Seagull International Artists Residency Programme — twelve artists, six weeks, one coastline.", image: img.about },
+  { to: "/beyond/house-of-culture", eyebrow: "Flagship", title: "House of Culture & Museum", body: "A permanent home for the coastal story, galleries, archives, donor wall and a virtual museum preview.", image: img.stage },
+  { to: "/beyond/siarp", eyebrow: "Residency", title: "S.I.A.R.P.", body: "The Seagull International Artists Residency Programme, twelve artists, six weeks, one coastline.", image: img.about },
   { to: "/beyond/gull-nest", eyebrow: "Incubator", title: "The Gull Nest", body: "Costume, floats, digital storytelling, AR/VR and youth mentorship inside the working atelier.", image: img.g3 },
-  { to: "/beyond/touring-exhibition", eyebrow: "Touring", title: "Touring Exhibition", body: "Lagos, Abuja, Accra, London, Atlanta — book the exhibition into your city.", image: img.parade },
+  { to: "/beyond/touring-exhibition", eyebrow: "Touring", title: "Touring Exhibition", body: "Lagos, Abuja, Accra, London, Atlanta, book the exhibition into your city.", image: img.parade },
   { to: "/beyond/green-carnival-labs", eyebrow: "Sustainability", title: "Green Carnival Labs", body: "Recycled materials, bio-innovation, tree planting and a measurable path to a low-carbon parade.", image: img.g1 },
 ] as const;
 
@@ -38,7 +38,7 @@ function BeyondDecember() {
       <PageHeader
         eyebrow="Year-round work"
         title="Carnival is one week. Culture is every day."
-        intro="Beyond December, Seagull Band is a living cultural institution — teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."
+        intro="Beyond December, Seagull Band is a living cultural institution, teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."
         image={img.about}
       />
 
@@ -48,7 +48,7 @@ function BeyondDecember() {
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
             Five year-round initiatives.
           </h2>
-          <p className="mt-6 text-foreground/75 leading-relaxed">A permanent museum, an international residency, a youth incubator, a touring exhibition and a sustainability lab — the architecture of Seagull beyond the parade.</p>
+          <p className="mt-6 text-foreground/75 leading-relaxed">A permanent museum, an international residency, a youth incubator, a touring exhibition and a sustainability lab, the architecture of Seagull beyond the parade.</p>
         </div>
         <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {hubs.map((h) => (
@@ -97,7 +97,7 @@ function BeyondDecember() {
             Rooted in the coast. Present on the world stage.
           </h2>
           <p className="mt-6 max-w-2xl mx-auto text-ivory/85 leading-relaxed">
-            From classrooms in Calabar to festivals abroad, Seagull's year-round work is what makes December possible — and what makes the culture last.
+            From classrooms in Calabar to festivals abroad, Seagull's year-round work is what makes December possible, and what makes the culture last.
           </p>
           <Link to="/sponsorship" className="mt-10 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition">
             Support the programmes <ArrowRight className="h-4 w-4" />
