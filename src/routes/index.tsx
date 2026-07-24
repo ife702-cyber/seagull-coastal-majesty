@@ -172,12 +172,7 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
         }`}
       >
         {endValue !== null ? (
-          <>
-            <span className="sr-only">{fact.value}</span>
-            <span aria-hidden="true">
-              <CountUp end={endValue} suffix={suffix} duration={2000} />
-            </span>
-          </>
+          <CountUp end={endValue} suffix={suffix} duration={2000} />
         ) : (
           fact.value
         )}
