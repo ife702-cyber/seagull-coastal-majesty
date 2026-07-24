@@ -9,6 +9,8 @@ import g1 from "./g1-hd.png.asset.json";
 import g2 from "./IMG_4021.jpg.asset.json";
 import g3 from "./g3-hd.png.asset.json";
 import g4 from "./g4-hd.png.asset.json";
+import gPeacock from "./gallery-peacock.jpg.asset.json";
+import gTroupe from "./gallery-troupe.jpg.asset.json";
 
 export const img = {
   hero: hero.url,
@@ -22,4 +24,6 @@ export const img = {
   g2: g2.url,
   g3: g3.url,
   g4: g4.url,
+  gPeacock: gPeacock.url,
+  gTroupe: gTroupe.url,
 };
