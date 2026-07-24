@@ -16,7 +16,7 @@ import {
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
-import { CountUp } from "@/components/site/CountUp";
+import { CountUp, useInView } from "@/components/site/CountUp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -151,6 +151,33 @@ const sponsors = [
   "MTN Nigeria",
   "Guinness",
 ];
+
+function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: number }) {
+  const { ref, inView } = useInView<HTMLDivElement>(0.2);
+  const numericMatch = fact.value.match(/^(\d+)/);
+  const suffix = fact.value.replace(/^\d+/, "");
+  return (
+    <div
+      ref={ref}
+      className={`flex flex-col items-center text-center px-2 md:px-4 transition-all duration-1000 ${
+        index !== quickFacts.length - 1 ? "md:border-r md:border-border/40" : ""
+      } ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+      style={{ transitionDelay: `${index * 120}ms` }}
+    >
+      <fact.icon className="h-5 w-5 text-carnival/80 mb-5" strokeWidth={1.5} />
+      <div
+        className={`font-display leading-none text-crimson ${
+          fact.wide ? "text-xl md:text-2xl text-balance" : "text-4xl md:text-5xl"
+        }`}
+      >
+        {numericMatch ? <CountUp end={Number(numericMatch[1])} suffix={suffix} duration={2000} /> : fact.value}
+      </div>
+      <div className="mt-3 text-[11px] md:text-xs tracking-[0.2em] uppercase text-foreground/60">
+        {fact.label}
+      </div>
+    </div>
+  );
+}
 
 function Home() {
   return (
