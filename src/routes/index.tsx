@@ -16,7 +16,6 @@ import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { CountUp } from "@/components/site/CountUp";
-import { SeagullLogo } from "@/components/site/Logo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -178,11 +177,6 @@ function Home() {
         {/* content, left-aligned, editorial, generous whitespace */}
         <div className="relative z-10 flex h-full items-center px-8 md:px-16 lg:px-24">
           <div className="reveal flex flex-col items-start max-w-3xl">
-            {/* Logo mark */}
-            <div className="mb-16 md:mb-20">
-              <SeagullLogo tone="light" showTagline={false} />
-            </div>
-
             {/* Headline */}
             <h1 className="font-display text-[clamp(2.75rem,7vw,7rem)] leading-[0.95] text-ivory text-balance max-w-[16ch]">
               A Carnival, Staged as a <em className="not-italic text-gold-shimmer">Story.</em>
@@ -203,11 +197,10 @@ function Home() {
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/carnival-experience"
+                to="/about"
                 className="group inline-flex items-center gap-3 rounded-full border border-ivory/50 px-9 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-ivory/10"
               >
-                <Play className="h-3.5 w-3.5" />
-                Watch the Film
+                Explore Our Story
               </Link>
             </div>
           </div>
