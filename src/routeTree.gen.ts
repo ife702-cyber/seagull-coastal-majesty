@@ -14,6 +14,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as PerformancesRouteImport } from './routes/performances'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as HistoryRouteImport } from './routes/history'
@@ -53,6 +54,11 @@ const PerformancesRoute = PerformancesRouteImport.update({
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeadershipRoute = LeadershipRouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/media': typeof MediaRoute
   '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
@@ -211,6 +220,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/join'
     | '/leadership'
+    | '/media'
     | '/news'
     | '/performances'
     | '/shop'
@@ -233,6 +243,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/join'
     | '/leadership'
+    | '/media'
     | '/news'
     | '/performances'
     | '/shop'
@@ -255,6 +266,7 @@ export interface FileRouteTypes {
     | '/history'
     | '/join'
     | '/leadership'
+    | '/media'
     | '/news'
     | '/performances'
     | '/shop'
@@ -278,6 +290,7 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   JoinRoute: typeof JoinRoute
   LeadershipRoute: typeof LeadershipRoute
+  MediaRoute: typeof MediaRoute
   NewsRoute: typeof NewsRoute
   PerformancesRoute: typeof PerformancesRoute
   ShopRoute: typeof ShopRoute
@@ -325,6 +338,13 @@ declare module '@tanstack/react-router' {
       path: '/news'
       fullPath: '/news'
       preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/leadership': {
@@ -446,6 +466,7 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   JoinRoute: JoinRoute,
   LeadershipRoute: LeadershipRoute,
+  MediaRoute: MediaRoute,
   NewsRoute: NewsRoute,
   PerformancesRoute: PerformancesRoute,
   ShopRoute: ShopRoute,
