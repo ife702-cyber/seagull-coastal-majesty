@@ -175,18 +175,13 @@ function Home() {
           }}
         />
 
-        {/* content, centered, editorial, generous whitespace */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
-          <div className="reveal flex flex-col items-center">
+        {/* content, left-aligned, editorial, generous whitespace */}
+        <div className="relative z-10 flex h-full items-center px-8 md:px-16 lg:px-24">
+          <div className="reveal flex flex-col items-start max-w-3xl">
             {/* Logo mark */}
-            <div className="mb-14 md:mb-20">
-              <span className="font-display text-3xl md:text-4xl tracking-[0.35em] text-ivory/95">
-                SEAGULL
-              </span>
+            <div className="mb-16 md:mb-20">
+              <SeagullLogo tone="light" showTagline={false} />
             </div>
-
-
-
 
             {/* Headline */}
             <h1 className="font-display text-[clamp(2.75rem,7vw,7rem)] leading-[0.95] text-ivory text-balance max-w-[16ch]">
@@ -194,12 +189,12 @@ function Home() {
             </h1>
 
             {/* Supporting sentence, max 2 lines */}
-            <p className="mt-12 md:mt-16 max-w-xl text-base md:text-lg text-ivory/80 leading-relaxed text-balance">
+            <p className="mt-12 md:mt-16 max-w-lg text-base md:text-lg text-ivory/80 leading-relaxed text-balance">
               Two decades on the boulevard, staged with the craft of a couture house.
             </p>
 
             {/* CTAs */}
-            <div className="mt-16 md:mt-20 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-16 md:mt-20 flex flex-wrap items-center gap-4">
               <Link
                 to="/join"
                 className="group inline-flex items-center gap-3 rounded-full bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold"
