@@ -26,6 +26,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BeyondSiarpRouteImport } from './routes/beyond/siarp'
 import { Route as BeyondHouseOfCultureRouteImport } from './routes/beyond/house-of-culture'
+import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
 
 const SponsorshipRoute = SponsorshipRouteImport.update({
   id: '/sponsorship',
@@ -112,6 +113,11 @@ const BeyondHouseOfCultureRoute = BeyondHouseOfCultureRouteImport.update({
   path: '/beyond/house-of-culture',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BeyondGullNestRoute = BeyondGullNestRouteImport.update({
+  id: '/beyond/gull-nest',
+  path: '/beyond/gull-nest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -129,6 +135,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
   '/beyond/siarp': typeof BeyondSiarpRoute
 }
@@ -148,6 +155,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
   '/beyond/siarp': typeof BeyondSiarpRoute
 }
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
   '/beyond/siarp': typeof BeyondSiarpRoute
 }
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/beyond/gull-nest'
     | '/beyond/house-of-culture'
     | '/beyond/siarp'
   fileRoutesByTo: FileRoutesByTo
@@ -208,6 +218,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/beyond/gull-nest'
     | '/beyond/house-of-culture'
     | '/beyond/siarp'
   id:
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/beyond/gull-nest'
     | '/beyond/house-of-culture'
     | '/beyond/siarp'
   fileRoutesById: FileRoutesById
@@ -247,6 +259,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SponsorshipRoute: typeof SponsorshipRoute
+  BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondHouseOfCultureRoute: typeof BeyondHouseOfCultureRoute
   BeyondSiarpRoute: typeof BeyondSiarpRoute
 }
@@ -372,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeyondHouseOfCultureRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/beyond/gull-nest': {
+      id: '/beyond/gull-nest'
+      path: '/beyond/gull-nest'
+      fullPath: '/beyond/gull-nest'
+      preLoaderRoute: typeof BeyondGullNestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -391,6 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SponsorshipRoute: SponsorshipRoute,
+  BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondHouseOfCultureRoute: BeyondHouseOfCultureRoute,
   BeyondSiarpRoute: BeyondSiarpRoute,
 }
