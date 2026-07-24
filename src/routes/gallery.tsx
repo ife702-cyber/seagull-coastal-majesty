@@ -58,7 +58,30 @@ function Gallery() {
         image={g4}
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+      {/* Featured video */}
+      <section className="mx-auto max-w-5xl px-6 py-20 md:py-28">
+        <div className="text-center mb-10 reveal">
+          <div className="eyebrow">In Motion</div>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Watch Seagull Band in Action.</h2>
+        </div>
+        <div className="overflow-hidden rounded-lg shadow-elegant bg-charcoal reveal">
+          <div className="relative aspect-video w-full">
+            <iframe
+              className="absolute inset-0 h-full w-full"
+              src="https://www.youtube.com/embed/mZFZ95mVim4?si=DbrUPWzWrC5cVYTz"
+              title="YouTube video player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+        <p className="mt-5 text-center text-sm text-foreground/60">
+          Video courtesy of Ebele Enemchukwu via YouTube.
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pb-20 md:pb-28">
         <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] md:auto-rows-[220px] gap-3 md:gap-4">
           {items.map((it, i) => (
             <button
