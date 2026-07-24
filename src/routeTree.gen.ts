@@ -24,6 +24,7 @@ import { Route as BeyondDecemberRouteImport } from './routes/beyond-december'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BeyondSiarpRouteImport } from './routes/beyond/siarp'
 import { Route as BeyondHouseOfCultureRouteImport } from './routes/beyond/house-of-culture'
 
 const SponsorshipRoute = SponsorshipRouteImport.update({
@@ -101,6 +102,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BeyondSiarpRoute = BeyondSiarpRouteImport.update({
+  id: '/beyond/siarp',
+  path: '/beyond/siarp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BeyondHouseOfCultureRoute = BeyondHouseOfCultureRouteImport.update({
   id: '/beyond/house-of-culture',
   path: '/beyond/house-of-culture',
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
+  '/beyond/siarp': typeof BeyondSiarpRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
+  '/beyond/siarp': typeof BeyondSiarpRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
+  '/beyond/siarp': typeof BeyondSiarpRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sponsorship'
     | '/beyond/house-of-culture'
+    | '/beyond/siarp'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sponsorship'
     | '/beyond/house-of-culture'
+    | '/beyond/siarp'
   id:
     | '__root__'
     | '/'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sponsorship'
     | '/beyond/house-of-culture'
+    | '/beyond/siarp'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SponsorshipRoute: typeof SponsorshipRoute
   BeyondHouseOfCultureRoute: typeof BeyondHouseOfCultureRoute
+  BeyondSiarpRoute: typeof BeyondSiarpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -345,6 +358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/beyond/siarp': {
+      id: '/beyond/siarp'
+      path: '/beyond/siarp'
+      fullPath: '/beyond/siarp'
+      preLoaderRoute: typeof BeyondSiarpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/beyond/house-of-culture': {
       id: '/beyond/house-of-culture'
       path: '/beyond/house-of-culture'
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SponsorshipRoute: SponsorshipRoute,
   BeyondHouseOfCultureRoute: BeyondHouseOfCultureRoute,
+  BeyondSiarpRoute: BeyondSiarpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
