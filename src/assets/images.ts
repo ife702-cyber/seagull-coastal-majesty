@@ -11,6 +11,11 @@ import g3 from "./g3-hd.png.asset.json";
 import g4 from "./g4-hd.png.asset.json";
 import gPeacock from "./gallery-peacock.jpg.asset.json";
 import gTroupe from "./gallery-troupe.jpg.asset.json";
+import gFloat from "./gallery-float.jpg.asset.json";
+import gLineup from "./gallery-lineup.jpg.asset.json";
+import gAward from "./gallery-award.jpg.asset.json";
+import vParade from "./gallery-parade.mp4.asset.json";
+import vStage from "./gallery-stage.mp4.asset.json";
 
 export const img = {
   hero: hero.url,
@@ -26,4 +31,9 @@ export const img = {
   g4: g4.url,
   gPeacock: gPeacock.url,
   gTroupe: gTroupe.url,
+  gFloat: gFloat.url,
+  gLineup: gLineup.url,
+  gAward: gAward.url,
+  vParade: vParade.url,
+  vStage: vStage.url,
 };
