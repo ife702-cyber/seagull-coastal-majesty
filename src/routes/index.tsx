@@ -304,15 +304,17 @@ function Home() {
               <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-tight text-balance">
                 Africa's Biggest Street Party, and we bring the tide.
               </h2>
-              <Link
-                to="/carnival-experience"
+              <a
+                href="https://www.youtube.com/embed/mZFZ95mVim4?si=DbrUPWzWrC5cVYTz"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/40 group-hover:border-gold">
                   <Play className="h-4 w-4" />
                 </span>
-                Experience the 2026 procession
-              </Link>
+                Experience the 2025 procession
+              </a>
             </div>
           </div>
         </div>
