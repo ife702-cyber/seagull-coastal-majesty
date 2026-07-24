@@ -6,8 +6,8 @@ const history = img.history;
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "History — Seagull Band" },
-      { name: "description", content: "From 2009 to today — the timeline of Seagull Band, from founding to award-winning performances at Carnival Calabar." },
+      { title: "History: Seagull Band" },
+      { name: "description", content: "From 2009 to today, the timeline of Seagull Band, from founding to award-winning performances at Carnival Calabar." },
       { property: "og:title", content: "History of Seagull Band" },
       { property: "og:description", content: "A timeline of milestones from 2009 to today." },
     ],
@@ -17,18 +17,18 @@ export const Route = createFileRoute("/history")({
 
 const timeline = [
   { year: "2009", title: "Band Established", body: "Seagull Band takes to the streets of Calabar for the first time, planting its flag in crimson." },
-  { year: "2020", title: "Seagull Excellence", body: "A defining year of artistic recognition — the band's craft is honoured on the Carnival stage." },
+  { year: "2020", title: "Seagull Excellence", body: "A defining year of artistic recognition, the band's craft is honoured on the Carnival stage." },
   { year: "2021", title: "Elegant Performance Award", body: "Grace and precision earn Seagull the Elegant Performance distinction." },
-  { year: "2022", title: "Grace and Power Award", body: "A landmark performance blends refinement with raw energy — a signature Seagull moment." },
+  { year: "2022", title: "Grace and Power Award", body: "A landmark performance blends refinement with raw energy, a signature Seagull moment." },
   { year: "2023", title: "Coastal Majesty Award", body: "The theme becomes a title. Seagull is crowned for its embodiment of Coastal Majesty." },
-  { year: "Recent", title: "Overall Second Place", body: "Seagull secures Overall Second Place at Carnival Calabar — cementing its status among Africa's finest." },
+  { year: "Recent", title: "Overall Second Place", body: "Seagull secures Overall Second Place at Carnival Calabar, cementing its status among Africa's finest." },
 ];
 
 function History() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Our story · 2009 — Today"
+        eyebrow="Our story · 2009, Today"
         title="Fifteen years of coastal glory."
         intro="A living timeline of a band that turned a coastal metaphor into carnival royalty."
         image={history}

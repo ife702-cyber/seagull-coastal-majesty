@@ -7,9 +7,9 @@ import { Play } from "lucide-react";
 export const Route = createFileRoute("/performances")({
   head: () => ({
     meta: [
-      { title: "Performances — Seagull Band" },
-      { name: "description", content: "Coastal Majesty Display, Grace and Power Show, Elegant Coastal Performance and the Seagull Finale — signature performances of Seagull Band." },
-      { property: "og:title", content: "Performances — Seagull Band" },
+      { title: "Performances: Seagull Band" },
+      { name: "description", content: "Coastal Majesty Display, Grace and Power Show, Elegant Coastal Performance and the Seagull Finale, signature performances of Seagull Band." },
+      { property: "og:title", content: "Performances: Seagull Band" },
       { property: "og:description", content: "Signature shows that define the Seagull stage." },
     ],
   }),
@@ -17,10 +17,10 @@ export const Route = createFileRoute("/performances")({
 });
 
 const shows = [
-  { name: "Coastal Majesty Display", img: hero, tag: "Signature", desc: "The band's flagship set — a living portrait of the coast in motion, told in feathers, tide and fire." },
-  { name: "Grace and Power Show", img: g4, tag: "Award-winning", desc: "Refinement meets raw energy — the performance that earned the Grace and Power Award." },
-  { name: "Elegant Coastal Performance", img: g1, tag: "Choreography", desc: "A study in poise — precision choreography wrapped in crimson silk and gold." },
-  { name: "Seagull Finale", img: g3, tag: "Closing act", desc: "The final flourish — all 190 members, one sweeping crescendo that closes the parade." },
+  { name: "Coastal Majesty Display", img: hero, tag: "Signature", desc: "The band's flagship set, a living portrait of the coast in motion, told in feathers, tide and fire." },
+  { name: "Grace and Power Show", img: g4, tag: "Award-winning", desc: "Refinement meets raw energy, the performance that earned the Grace and Power Award." },
+  { name: "Elegant Coastal Performance", img: g1, tag: "Choreography", desc: "A study in poise, precision choreography wrapped in crimson silk and gold." },
+  { name: "Seagull Finale", img: g3, tag: "Closing act", desc: "The final flourish, all 190 members, one sweeping crescendo that closes the parade." },
 ];
 
 function Performances() {
@@ -29,7 +29,7 @@ function Performances() {
       <PageHeader
         eyebrow="Performances"
         title="Four acts. One coast."
-        intro="Signature shows that make Seagull Band unmistakable — each one an act of storytelling, precision and pride."
+        intro="Signature shows that make Seagull Band unmistakable, each one an act of storytelling, precision and pride."
         image={parade}
       />
 

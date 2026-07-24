@@ -6,8 +6,8 @@ import { Scissors, Boxes, Video, Glasses, GraduationCap, Star, ArrowRight } from
 export const Route = createFileRoute("/beyond/gull-nest")({
   head: () => ({
     meta: [
-      { title: "The Gull Nest Creative Incubator — Beyond December" },
-      { name: "description", content: "A youth-led incubator for costume design, float building, digital storytelling and AR/VR — mentored by Seagull's masters." },
+      { title: "The Gull Nest Creative Incubator, Beyond December" },
+      { name: "description", content: "A youth-led incubator for costume design, float building, digital storytelling and AR/VR, mentored by Seagull's masters." },
       { property: "og:title", content: "The Gull Nest Creative Incubator" },
       { property: "og:description", content: "Costume, floats, digital storytelling, AR/VR and youth mentorship." },
       { property: "og:image", content: img.g3 },
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/beyond/gull-nest")({
 });
 
 const tracks = [
-  { icon: Scissors, title: "Costume Design", body: "From sketch to feather — pattern-making, beading and construction under the Seagull atelier." },
+  { icon: Scissors, title: "Costume Design", body: "From sketch to feather, pattern-making, beading and construction under the Seagull atelier." },
   { icon: Boxes, title: "Float Building", body: "Engineering, sculpture and finish for the parade's largest moving pieces." },
   { icon: Video, title: "Digital Storytelling", body: "Editorial photography, documentary film and social craft for the next generation of audiences." },
   { icon: Glasses, title: "AR / VR Projects", body: "Immersive experiences that let audiences step inside the costume and onto the road." },
@@ -44,7 +44,7 @@ function GullNest() {
       <PageHeader
         eyebrow="Beyond December · Incubator"
         title="Where the next carnival is being made."
-        intro="The Gull Nest is a year-round incubator for young Cross River creatives — costume, floats, film, AR/VR and mentorship, run inside the working Seagull atelier."
+        intro="The Gull Nest is a year-round incubator for young Cross River creatives, costume, floats, film, AR/VR and mentorship, run inside the working Seagull atelier."
         image={img.g3}
       />
 

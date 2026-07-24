@@ -6,9 +6,9 @@ import { ArrowRight, Sparkles, Music, Crown, Flame } from "lucide-react";
 export const Route = createFileRoute("/carnival-experience")({
   head: () => ({
     meta: [
-      { title: "Carnival Experience — Seagull Band" },
+      { title: "Carnival Experience: Seagull Band" },
       { name: "description", content: "Inside Seagull Band's Carnival Calabar experience: the 2026 theme Rethinking Our Collective Destiny, costume ateliers, choreography, and the road march that turns Calabar into Africa's Biggest Street Party." },
-      { property: "og:title", content: "Carnival Experience — Seagull Band" },
+      { property: "og:title", content: "Carnival Experience: Seagull Band" },
       { property: "og:description", content: "The 2026 theme, the costumes, the choreography, and the road march." },
       { property: "og:image", content: img.parade },
       { name: "twitter:image", content: img.parade },
@@ -18,10 +18,10 @@ export const Route = createFileRoute("/carnival-experience")({
 });
 
 const pillars = [
-  { icon: Sparkles, title: "The Theme", body: "Each carnival, Seagull interprets the year's official theme through a bold visual language. 2026 brings Rethinking Our Collective Destiny — a meditation on unity and imagination." },
+  { icon: Sparkles, title: "The Theme", body: "Each carnival, Seagull interprets the year's official theme through a bold visual language. 2026 brings Rethinking Our Collective Destiny, a meditation on unity and imagination." },
   { icon: Crown, title: "The Costumes", body: "Months of design, feather-work, beading and tailoring in the Seagull atelier. Every silhouette is drawn to move, catch light, and read from across the boulevard." },
   { icon: Music, title: "The Choreography", body: "500+ performers rehearsed into a single, breathing formation. Sections rotate, solos ignite, and the whole band moves as one on the 12-kilometre route." },
-  { icon: Flame, title: "The Road March", body: "December in Calabar. Africa's Biggest Street Party. Seagull takes the boulevard in crimson and gold — an unforgettable, cinematic procession." },
+  { icon: Flame, title: "The Road March", body: "December in Calabar. Africa's Biggest Street Party. Seagull takes the boulevard in crimson and gold, an unforgettable, cinematic procession." },
 ];
 
 function CarnivalExperience() {
@@ -46,10 +46,10 @@ function CarnivalExperience() {
           </div>
           <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg leading-relaxed text-foreground/80">
             <p>
-              The 2026 edition invites Cross River — and the world — to imagine what comes next. Seagull answers with a procession built around unity, courage, and the quiet grandeur of the coast.
+              The 2026 edition invites Cross River, and the world, to imagine what comes next. Seagull answers with a procession built around unity, courage, and the quiet grandeur of the coast.
             </p>
             <p>
-              Expect sculptural silhouettes, layered feather-work, and a colour story that moves from deep crimson through ivory and gold — a portrait of a people reaching, together, for the horizon.
+              Expect sculptural silhouettes, layered feather-work, and a colour story that moves from deep crimson through ivory and gold, a portrait of a people reaching, together, for the horizon.
             </p>
           </div>
         </div>

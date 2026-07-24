@@ -7,10 +7,10 @@ import { Trophy } from "lucide-react";
 export const Route = createFileRoute("/awards")({
   head: () => ({
     meta: [
-      { title: "Awards — Seagull Band" },
+      { title: "Awards: Seagull Band" },
       { name: "description", content: "The awards and honours that define Seagull Band's journey at Carnival Calabar." },
-      { property: "og:title", content: "Awards — Seagull Band" },
-      { property: "og:description", content: "Excellence, elegance, grace and majesty — the honours of Seagull Band." },
+      { property: "og:title", content: "Awards: Seagull Band" },
+      { property: "og:description", content: "Excellence, elegance, grace and majesty, the honours of Seagull Band." },
     ],
   }),
   component: Awards,
@@ -19,9 +19,9 @@ export const Route = createFileRoute("/awards")({
 const awards = [
   { year: "2020", name: "Seagull Excellence", desc: "Recognised for craft, discipline and artistic contribution to Carnival Calabar." },
   { year: "2021", name: "Elegant Performance Award", desc: "Honoured for a performance defined by refinement and precision." },
-  { year: "2022", name: "Grace and Power Award", desc: "A landmark night — strength and softness meeting on the same stage." },
+  { year: "2022", name: "Grace and Power Award", desc: "A landmark night, strength and softness meeting on the same stage." },
   { year: "2023", name: "Coastal Majesty Award", desc: "Crowned for the fullest embodiment of the band's signature theme." },
-  { year: "Recent", name: "Overall Second Place — Carnival Calabar", desc: "One of the finest showings in the band's history — cementing our top-tier legacy." },
+  { year: "Recent", name: "Overall Second Place, Carnival Calabar", desc: "One of the finest showings in the band's history, cementing our top-tier legacy." },
 ];
 
 function Awards() {

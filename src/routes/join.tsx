@@ -19,9 +19,9 @@ import {
 export const Route = createFileRoute("/join")({
   head: () => ({
     meta: [
-      { title: "Membership — Join Seagull Band 2026" },
+      { title: "Membership, Join Seagull Band 2026" },
       { name: "description", content: "Become a Dancer, Designer, Volunteer or Diaspora Member. Register, pick your costume size, view rehearsals and pay securely with Paystack or Flutterwave." },
-      { property: "og:title", content: "Join Seagull Band — Membership 2026" },
+      { property: "og:title", content: "Join Seagull Band: Membership 2026" },
       { property: "og:description", content: "Four ways to belong to Africa's leading carnival band." },
       { property: "og:image", content: img.g1 },
       { name: "twitter:image", content: img.g1 },
@@ -67,7 +67,7 @@ const categories: {
     tag: "Craft the collection",
     icon: Palette,
     fee: "By application",
-    feeNote: "Portfolio review — no membership fee",
+    feeNote: "Portfolio review, no membership fee",
     image: img.g4,
     perks: [
       "Atelier studio access & materials budget",
@@ -144,13 +144,13 @@ const faqs = [
 
 const testimonials = [
   {
-    quote: "Walking with Seagull was the most electric week of my life. The costume, the crowd, the discipline of the rehearsals — everything felt world-class.",
+    quote: "Walking with Seagull was the most electric week of my life. The costume, the crowd, the discipline of the rehearsals, everything felt world-class.",
     name: "Amaka Obi",
     role: "Dancer · 2024, 2025",
     image: img.g2,
   },
   {
-    quote: "I flew in from London and Seagull handled everything — airport pickup, hotel, fittings. I only had to show up and shine on Mary Slessor Avenue.",
+    quote: "I flew in from London and Seagull handled everything, airport pickup, hotel, fittings. I only had to show up and shine on Mary Slessor Avenue.",
     name: "Kelechi Umeh",
     role: "Diaspora Member · 2025",
     image: img.g3,
@@ -175,7 +175,7 @@ function Membership() {
       <PageHeader
         eyebrow="Membership 2026"
         title="Belong to the band."
-        intro="Four ways to walk with Seagull — as a Dancer, Designer, Volunteer or Diaspora Member. Register, choose your costume size, secure your place."
+        intro="Four ways to walk with Seagull, as a Dancer, Designer, Volunteer or Diaspora Member. Register, choose your costume size, secure your place."
         image={img.g1}
       />
 
@@ -193,7 +193,7 @@ function Membership() {
         <div className="max-w-2xl">
           <div className="eyebrow">Choose your path</div>
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Membership categories.</h2>
-          <p className="mt-4 text-foreground/70">Every category is a different way to shape carnival — on the street, in the atelier, backstage, or from across the world.</p>
+          <p className="mt-4 text-foreground/70">Every category is a different way to shape carnival, on the street, in the atelier, backstage, or from across the world.</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -457,7 +457,7 @@ function Membership() {
         <div className="relative mx-auto max-w-4xl px-6 py-24 md:py-32 text-center text-ivory">
           <div className="eyebrow !text-gold">The band awaits</div>
           <h2 className="mt-4 font-display text-4xl md:text-6xl leading-tight text-balance">
-            Register now — join us on the boulevard.
+            Register now, join us on the boulevard.
           </h2>
           <p className="mt-6 max-w-xl mx-auto text-ivory/85">
             Complete registration in under three minutes. Pay securely with Paystack or Flutterwave, then join our WhatsApp community for updates.

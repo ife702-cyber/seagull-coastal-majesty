@@ -7,9 +7,9 @@ import { img } from "@/assets/images";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Seagull Band" },
-      { name: "description", content: "Get in touch with Seagull Band — Band House address, phone, email, WhatsApp, social channels, media, partnership and general enquiries." },
-      { property: "og:title", content: "Contact — Seagull Band" },
+      { title: "Contact: Seagull Band" },
+      { name: "description", content: "Get in touch with Seagull Band: Band House address, phone, email, WhatsApp, social channels, media, partnership and general enquiries." },
+      { property: "og:title", content: "Contact: Seagull Band" },
       { property: "og:description", content: "Reach the team behind Carnival Calabar's leading band." },
       { property: "og:image", content: img.g2 },
       { name: "twitter:image", content: img.g2 },
@@ -35,7 +35,7 @@ function Contact() {
       <PageHeader
         eyebrow="Contact"
         title="Speak with the coast."
-        intro="For bookings, media, partnerships and membership enquiries — the Seagull team would love to hear from you."
+        intro="For bookings, media, partnerships and membership enquiries, the Seagull team would love to hear from you."
         image={img.g2}
       />
 
@@ -73,7 +73,7 @@ function Contact() {
             <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">The Seagull Band House.</h2>
             <div className="mt-4 gold-line w-16" />
             <p className="mt-6 text-foreground/75 leading-relaxed max-w-md">
-              Our headquarters and atelier sit along Marian Road in Calabar — steps from the boulevard where Africa's biggest street party comes alive each December.
+              Our headquarters and atelier sit along Marian Road in Calabar, steps from the boulevard where Africa's biggest street party comes alive each December.
             </p>
             <div className="mt-8 overflow-hidden rounded-sm border border-border/70 shadow-[var(--shadow-elegant)]">
               <iframe
@@ -140,7 +140,7 @@ function Contact() {
                 type="submit"
                 className="inline-flex items-center gap-3 rounded-full bg-carnival px-8 py-4 text-sm font-medium text-ivory hover:bg-crimson transition"
               >
-                {sent ? "Message sent — thank you" : `Send ${type} enquiry`}
+                {sent ? "Message sent, thank you" : `Send ${type} enquiry`}
                 <Send className="h-4 w-4" />
               </button>
             </form>

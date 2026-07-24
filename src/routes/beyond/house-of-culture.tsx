@@ -6,8 +6,8 @@ import { Building2, Landmark, Users, Sparkles, ArrowRight } from "lucide-react";
 export const Route = createFileRoute("/beyond/house-of-culture")({
   head: () => ({
     meta: [
-      { title: "Seagull House of Culture & Museum — Beyond December" },
-      { name: "description", content: "A permanent home for Cross River's carnival heritage — galleries, archives, a donor wall and a virtual museum preview." },
+      { title: "Seagull House of Culture & Museum, Beyond December" },
+      { name: "description", content: "A permanent home for Cross River's carnival heritage, galleries, archives, a donor wall and a virtual museum preview." },
       { property: "og:title", content: "Seagull House of Culture & Museum" },
       { property: "og:description", content: "Concept renders, donor wall and virtual museum preview." },
       { property: "og:image", content: img.stage },
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/beyond/house-of-culture")({
 const renders = [
   { title: "The Grand Atrium", body: "A double-height entry hall in coral stone and ivory, framed by a suspended feather installation.", image: img.stage },
   { title: "Heritage Galleries", body: "Rotating exhibits tracing two decades of Seagull costumes, choreography and cultural memory.", image: img.history },
-  { title: "The Atelier Wing", body: "Working studios open to the public — feather-workers, beaders and tailors in residence.", image: img.parade },
+  { title: "The Atelier Wing", body: "Working studios open to the public, feather-workers, beaders and tailors in residence.", image: img.parade },
 ];
 
 const donors = ["Founding Patron", "Cultural Circle", "Atelier Circle", "Coastal Circle", "Community Circle", "Friends of Seagull"];
@@ -31,7 +31,7 @@ function HouseOfCulture() {
       <PageHeader
         eyebrow="Beyond December · Flagship"
         title="A permanent home for the coastal story."
-        intro="The Seagull House of Culture & Museum will anchor Calabar's carnival heritage — a living institution of galleries, archives, ateliers and public programming."
+        intro="The Seagull House of Culture & Museum will anchor Calabar's carnival heritage, a living institution of galleries, archives, ateliers and public programming."
         image={img.stage}
       />
 
@@ -82,7 +82,7 @@ function HouseOfCulture() {
         <div className="max-w-3xl">
           <div className="eyebrow">Donor wall</div>
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-crimson leading-tight">Names carved into the coast.</h2>
-          <p className="mt-6 text-foreground/75 leading-relaxed">Every gift is inscribed on the founding donor wall of the atrium — from individual friends to founding patrons.</p>
+          <p className="mt-6 text-foreground/75 leading-relaxed">Every gift is inscribed on the founding donor wall of the atrium, from individual friends to founding patrons.</p>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {donors.map((d) => (

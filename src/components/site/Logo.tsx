@@ -4,7 +4,7 @@ type LogoProps = {
 };
 
 /**
- * Seagull mark — minimalist gull in flight over a subtle wave.
+ * Seagull mark, minimalist gull in flight over a subtle wave.
  * Uses currentColor for the bird and a muted accent for the wave, so it
  * inherits the surrounding text color and adapts to light/dark backgrounds.
  */
@@ -22,7 +22,7 @@ export function SeagullMark({ className, tone = "dark" }: LogoProps) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {/* Gull silhouette — two smooth arcs meeting at the body */}
+      {/* Gull silhouette, two smooth arcs meeting at the body */}
       <path d="M6 26 C 16 12, 26 12, 32 24 C 38 12, 48 12, 58 26" />
       {/* Subtle wave line beneath */}
       <path

@@ -13,7 +13,7 @@ export function Footer() {
             The rhythm of the coast, <br /> the grace of a nation.
           </h3>
           <p className="mt-5 max-w-md text-ivory/70 leading-relaxed">
-            Seagull Band — a proud pillar of Carnival Calabar, Africa's Biggest Street Party.
+            Seagull Band: a proud pillar of Carnival Calabar, Africa's Biggest Street Party.
           </p>
           <div className="mt-6 flex gap-3">
             <a href="#" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Instagram className="h-4 w-4" /></a>

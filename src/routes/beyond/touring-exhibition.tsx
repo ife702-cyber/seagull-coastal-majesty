@@ -7,8 +7,8 @@ import { useState } from "react";
 export const Route = createFileRoute("/beyond/touring-exhibition")({
   head: () => ({
     meta: [
-      { title: "Touring Exhibition — Seagull Beyond December" },
-      { name: "description", content: "Seagull's touring exhibition of costume, photography and film — Lagos, Abuja, Accra, London and Atlanta." },
+      { title: "Touring Exhibition, Seagull Beyond December" },
+      { name: "description", content: "Seagull's touring exhibition of costume, photography and film, Lagos, Abuja, Accra, London and Atlanta." },
       { property: "og:title", content: "Seagull Touring Exhibition" },
       { property: "og:description", content: "Five cities. One coastal story. Book an inquiry." },
       { property: "og:image", content: img.parade },
@@ -33,7 +33,7 @@ function Touring() {
       <PageHeader
         eyebrow="Beyond December · Touring"
         title="Five cities. One coastal story."
-        intro="A curated touring exhibition of Seagull costumes, archival photography, documentary film and immersive rooms — travelling through 2026."
+        intro="A curated touring exhibition of Seagull costumes, archival photography, documentary film and immersive rooms, travelling through 2026."
         image={img.parade}
       />
 

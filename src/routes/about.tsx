@@ -8,8 +8,8 @@ import { Users, Calendar, Star, Palette } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Seagull Band" },
-      { name: "description", content: "Founded in 2009 under Senator Florence Ita-Giwa. 500+ active members. The story of Seagull Band at Carnival Calabar — bringing the 2026 theme, Rethinking Our Collective Destiny, to life." },
+      { title: "About: Seagull Band" },
+      { name: "description", content: "Founded in 2009 under Senator Florence Ita-Giwa. 500+ active members. The story of Seagull Band at Carnival Calabar, bringing the 2026 theme, Rethinking Our Collective Destiny, to life." },
       { property: "og:title", content: "About Seagull Band" },
       { property: "og:description", content: "One of the largest and most celebrated bands of Carnival Calabar." },
     ],
@@ -23,7 +23,7 @@ function About() {
       <PageHeader
         eyebrow="About the band"
         title="One band. 500 souls. A living carnival."
-        intro="Founded in 2009 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival — renowned for spectacular costumes, energetic performances, and a tradition of excellence."
+        intro="Founded in 2009 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival, renowned for spectacular costumes, energetic performances, and a tradition of excellence."
         image={g3}
       />
 
@@ -35,13 +35,13 @@ function About() {
           <div className="md:col-span-6 md:col-start-7 space-y-6 text-lg leading-relaxed text-foreground/80">
             <div className="eyebrow">Our essence</div>
             <h2 className="font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
-              Creativity, culture, and community — on a scale few can match.
+              Creativity, culture, and community, on a scale few can match.
             </h2>
             <p>
-              With over <em className="not-italic text-carnival">500 active members</em>, Seagull Band brings craft, choreography, and pageantry together in one of the carnival's most ambitious performances — a living, moving portrait of Cross River State.
+              With over <em className="not-italic text-carnival">500 active members</em>, Seagull Band brings craft, choreography, and pageantry together in one of the carnival's most ambitious performances, a living, moving portrait of Cross River State.
             </p>
             <p>
-              For the 2026 edition, we carry the theme <em className="not-italic text-carnival">Rethinking Our Collective Destiny</em> to the streets of Calabar — an invitation to imagine, together, what comes next.
+              For the 2026 edition, we carry the theme <em className="not-italic text-carnival">Rethinking Our Collective Destiny</em> to the streets of Calabar, an invitation to imagine, together, what comes next.
             </p>
           </div>
         </div>

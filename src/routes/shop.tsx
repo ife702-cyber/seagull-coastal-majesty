@@ -7,7 +7,7 @@ import { ArrowRight, ShoppingBag, Download, Shirt, Palette, Gift, Music, Sparkle
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Shop — Seagull Band" },
+      { title: "Shop: Seagull Band" },
       { name: "description", content: "Official Seagull Band shop: apparel, collectibles, artwork, and digital downloads from the atelier. Wear the coast. Collect the story." },
       { property: "og:title", content: "Seagull Band Official Shop" },
       { property: "og:description", content: "Physical merchandise, artwork, and digital collectibles from the atelier." },
@@ -31,7 +31,7 @@ type Product = {
 const physical: Product[] = [
   { title: "Coastal Majesty Tee", category: "Shirts", price: "₦18,500", image: img.g1, tag: "Signature" },
   { title: "Seagull Crest Cap", category: "Caps", price: "₦12,000", image: img.g2 },
-  { title: "Atelier Hoodie — Ivory", category: "Hoodies", price: "₦42,000", image: img.g3, tag: "New" },
+  { title: "Atelier Hoodie, Ivory", category: "Hoodies", price: "₦42,000", image: img.g3, tag: "New" },
   { title: "Silk Feather Scarf", category: "Scarves", price: "₦28,000", image: img.g4 },
   { title: "Enamel Pin Set (3)", category: "Collectibles", price: "₦9,500", image: img.parade },
   { title: "Bronze Gull Sculpture", category: "Artwork", price: "₦185,000", image: img.awards, tag: "Limited" },
@@ -40,11 +40,11 @@ const physical: Product[] = [
 ];
 
 const digital: Product[] = [
-  { title: "4K Wallpaper Pack — 2026", category: "Wallpapers", price: "Free", image: img.hero, tag: "Free" },
+  { title: "4K Wallpaper Pack, 2026", category: "Wallpapers", price: "Free", image: img.hero, tag: "Free" },
   { title: "Coastal Majesty Documentary", category: "Documentary", price: "$14.99", image: img.parade, tag: "HD" },
-  { title: "Digital Collectible — Frontline No. 07", category: "Collectibles", price: "$49", image: img.g1, tag: "NFT" },
+  { title: "Digital Collectible, Frontline No. 07", category: "Collectibles", price: "$49", image: img.g1, tag: "NFT" },
   { title: "Atelier Sketchbook (PDF)", category: "Exclusive", price: "$9.99", image: img.about },
-  { title: "Behind the Feathers — Series", category: "Documentary", price: "$24.99", image: img.g3 },
+  { title: "Behind the Feathers, Series", category: "Documentary", price: "$24.99", image: img.g3 },
   { title: "Members-only Rehearsal Cuts", category: "Exclusive", price: "Members", image: img.g4, tag: "Locked" },
 ];
 
@@ -63,7 +63,7 @@ function Shop() {
       <PageHeader
         eyebrow="Official Shop"
         title="Wear the coast. Collect the story."
-        intro="From atelier-crafted apparel to numbered artworks and digital editions — take a piece of Seagull Band home with you."
+        intro="From atelier-crafted apparel to numbered artworks and digital editions, take a piece of Seagull Band home with you."
         image={img.g2}
       />
 
@@ -174,7 +174,7 @@ function Shop() {
               Films, wallpapers, and members-only cuts.
             </h2>
             <p className="mt-6 text-foreground/75 leading-relaxed">
-              Our digital catalogue brings the atelier into your home — from 4K documentaries to numbered digital collectibles minted for each season.
+              Our digital catalogue brings the atelier into your home, from 4K documentaries to numbered digital collectibles minted for each season.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <button onClick={() => setTab("digital")} className="inline-flex items-center gap-3 rounded-full bg-crimson px-8 py-4 text-sm font-medium text-ivory hover:bg-carnival transition">
