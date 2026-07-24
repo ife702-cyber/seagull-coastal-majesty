@@ -20,14 +20,14 @@ export const Route = createFileRoute("/beyond-december")({
 const programmes = [
   { icon: GraduationCap, title: "Cultural Academy", body: "Workshops in dance, drum, costume design and stagecraft, training the next generation of Cross River performers." },
   { icon: HandHeart, title: "Community Outreach", body: "Health drives, school visits and youth mentorship across Calabar and beyond, carnival as service, not just spectacle." },
-  { icon: Palette, title: "Artisan Atelier", body: "A year-round studio for feather-workers, beaders, and tailors, preserving craft and creating livelihoods." },
+  { icon: Palette, title: "Artisan Studio", body: "A year-round studio for feather-workers, beaders, and tailors, preserving craft and creating livelihoods." },
   { icon: Globe2, title: "Cultural Diplomacy", body: "Delegations, exhibitions and appearances that carry the coastal story of Cross River State to international stages." },
 ];
 
 const hubs = [
   { to: "/beyond/house-of-culture", eyebrow: "Flagship", title: "House of Culture & Museum", body: "A permanent home for the coastal story, galleries, archives, donor wall and a virtual museum preview.", image: img.stage },
   { to: "/beyond/siarp", eyebrow: "Residency", title: "S.I.A.R.P.", body: "The Seagull International Artists Residency Programme, twelve artists, six weeks, one coastline.", image: img.about },
-  { to: "/beyond/gull-nest", eyebrow: "Incubator", title: "The Gull Nest", body: "Costume, floats, digital storytelling, AR/VR and youth mentorship inside the working atelier.", image: img.g3 },
+  { to: "/beyond/gull-nest", eyebrow: "Incubator", title: "The Gull Nest", body: "Costume, floats, digital storytelling, AR/VR and youth mentorship inside the working studio.", image: img.g3 },
   { to: "/beyond/touring-exhibition", eyebrow: "Touring", title: "Touring Exhibition", body: "Lagos, Abuja, Accra, London, Atlanta, book the exhibition into your city.", image: img.parade },
   { to: "/beyond/green-carnival-labs", eyebrow: "Sustainability", title: "Green Carnival Labs", body: "Recycled materials, bio-innovation, tree planting and a measurable path to a low-carbon parade.", image: img.g1 },
 ] as const;

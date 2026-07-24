@@ -73,7 +73,7 @@ function Contact() {
             <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">The Seagull Band House.</h2>
             <div className="mt-4 gold-line w-16" />
             <p className="mt-6 text-foreground/75 leading-relaxed max-w-md">
-              Our headquarters and atelier sit along Marian Road in Calabar, steps from the boulevard where Africa's biggest street party comes alive each December.
+              Our headquarters and studio sit along Marian Road in Calabar, steps from the parade where Africa's biggest street party comes alive each December.
             </p>
             <div className="mt-8 overflow-hidden rounded-sm border border-border/70 shadow-[var(--shadow-elegant)]">
               <iframe
@@ -156,7 +156,7 @@ function Contact() {
             Stay close to the coast.
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-ivory/80">
-            Monthly dispatches from the atelier, dry-run dates, and boulevard news.
+            Monthly updates from the studio, dry-run dates, and parade news.
           </p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-8 mx-auto flex max-w-md flex-col sm:flex-row gap-3">
             <input type="email" placeholder="Your email" className="flex-1 rounded-full border border-gold/40 bg-ivory/10 backdrop-blur px-6 py-3 text-sm text-ivory placeholder:text-ivory/60 outline-none focus:border-gold" />

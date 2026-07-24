@@ -20,7 +20,7 @@ export const Route = createFileRoute("/beyond/siarp")({
 const steps = [
   { n: "01", title: "Open Call", body: "Applications open annually in March. Portfolio, statement of intent and two references." },
   { n: "02", title: "Curatorial Review", body: "A panel of Seagull artistic directors and guest curators shortlists twelve artists." },
-  { n: "03", title: "Residency", body: "Six weeks in Calabar, studio, stipend, mentorship, and access to the Seagull atelier." },
+  { n: "03", title: "Residency", body: "Six weeks in Calabar, studio, stipend, mentorship, and access to the Seagull studio." },
   { n: "04", title: "Public Showing", body: "Works are presented during Carnival Calabar and toured with our exhibition programme." },
 ];
 
@@ -31,7 +31,7 @@ const calendar = [
   { month: "December", event: "Carnival showing" },
 ];
 
-const opportunities = ["Studio + accommodation", "Monthly stipend", "Atelier access & craft mentors", "Public exhibition at Carnival", "Touring exhibition inclusion", "Documentary film feature"];
+const opportunities = ["Studio + accommodation", "Monthly stipend", "Studio access & craft mentors", "Public exhibition at Carnival", "Touring exhibition inclusion", "Documentary film feature"];
 
 function SIARP() {
   return (
@@ -39,7 +39,7 @@ function SIARP() {
       <PageHeader
         eyebrow="Beyond December · Residency"
         title="Six weeks on the coast. A lifetime in the work."
-        intro="S.I.A.R.P. brings twelve international artists to Calabar each year to live, make and show alongside the Seagull atelier, costume, choreography, film, sound and craft."
+        intro="S.I.A.R.P. brings twelve international artists to Calabar each year to live, make and show alongside the Seagull studio, costume, choreography, film, sound and craft."
         image={img.about}
       />
 
@@ -47,7 +47,7 @@ function SIARP() {
         <div className="lg:col-span-5">
           <div className="eyebrow">Overview</div>
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-crimson leading-tight">A residency shaped by the sea and the street.</h2>
-          <p className="mt-6 text-foreground/75 leading-relaxed">Selected artists are hosted for six weeks in Calabar with dedicated studio space, a monthly stipend and unrestricted access to the Seagull atelier, feather-workers, beaders, tailors, choreographers.</p>
+          <p className="mt-6 text-foreground/75 leading-relaxed">Selected artists are hosted for six weeks in Calabar with dedicated studio space, a monthly stipend and unrestricted access to the Seagull studio, feather-workers, beaders, tailors, choreographers.</p>
           <p className="mt-4 text-foreground/75 leading-relaxed">Work made in residence is shown during Carnival Calabar and travels with our touring exhibition through Lagos, Abuja, Accra, London and Atlanta.</p>
         </div>
         <div className="lg:col-span-7">

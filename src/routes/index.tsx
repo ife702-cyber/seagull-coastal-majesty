@@ -83,7 +83,7 @@ const whyPillars = [
   {
     icon: Award,
     title: "Award-Winning Performances",
-    body: "Repeatedly recognised for creative direction, costume craft, choreography and boulevard presence.",
+    body: "Repeatedly recognised for creative direction, costume craft, choreography and parade presence.",
   },
   {
     icon: HeartHandshake,
@@ -113,7 +113,7 @@ const newsPreview = [
   },
   {
     date: "Oct 2026",
-    tag: "Atelier",
+    tag: "Studio",
     title: "Inside the feather room: crafting the frontline",
     image: img.about,
   },
@@ -126,9 +126,9 @@ const newsPreview = [
 ];
 
 const events = [
-  { date: "Dec 27, 2026", title: "Carnival Calabar Boulevard Procession", place: "Mary Slessor Ave, Calabar" },
+  { date: "Dec 27, 2026", title: "Carnival Calabar Grand Parade", place: "Mary Slessor Ave, Calabar" },
   { date: "Dec 20, 2026", title: "Seagull Preview Night", place: "Cultural Centre, Calabar" },
-  { date: "Nov 15, 2026", title: "Atelier Open Studio", place: "Seagull Atelier, Calabar" },
+  { date: "Nov 15, 2026", title: "Studio Open Studio", place: "Seagull Studio, Calabar" },
 ];
 
 const sponsors = [
@@ -184,7 +184,7 @@ function Home() {
 
             {/* Supporting sentence, max 2 lines */}
             <p className="mt-12 md:mt-16 max-w-lg text-base md:text-lg text-ivory/80 leading-relaxed text-balance">
-              Two decades on the boulevard, staged with the craft of a couture house.
+              Two decades on the parade, staged with the craft of a design house.
             </p>
 
             {/* CTAs */}
@@ -249,7 +249,7 @@ function Home() {
       <section className="relative h-[60vh] min-h-[440px] overflow-hidden">
         <img
           src={img.parade}
-          alt="Seagull Band on the Calabar boulevard"
+          alt="Seagull Band on the Calabar parade"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover ken-burns"
         />
@@ -287,7 +287,7 @@ function Home() {
           <div>
             <div className="eyebrow">Latest News</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance max-w-3xl">
-              Dispatches from the atelier.
+              Updates from the studio.
             </h2>
           </div>
           <Link to="/news" className="text-sm font-medium text-carnival hover:text-crimson inline-flex items-center gap-2">
@@ -324,7 +324,7 @@ function Home() {
             <div className="md:col-span-6">
               <div className="eyebrow">Upcoming Events</div>
               <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-                The road to the boulevard.
+                The road to the parade.
               </h2>
             </div>
             <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
@@ -407,7 +407,7 @@ function Home() {
           <div>
             <div className="eyebrow">Gallery</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-              Moments from the boulevard.
+              Moments from the parade.
             </h2>
           </div>
           <Link to="/gallery" className="text-sm font-medium text-carnival hover:text-crimson inline-flex items-center gap-2">
@@ -453,7 +453,7 @@ function Home() {
               Carnival is one week. Culture is every day.
             </h2>
             <p className="mt-6 max-w-xl text-ivory/85 leading-relaxed">
-              A cultural academy, an artisan atelier, community outreach, and a diplomatic mission
+              A cultural academy, an artisan studio, community outreach, and a diplomatic mission
               that carries the coastal story of Cross River State to the world stage.
             </p>
             <Link
@@ -468,7 +468,7 @@ function Home() {
               {[
                 { k: "500+", v: "Artisans & performers" },
                 { k: "90+", v: "Academy students" },
-                { k: "2M+", v: "Boulevard audience" },
+                { k: "2M+", v: "Parade audience" },
                 { k: "20 yrs", v: "Of cultural legacy" },
               ].map((s) => (
                 <div key={s.v} className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
@@ -516,7 +516,7 @@ function Home() {
           Follow the road to Carnival 2026.
         </h2>
         <p className="mt-6 max-w-xl mx-auto text-foreground/70 leading-relaxed">
-          Studio dispatches, rehearsal previews and the definitive Seagull season calendar, sent
+          Studio updates, rehearsal previews and the definitive Seagull season calendar, sent
           once a month, never more.
         </p>
         <form

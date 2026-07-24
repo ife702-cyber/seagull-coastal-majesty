@@ -35,16 +35,16 @@ export const Route = createFileRoute("/sponsorship")({
 });
 
 const whyPillars = [
-  { icon: Users, title: "Audience Reach", body: "500+ performers on the boulevard, 2M+ live spectators and an engaged diaspora audience across three continents." },
+  { icon: Users, title: "Audience Reach", body: "500+ performers on the parade, 2M+ live spectators and an engaged diaspora audience across three continents." },
   { icon: Tv, title: "Media Exposure", body: "National broadcast, tier-1 press coverage and premium digital storytelling reaching an estimated 40M viewers annually." },
   { icon: Plane, title: "Tourism Impact", body: "A cornerstone of Cross River State's cultural tourism economy, driving flights, hospitality and hospitality spend." },
-  { icon: HeartHandshake, title: "Community Development", body: "Year-round employment for hundreds of artisans, dancers and youth across our academies and ateliers." },
+  { icon: HeartHandshake, title: "Community Development", body: "Year-round employment for hundreds of artisans, dancers and youth across our academies and studios." },
   { icon: Leaf, title: "ESG Opportunities", body: "Sustainability, cultural preservation and youth empowerment programmes aligned to global ESG frameworks." },
   { icon: Globe2, title: "Global Platform", body: "A cultural export from Nigeria to the world, from Lagos and Accra to London, Atlanta and beyond." },
 ];
 
 const stats = [
-  { top: "2M+", label: "Live boulevard audience" },
+  { top: "2M+", label: "Live parade audience" },
   { top: "40M", label: "Broadcast & digital reach" },
   { top: "500+", label: "Performers & artisans" },
   { top: "17 yrs", label: "Of cultural legacy" },
@@ -63,7 +63,7 @@ const matrix: Array<{ feature: string; values: (boolean | string)[] }> = [
   { feature: "Costume co-branding rights", values: [false, "Limited", "Full"] },
   { feature: "Broadcast mentions & press integration", values: [false, true, true] },
   { feature: "VIP viewing pavilion access", values: ["4 seats", "12 seats", "40 seats + private suite"] },
-  { feature: "Atelier & backstage experiences", values: [false, "1 experience", "Bespoke programme"] },
+  { feature: "Studio & backstage experiences", values: [false, "1 experience", "Bespoke programme"] },
   { feature: "Behind-the-scenes content package", values: [false, true, true] },
   { feature: "Year-round programme association", values: [true, true, "Named partnership"] },
   { feature: "Naming rights on cultural initiative", values: [false, false, true] },

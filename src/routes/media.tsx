@@ -35,7 +35,7 @@ type Photo = {
 
 const photos: Photo[] = [
   { src: img.hero, alt: "Frontline procession", category: "Parade", year: "2025", theme: "Coastal Majesty", span: "row-span-2" },
-  { src: img.parade, alt: "Boulevard at dusk", category: "Drone", year: "2025", theme: "Coastal Majesty" },
+  { src: img.parade, alt: "Parade at dusk", category: "Drone", year: "2025", theme: "Coastal Majesty" },
   { src: img.g1, alt: "Dancer mid-performance", category: "Costumes", year: "2025", theme: "Coastal Majesty", span: "row-span-2" },
   { src: img.g2, alt: "Costume detail", category: "Costumes", year: "2025", theme: "Coastal Majesty" },
   { src: img.g3, alt: "Group of performers", category: "Parade", year: "2025", theme: "Coastal Majesty" },
@@ -54,7 +54,7 @@ const themes: Theme[] = ["All", "Coastal Majesty", "Rethinking Our Collective De
 const videos = [
   { title: "Coastal Majesty, 4K Highlight Film", duration: "3:42", year: "2025", poster: img.hero, kind: "Film" as const },
   { title: "Behind the Feather Room", duration: "5:18", year: "2025", poster: img.g4, kind: "Documentary" as const },
-  { title: "Drone Over the Boulevard", duration: "2:04", year: "2025", poster: img.parade, kind: "Drone" as const },
+  { title: "Drone Over the Parade", duration: "2:04", year: "2025", poster: img.parade, kind: "Drone" as const },
   { title: "Rethinking Our Collective Destiny, Teaser", duration: "1:12", year: "2026", poster: img.g1, kind: "Teaser" as const },
 ];
 
@@ -62,7 +62,7 @@ const socials = [
   { platform: "Instagram", handle: "@seagullband, Reel", poster: img.g2, icon: Instagram },
   { platform: "TikTok", handle: "@seagullband, Frontline", poster: img.g3, icon: Film },
   { platform: "YouTube", handle: "Seagull Band: Film", poster: img.stage, icon: Youtube },
-  { platform: "Instagram", handle: "@seagullband, Atelier", poster: img.about, icon: Instagram },
+  { platform: "Instagram", handle: "@seagullband, Studio", poster: img.about, icon: Instagram },
 ];
 
 const resources = [
@@ -144,7 +144,7 @@ function MediaCentre() {
             <div>
               <div className="eyebrow">Video Library</div>
               <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">4K films & documentaries.</h2>
-              <p className="mt-4 max-w-xl text-foreground/70">Cinematic captures from the boulevard, the atelier and the sky, all mastered in 4K.</p>
+              <p className="mt-4 max-w-xl text-foreground/70">Cinematic captures from the parade, the studio and the sky, all mastered in 4K.</p>
             </div>
             <span className="inline-flex items-center gap-2 border border-gold px-3 py-1 text-xs tracking-widest uppercase text-crimson">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Ultra HD 4K
@@ -179,7 +179,7 @@ function MediaCentre() {
         <div className="max-w-2xl">
           <div className="eyebrow">Social</div>
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Reels, shorts & vertical film.</h2>
-          <p className="mt-4 text-foreground/70">Embeds from Instagram, TikTok and YouTube, the boulevard in your pocket.</p>
+          <p className="mt-4 text-foreground/70">Embeds from Instagram, TikTok and YouTube, the parade in your pocket.</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
