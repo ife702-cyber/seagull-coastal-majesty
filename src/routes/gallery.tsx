@@ -68,7 +68,7 @@ function Gallery() {
           <div className="relative aspect-video w-full">
             <iframe
               className="absolute inset-0 h-full w-full"
-              src="https://www.youtube.com/embed/mZFZ95mVim4?si=DbrUPWzWrC5cVYTz"
+              src="https://www.youtube.com/embed/mZFZ95mVim4?si=wKN4SrSOWQKiEdbB"
               title="YouTube video player"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"

@@ -305,7 +305,7 @@ function Home() {
                 Africa's Biggest Street Party, and we bring the tide.
               </h2>
               <a
-                href="https://www.youtube.com/embed/mZFZ95mVim4?si=DbrUPWzWrC5cVYTz"
+                href="https://www.youtube.com/embed/mZFZ95mVim4?si=wKN4SrSOWQKiEdbB"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-8 inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium"
