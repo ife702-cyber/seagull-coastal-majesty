@@ -184,8 +184,8 @@ function Home() {
               </span>
             </div>
 
-            {/* Small label */}
-            <div className="mb-12 md:mb-16 text-[10px] md:text-[11px] tracking-[0.45em] uppercase text-gold"></div>
+
+
 
             {/* Headline */}
             <h1 className="font-display text-[clamp(2.75rem,7vw,7rem)] leading-[0.95] text-ivory text-balance max-w-[16ch]">
