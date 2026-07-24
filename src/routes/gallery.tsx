@@ -3,7 +3,7 @@ import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { X } from "lucide-react";
 import { img } from "@/assets/images";
-const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg } = img;
+const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe } = img;
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -27,6 +27,8 @@ const images = [
   { src: g4, alt: "Solo performer, 2025 · Coastal Majesty", span: "row-span-2" },
   { src: history, alt: "Archival photograph", span: "" },
   { src: awardsImg, alt: "Award trophy", span: "" },
+  { src: gPeacock, alt: "Young performer in peacock costume, 2025 · Coastal Majesty", span: "row-span-2" },
+  { src: gTroupe, alt: "Troupe portrait in feathers and sequins, 2025 · Coastal Majesty", span: "" },
 ];
 
 function Gallery() {
