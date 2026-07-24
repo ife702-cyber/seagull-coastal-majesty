@@ -8,6 +8,7 @@ import {
   Award,
   HeartHandshake,
   Globe2,
+  MapPin,
   Trophy,
   Play,
   Mail,
@@ -72,6 +73,13 @@ const heroStats = [
   { value: 20, suffix: "+", label: "Years of Excellence", icon: Sparkles },
   { value: 500, suffix: "+", label: "Band Members", icon: Users },
   { value: 0, suffix: "", label: "Reached Through Carnival", icon: Globe2, static: "Millions" },
+];
+
+const quickFacts = [
+  { value: "2004", label: "Founded", icon: Calendar },
+  { value: "500+", label: "Members", icon: Users },
+  { value: "Calabar, Cross River State, Nigeria", label: "Location", icon: MapPin, wide: true },
+  { value: "20+", label: "Years of Carnival Excellence", icon: Sparkles },
 ];
 
 const whyPillars = [
