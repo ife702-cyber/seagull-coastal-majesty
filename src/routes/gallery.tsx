@@ -64,18 +64,27 @@ function Gallery() {
           <div className="eyebrow">In Motion</div>
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Watch Seagull Band in Action.</h2>
         </div>
-        <div className="overflow-hidden rounded-lg shadow-elegant bg-charcoal reveal">
+        <a
+          href="https://youtu.be/mZFZ95mVim4?si=a6HBlpuaicTsj8mF"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block overflow-hidden rounded-lg shadow-elegant bg-charcoal reveal group"
+        >
           <div className="relative aspect-video w-full">
-            <iframe
-              className="absolute inset-0 h-full w-full"
-              src="https://www.youtube.com/embed/mZFZ95mVim4?si=wKN4SrSOWQKiEdbB"
-              title="YouTube video player"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
+            <img
+              src={gFloat}
+              alt="Seagull Band parade float preview"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
+            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-ivory/90 text-crimson shadow-lg transition group-hover:scale-110">
+                <Play className="h-6 w-6 fill-current" />
+              </span>
+            </div>
           </div>
-        </div>
+        </a>
         <p className="mt-5 text-center text-sm text-foreground/60">
           Video courtesy of Ebele Enemchukwu via YouTube.
         </p>
