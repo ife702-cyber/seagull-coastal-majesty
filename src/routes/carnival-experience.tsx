@@ -7,7 +7,7 @@ export const Route = createFileRoute("/carnival-experience")({
   head: () => ({
     meta: [
       { title: "Carnival Experience: Seagull Band" },
-      { name: "description", content: "Inside Seagull Band's Carnival Calabar experience: the 2026 theme Rethinking Our Collective Destiny, costume ateliers, choreography, and the road march that turns Calabar into Africa's Biggest Street Party." },
+      { name: "description", content: "Inside Seagull Band's Carnival Calabar experience: the 2026 theme Rethinking Our Collective Destiny, costume studios, choreography, and the road march that turns Calabar into Africa's Biggest Street Party." },
       { property: "og:title", content: "Carnival Experience: Seagull Band" },
       { property: "og:description", content: "The 2026 theme, the costumes, the choreography, and the road march." },
       { property: "og:image", content: img.parade },
@@ -19,9 +19,9 @@ export const Route = createFileRoute("/carnival-experience")({
 
 const pillars = [
   { icon: Sparkles, title: "The Theme", body: "Each carnival, Seagull interprets the year's official theme through a bold visual language. 2026 brings Rethinking Our Collective Destiny, a meditation on unity and imagination." },
-  { icon: Crown, title: "The Costumes", body: "Months of design, feather-work, beading and tailoring in the Seagull atelier. Every silhouette is drawn to move, catch light, and read from across the boulevard." },
+  { icon: Crown, title: "The Costumes", body: "Months of design, feather-work, beading and tailoring in the Seagull studio. Every silhouette is drawn to move, catch light, and read from across the parade." },
   { icon: Music, title: "The Choreography", body: "500+ performers rehearsed into a single, breathing formation. Sections rotate, solos ignite, and the whole band moves as one on the 12-kilometre route." },
-  { icon: Flame, title: "The Road March", body: "December in Calabar. Africa's Biggest Street Party. Seagull takes the boulevard in crimson and gold, an unforgettable, cinematic procession." },
+  { icon: Flame, title: "The Road March", body: "December in Calabar. Africa's Biggest Street Party. Seagull takes the parade in crimson and gold, an unforgettable, cinematic procession." },
 ];
 
 function CarnivalExperience() {
@@ -30,7 +30,7 @@ function CarnivalExperience() {
       <PageHeader
         eyebrow="Carnival Calabar"
         title="A carnival, staged as a story."
-        intro="From atelier to boulevard, the Seagull Carnival Experience is a year-long crescendo. This is how the 2026 theme, Rethinking Our Collective Destiny, is being brought to life."
+        intro="From studio to parade, the Seagull Carnival Experience is a year-long crescendo. This is how the 2026 theme, Rethinking Our Collective Destiny, is being brought to life."
         image={img.parade}
       />
 
@@ -82,7 +82,7 @@ function CarnivalExperience() {
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(15,30,45,0.4) 0%, rgba(15,30,45,0.75) 100%)" }} />
         <div className="relative z-10 h-full flex items-end px-6 md:px-16 pb-16">
           <div className="max-w-3xl">
-            <div className="eyebrow !text-gold">On the boulevard</div>
+            <div className="eyebrow !text-gold">On the parade</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-tight text-balance">
               Twelve kilometres. Five hundred performers. One breath.
             </h2>
@@ -97,7 +97,7 @@ function CarnivalExperience() {
       <section className="mx-auto max-w-5xl px-6 py-24 md:py-32 text-center">
         <div className="eyebrow">Witness it</div>
         <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-tight text-balance">
-          Join us on the boulevard this December.
+          Join us on the parade this December.
         </h2>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link to="/join" className="inline-flex items-center gap-3 rounded-full bg-carnival px-8 py-4 text-sm font-medium text-ivory hover:bg-crimson transition">

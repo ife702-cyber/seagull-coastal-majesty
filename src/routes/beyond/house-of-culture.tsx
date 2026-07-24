@@ -20,10 +20,10 @@ export const Route = createFileRoute("/beyond/house-of-culture")({
 const renders = [
   { title: "The Grand Atrium", body: "A double-height entry hall in coral stone and ivory, framed by a suspended feather installation.", image: img.stage },
   { title: "Heritage Galleries", body: "Rotating exhibits tracing two decades of Seagull costumes, choreography and cultural memory.", image: img.history },
-  { title: "The Atelier Wing", body: "Working studios open to the public, feather-workers, beaders and tailors in residence.", image: img.parade },
+  { title: "The Studio Wing", body: "Working studios open to the public, feather-workers, beaders and tailors in residence.", image: img.parade },
 ];
 
-const donors = ["Founding Patron", "Cultural Circle", "Atelier Circle", "Coastal Circle", "Community Circle", "Friends of Seagull"];
+const donors = ["Founding Patron", "Cultural Circle", "Studio Circle", "Coastal Circle", "Community Circle", "Friends of Seagull"];
 
 function HouseOfCulture() {
   return (
@@ -31,7 +31,7 @@ function HouseOfCulture() {
       <PageHeader
         eyebrow="Beyond December · Flagship"
         title="A permanent home for the coastal story."
-        intro="The Seagull House of Culture & Museum will anchor Calabar's carnival heritage, a living institution of galleries, archives, ateliers and public programming."
+        intro="The Seagull House of Culture & Museum will anchor Calabar's carnival heritage, a living institution of galleries, archives, studios and public programming."
         image={img.stage}
       />
 

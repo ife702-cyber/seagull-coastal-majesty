@@ -49,7 +49,7 @@ const categories: {
   {
     key: "dancer",
     name: "Dancer",
-    tag: "Walk the boulevard",
+    tag: "Walk the parade",
     icon: Sparkles,
     fee: "₦185,000",
     feeNote: "Full costume + rehearsals included",
@@ -70,7 +70,7 @@ const categories: {
     feeNote: "Portfolio review, no membership fee",
     image: img.g4,
     perks: [
-      "Atelier studio access & materials budget",
+      "Studio studio access & materials budget",
       "Credit in the season lookbook",
       "Mentorship from the design directorate",
       "Priority commissions for 2027 season",
@@ -114,9 +114,9 @@ const rehearsals = [
   { date: "Sat · Sep 12", time: "4:00 – 7:00 PM", type: "Open Call", venue: "Cultural Centre, Calabar" },
   { date: "Sat · Oct 03", time: "4:00 – 7:00 PM", type: "Section Rehearsal", venue: "Cultural Centre, Calabar" },
   { date: "Sun · Oct 25", time: "3:00 – 6:00 PM", type: "Choreography Lock", venue: "Millennium Park" },
-  { date: "Sat · Nov 14", time: "4:00 – 8:00 PM", type: "Costume Fitting", venue: "Seagull Atelier" },
+  { date: "Sat · Nov 14", time: "4:00 – 8:00 PM", type: "Costume Fitting", venue: "Seagull Studio" },
   { date: "Sat · Dec 05", time: "6:00 – 9:00 PM", type: "Full Dress Run", venue: "Calabar Stadium" },
-  { date: "Sat · Dec 26", time: "12:00 PM", type: "Boulevard Procession", venue: "Mary Slessor Ave." },
+  { date: "Sat · Dec 26", time: "12:00 PM", type: "Grand Parade", venue: "Mary Slessor Ave." },
 ];
 
 const faqs = [
@@ -130,7 +130,7 @@ const faqs = [
   },
   {
     q: "What if my costume size changes?",
-    a: "Fittings happen in November. Minor adjustments are made on-site by the atelier at no extra cost. Custom sizing is available on request during registration.",
+    a: "Fittings happen in November. Minor adjustments are made on-site by the studio at no extra cost. Custom sizing is available on request during registration.",
   },
   {
     q: "Are rehearsals mandatory?",
@@ -138,7 +138,7 @@ const faqs = [
   },
   {
     q: "Can I get a refund?",
-    a: "Registration fees are refundable up to 30 days before the boulevard procession, less a small processing fee. After that, membership converts to a credit toward the following season.",
+    a: "Registration fees are refundable up to 30 days before the grand parade, less a small processing fee. After that, membership converts to a credit toward the following season.",
   },
 ];
 
@@ -156,7 +156,7 @@ const testimonials = [
     image: img.g3,
   },
   {
-    quote: "As a young designer, the atelier gave me a mentor and a real budget. My beading work was on the frontline costume last year.",
+    quote: "As a young designer, the studio gave me a mentor and a real budget. My beading work was on the frontline costume last year.",
     name: "Bassey Effiom",
     role: "Designer · 2025",
     image: img.g4,
@@ -193,7 +193,7 @@ function Membership() {
         <div className="max-w-2xl">
           <div className="eyebrow">Choose your path</div>
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Membership categories.</h2>
-          <p className="mt-4 text-foreground/70">Every category is a different way to shape carnival, on the street, in the atelier, backstage, or from across the world.</p>
+          <p className="mt-4 text-foreground/70">Every category is a different way to shape carnival, on the street, in the studio, backstage, or from across the world.</p>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -295,7 +295,7 @@ function Membership() {
 
               <div className="md:col-span-2">
                 <Field label="Anything we should know? (allergies, dietary, accessibility)">
-                  <textarea rows={3} maxLength={500} className="input resize-none" placeholder="Optional notes for the atelier & operations team" />
+                  <textarea rows={3} maxLength={500} className="input resize-none" placeholder="Optional notes for the studio & operations team" />
                 </Field>
               </div>
 
@@ -370,7 +370,7 @@ function Membership() {
           <div className="max-w-xl">
             <div className="eyebrow">Rehearsals</div>
             <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">The road to December.</h2>
-            <p className="mt-4 text-foreground/70">Six mandatory milestones from open call to the boulevard procession.</p>
+            <p className="mt-4 text-foreground/70">Six mandatory milestones from open call to the grand parade.</p>
           </div>
           <a
             href={WHATSAPP_URL}
@@ -457,7 +457,7 @@ function Membership() {
         <div className="relative mx-auto max-w-4xl px-6 py-24 md:py-32 text-center text-ivory">
           <div className="eyebrow !text-gold">The band awaits</div>
           <h2 className="mt-4 font-display text-4xl md:text-6xl leading-tight text-balance">
-            Register now, join us on the boulevard.
+            Register now, join us on the parade.
           </h2>
           <p className="mt-6 max-w-xl mx-auto text-ivory/85">
             Complete registration in under three minutes. Pay securely with Paystack or Flutterwave, then join our WhatsApp community for updates.

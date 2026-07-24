@@ -18,7 +18,7 @@ export const Route = createFileRoute("/beyond/gull-nest")({
 });
 
 const tracks = [
-  { icon: Scissors, title: "Costume Design", body: "From sketch to feather, pattern-making, beading and construction under the Seagull atelier." },
+  { icon: Scissors, title: "Costume Design", body: "From sketch to feather, pattern-making, beading and construction under the Seagull studio." },
   { icon: Boxes, title: "Float Building", body: "Engineering, sculpture and finish for the parade's largest moving pieces." },
   { icon: Video, title: "Digital Storytelling", body: "Editorial photography, documentary film and social craft for the next generation of audiences." },
   { icon: Glasses, title: "AR / VR Projects", body: "Immersive experiences that let audiences step inside the costume and onto the road." },
@@ -29,7 +29,7 @@ const mentors = [
   { name: "Mama Ekaette", role: "Master Feather-Worker", years: "22 years with Seagull" },
   { name: "Efe Bassey", role: "Lead Choreographer", years: "Carnival Calabar '18–'25" },
   { name: "Jude Okon", role: "Float Engineer", years: "Structural design & mechatronics" },
-  { name: "Ada Nkoyo", role: "Creative Technologist", years: "AR / VR & digital atelier" },
+  { name: "Ada Nkoyo", role: "Creative Technologist", years: "AR / VR & digital studio" },
 ];
 
 const stories = [
@@ -44,7 +44,7 @@ function GullNest() {
       <PageHeader
         eyebrow="Beyond December · Incubator"
         title="Where the next carnival is being made."
-        intro="The Gull Nest is a year-round incubator for young Cross River creatives, costume, floats, film, AR/VR and mentorship, run inside the working Seagull atelier."
+        intro="The Gull Nest is a year-round incubator for young Cross River creatives, costume, floats, film, AR/VR and mentorship, run inside the working Seagull studio."
         image={img.g3}
       />
 

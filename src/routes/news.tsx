@@ -8,9 +8,9 @@ export const Route = createFileRoute("/news")({
   head: () => ({
     meta: [
       { title: "News & Journal: Seagull Band" },
-      { name: "description", content: "Dispatches from the Seagull atelier, dry-run announcements, academy applications, museum updates and the 2026 Carnival Calabar countdown." },
+      { name: "description", content: "Updates from the Seagull studio, dry-run announcements, academy applications, museum updates and the 2026 Carnival Calabar countdown." },
       { property: "og:title", content: "Seagull Band: News & Journal" },
-      { property: "og:description", content: "Announcements, editorial features and press from the atelier and the boulevard." },
+      { property: "og:description", content: "Announcements, editorial features and press from the studio and the parade." },
       { property: "og:image", content: img.history },
       { name: "twitter:image", content: img.history },
       { property: "og:type", content: "website" },
@@ -26,16 +26,16 @@ const posts = [
     tag: "Announcement",
     readTime: "6 min read",
     title: "Seagull unveils the 2026 procession: Rethinking Our Collective Destiny",
-    excerpt: "The band's creative direction for the 2026 edition draws on unity and imagination, with five sections carrying the theme along the boulevard.",
+    excerpt: "The band's creative direction for the 2026 edition draws on unity and imagination, with five sections carrying the theme along the parade.",
     image: img.hero,
     slug: "2026-procession",
   },
   {
     date: "Oct 22, 2026",
-    tag: "Atelier",
+    tag: "Studio",
     readTime: "8 min read",
     title: "Inside the feather room: crafting the 2026 frontline",
-    excerpt: "A visit to the Seagull atelier as designers, feather-workers and beaders shape the season's signature silhouettes.",
+    excerpt: "A visit to the Seagull studio as designers, feather-workers and beaders shape the season's signature silhouettes.",
     image: img.about,
     slug: "feather-room-2026",
   },
@@ -71,7 +71,7 @@ const posts = [
     tag: "Dry Run",
     readTime: "3 min read",
     title: "First dry run of the season, Marian Road, 14 June",
-    excerpt: "Frontline and mass sections meet for the season's opening rehearsal on the boulevard.",
+    excerpt: "Frontline and mass sections meet for the season's opening rehearsal on the parade.",
     image: img.parade,
     slug: "dry-run-june",
   },
@@ -80,9 +80,9 @@ const posts = [
 const events = [
   { date: "14 Jun 2026", label: "Season opening dry run", place: "Marian Road, Calabar" },
   { date: "22 Aug 2026", label: "Academy application deadline", place: "Online" },
-  { date: "05 Sep 2026", label: "Costume unveiling, 2026 collection", place: "Seagull Atelier" },
+  { date: "05 Sep 2026", label: "Costume unveiling, 2026 collection", place: "Seagull Studio" },
   { date: "18 Oct 2026", label: "Public dry run & band showcase", place: "U.J. Esuene Stadium" },
-  { date: "19 Dec 2026", label: "Carnival Calabar Boulevard Procession", place: "Calabar" },
+  { date: "19 Dec 2026", label: "Carnival Calabar Grand Parade", place: "Calabar" },
 ];
 
 function useCountdown(target: Date) {
@@ -107,8 +107,8 @@ function News() {
     <PageShell>
       <PageHeader
         eyebrow="News & Journal"
-        title="Dispatches from the band."
-        intro="Announcements, editorial features, dry-run schedules, academy news and museum updates, from the atelier to the boulevard."
+        title="Updates from the band."
+        intro="Announcements, editorial features, dry-run schedules, academy news and museum updates, from the studio to the parade."
         image={img.history}
       />
 
@@ -117,7 +117,7 @@ function News() {
         <div className="mx-auto max-w-7xl px-6 py-14 grid gap-8 md:grid-cols-2 items-center">
           <div>
             <div className="eyebrow !text-gold">Carnival Calabar 2026</div>
-            <h2 className="mt-3 font-display text-3xl md:text-4xl leading-tight">Countdown to the boulevard.</h2>
+            <h2 className="mt-3 font-display text-3xl md:text-4xl leading-tight">Countdown to the parade.</h2>
             <p className="mt-3 text-ivory/75 text-sm">19 December 2026 · Calabar, Cross River State.</p>
           </div>
           <div className="grid grid-cols-4 gap-3 md:gap-4">
@@ -183,7 +183,7 @@ function News() {
               <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson">Season 2026.</h2>
               <div className="mt-4 gold-line w-16" />
             </div>
-            <p className="max-w-md text-foreground/70">Dry runs, showcases, applications and the boulevard procession, key dates for the 2026 season.</p>
+            <p className="max-w-md text-foreground/70">Dry runs, showcases, applications and the grand parade, key dates for the 2026 season.</p>
           </div>
           <div className="mt-12 divide-y divide-border/70 border-t border-b border-border/70">
             {events.map((e) => (
@@ -221,10 +221,10 @@ function News() {
         <div className="rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] p-10 md:p-14 text-center">
           <div className="inline-flex items-center gap-2 eyebrow"><Sparkles className="h-3.5 w-3.5" /> Journal</div>
           <h2 className="mt-4 font-display text-3xl md:text-4xl text-crimson leading-tight text-balance">
-            Get dispatches from the atelier.
+            Get updates from the studio.
           </h2>
           <p className="mt-4 max-w-xl mx-auto text-foreground/75">
-            Monthly editorial letters, announcements, dry-run dates, and stories from the boulevard.
+            Monthly editorial letters, announcements, dry-run dates, and stories from the parade.
           </p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-8 mx-auto flex max-w-md flex-col sm:flex-row gap-3">
             <input type="email" placeholder="Your email" className="flex-1 rounded-full border border-border bg-ivory px-6 py-3 text-sm outline-none focus:border-crimson" />
