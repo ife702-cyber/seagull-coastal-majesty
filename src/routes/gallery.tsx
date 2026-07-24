@@ -17,25 +17,33 @@ export const Route = createFileRoute("/gallery")({
   component: Gallery,
 });
 
-type Item = { type: "image" | "video"; src: string; poster?: string; alt: string; span: string };
+type Item = {
+  type: "image" | "video";
+  src: string;
+  poster?: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  span: string;
+};
 
 const items: Item[] = [
-  { type: "image", src: hero, alt: "Performers at sunset, 2025 · Coastal Majesty", span: "row-span-2" },
-  { type: "video", src: vParade, poster: gFloat, alt: "Seagull Band parade float in motion, 2025", span: "row-span-2 col-span-2" },
-  { type: "image", src: gFloat, alt: "Illuminated Seagull float on parade night, 2025", span: "" },
-  { type: "image", src: g1, alt: "Dancer mid-performance, 2025 · Coastal Majesty", span: "row-span-2" },
-  { type: "image", src: g2, alt: "Costume detail, 2025 · Coastal Majesty", span: "" },
-  { type: "image", src: gLineup, alt: "Seagull Band leadership and guests on stage, 2025", span: "col-span-2" },
-  { type: "image", src: about, alt: "Portrait in headdress, 2025 · Coastal Majesty", span: "row-span-2" },
-  { type: "image", src: parade, alt: "Parade at dusk, 2025 · Coastal Majesty", span: "" },
-  { type: "video", src: vStage, poster: gAward, alt: "Awards ceremony highlights, 2025", span: "row-span-2" },
-  { type: "image", src: gAward, alt: "Senator Florence Ita-Giwa receiving recognition on stage, 2025", span: "" },
-  { type: "image", src: g3, alt: "Group of performers, 2025 · Coastal Majesty", span: "" },
-  { type: "image", src: g4, alt: "Solo performer, 2025 · Coastal Majesty", span: "row-span-2" },
-  { type: "image", src: history, alt: "Archival photograph", span: "" },
-  { type: "image", src: awardsImg, alt: "Award trophy", span: "" },
-  { type: "image", src: gPeacock, alt: "Young performer in peacock costume, 2025 · Coastal Majesty", span: "row-span-2" },
-  { type: "image", src: gTroupe, alt: "Troupe portrait in feathers and sequins, 2025 · Coastal Majesty", span: "" },
+  { type: "image", src: hero, alt: "Performers at sunset", caption: "Coastal Majesty opening procession at golden hour.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+  { type: "video", src: vParade, poster: gFloat, alt: "Seagull Band parade float in motion", caption: "The illuminated Seagull float rolls down the parade route on carnival night.", credit: "Video: Seagull Band Media Team, 2025", span: "row-span-2 col-span-2" },
+  { type: "image", src: gFloat, alt: "Illuminated Seagull float on parade night", caption: "The signature Seagull float, 'Indelible Imprints', lit against the Calabar night.", credit: "Photo: Seagull Band Media Team, 2025", span: "" },
+  { type: "image", src: g1, alt: "Dancer mid-performance", caption: "A lead dancer captured mid-step during the Coastal Majesty presentation.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+  { type: "image", src: g2, alt: "Costume detail", caption: "Beadwork and feather detail from the Coastal Majesty costume line.", credit: "Photo: Seagull Band Design Studio, 2025", span: "" },
+  { type: "image", src: gLineup, alt: "Seagull Band leadership and guests on stage", caption: "Senator Florence Ita-Giwa with dignitaries at the Carnival Calabar gala.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "col-span-2" },
+  { type: "image", src: about, alt: "Portrait in headdress", caption: "Portrait of a Seagull performer in full ceremonial headdress.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+  { type: "image", src: parade, alt: "Parade at dusk", caption: "The Seagull contingent moves along the parade route as the sun sets.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
+  { type: "video", src: vStage, poster: gAward, alt: "Awards ceremony highlights", caption: "Highlights from the awards night honouring Seagull Band's 2025 season.", credit: "Video: Seagull Band Media Team, 2025", span: "row-span-2" },
+  { type: "image", src: gAward, alt: "Senator Florence Ita-Giwa receiving recognition on stage", caption: "Senator Florence Ita-Giwa receives a plaque of recognition on the Carnival stage.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "" },
+  { type: "image", src: g3, alt: "Group of performers", caption: "Members of Seagull Band gathered before taking the parade route.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
+  { type: "image", src: g4, alt: "Solo performer", caption: "A solo performer strikes a pose in full carnival regalia.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+  { type: "image", src: history, alt: "Archival photograph", caption: "From the archives: an early Seagull Band presentation.", credit: "Photo: Seagull Band Historical Archive", span: "" },
+  { type: "image", src: awardsImg, alt: "Award trophy", caption: "One of many Band of the Year honours won by Seagull Band.", credit: "Photo: Seagull Band Archives", span: "" },
+  { type: "image", src: gPeacock, alt: "Young performer in peacock costume", caption: "A young performer in a peacock-inspired costume with drum motifs.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+  { type: "image", src: gTroupe, alt: "Troupe portrait in feathers and sequins", caption: "Members of Seagull Band pose in feathered and sequined costumes.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
 ];
 
 function Gallery() {
@@ -82,8 +90,9 @@ function Gallery() {
                   VIDEO
                 </div>
               )}
-              <div className="absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 transition">
-                <div className="text-ivory text-xs tracking-wide">{it.alt}</div>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-3 opacity-0 group-hover:opacity-100 transition">
+                <div className="text-ivory text-xs leading-snug">{it.caption}</div>
+                <div className="mt-1 text-ivory/70 text-[10px] uppercase tracking-[0.15em]">{it.credit}</div>
               </div>
             </button>
           ))}
@@ -92,7 +101,7 @@ function Gallery() {
 
       {open !== null && (
         <div
-          className="fixed inset-0 z-[100] bg-crimson/95 backdrop-blur-sm flex items-center justify-center p-6 reveal"
+          className="fixed inset-0 z-[100] bg-crimson/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 reveal"
           onClick={() => setOpen(null)}
         >
           <button
@@ -107,17 +116,26 @@ function Gallery() {
               poster={items[open].poster}
               controls
               autoPlay
-              className="max-h-[90vh] max-w-full rounded-sm shadow-2xl"
+              className="max-h-[80vh] max-w-full rounded-sm shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
           ) : (
             <img
               src={items[open].src}
               alt={items[open].alt}
-              className="max-h-[90vh] max-w-full object-contain rounded-sm shadow-2xl"
+              className="max-h-[80vh] max-w-full object-contain rounded-sm shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
           )}
+          <figcaption
+            className="mt-5 max-w-2xl text-center text-ivory"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-sm md:text-base leading-relaxed">{items[open].caption}</p>
+            <p className="mt-2 text-[10px] md:text-xs uppercase tracking-[0.2em] text-ivory/70">
+              {items[open].credit}
+            </p>
+          </figcaption>
         </div>
       )}
     </PageShell>
