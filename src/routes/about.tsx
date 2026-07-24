@@ -9,7 +9,7 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About: Seagull Band" },
-      { name: "description", content: "Founded in 2009 under Senator Florence Ita-Giwa. 500+ active members. The story of Seagull Band at Carnival Calabar, bringing the 2026 theme, Rethinking Our Collective Destiny, to life." },
+      { name: "description", content: "Founded in 2004 under Senator Florence Ita-Giwa. 500+ active members. The story of Seagull Band at Carnival Calabar, bringing the 2026 theme, Rethinking Our Collective Destiny, to life." },
       { property: "og:title", content: "About Seagull Band" },
       { property: "og:description", content: "One of the largest and most celebrated bands of Carnival Calabar." },
     ],
@@ -23,7 +23,7 @@ function About() {
       <PageHeader
         eyebrow="About the band"
         title="One band. 500 souls. A living carnival."
-        intro="Founded in 2009 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival, renowned for spectacular costumes, energetic performances, and a tradition of excellence."
+        intro="Founded in 2004 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival, renowned for spectacular costumes, energetic performances, and a tradition of excellence."
         image={g3}
       />
 
@@ -54,7 +54,7 @@ function About() {
           <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { icon: Users, top: <><CountUp end={500} />+</>, label: "Active Members" },
-              { icon: Calendar, top: <CountUp end={2009} />, label: "Established" },
+              { icon: Calendar, top: <CountUp end={2004} />, label: "Established" },
               { icon: Star, top: <>4.<CountUp end={7} /></>, label: "Rating" },
               { icon: Palette, top: "Calabar", label: "Home" },
             ].map((s, i) => (

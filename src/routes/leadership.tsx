@@ -32,7 +32,7 @@ function Leadership() {
             </p>
             <div className="mt-8 grid grid-cols-3 gap-6 max-w-md">
               <div>
-                <div className="font-display text-4xl text-crimson">15+</div>
+                <div className="font-display text-4xl text-crimson">20+</div>
                 <div className="eyebrow mt-1">Years leading</div>
               </div>
               <div>

@@ -54,7 +54,7 @@ export function SeagullLogo({
         </span>
         {showTagline && (
           <span className={`text-[10px] uppercase tracking-[0.28em] ${tag}`}>
-            Coastal Majesty · Est. 2009
+            Coastal Majesty · Est. 2004
           </span>
         )}
       </span>

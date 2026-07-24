@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Seagull Band: Coastal Majesty at Carnival Calabar" },
-      { name: "description", content: "Seagull Band: one of the leading bands of Carnival Calabar, Africa's Biggest Street Party. Established 2009. Led by Senator Florence Ita-Giwa." },
+      { name: "description", content: "Seagull Band: one of the leading bands of Carnival Calabar, Africa's Biggest Street Party. Established 2004. Led by Senator Florence Ita-Giwa." },
       { property: "og:title", content: "Seagull Band: Coastal Majesty" },
       { property: "og:description", content: "Celebrating culture, elegance and the spirit of the coast at Carnival Calabar." },
       { property: "og:type", content: "website" },
