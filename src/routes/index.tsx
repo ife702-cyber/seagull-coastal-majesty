@@ -8,6 +8,7 @@ import {
   Award,
   HeartHandshake,
   Globe2,
+  MapPin,
   Trophy,
   Play,
   Mail,
@@ -72,6 +73,13 @@ const heroStats = [
   { value: 20, suffix: "+", label: "Years of Excellence", icon: Sparkles },
   { value: 500, suffix: "+", label: "Band Members", icon: Users },
   { value: 0, suffix: "", label: "Reached Through Carnival", icon: Globe2, static: "Millions" },
+];
+
+const quickFacts = [
+  { value: "2004", label: "Founded", icon: Calendar },
+  { value: "500+", label: "Members", icon: Users },
+  { value: "Calabar, Cross River State, Nigeria", label: "Location", icon: MapPin, wide: true },
+  { value: "20+", label: "Years of Carnival Excellence", icon: Sparkles },
 ];
 
 const whyPillars = [
@@ -209,6 +217,35 @@ function Home() {
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/50 text-[10px] tracking-[0.5em] uppercase">
           Scroll
           <span className="mt-3 block h-8 w-px bg-ivory/30 animate-pulse" />
+        </div>
+      </section>
+
+      {/* ============ QUICK FACTS ============ */}
+      <section className="border-b border-border/50 bg-ivory">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-6">
+            {quickFacts.map((fact, i) => (
+              <div
+                key={fact.label}
+                className={`reveal flex flex-col items-center text-center px-2 md:px-4 ${
+                  i !== quickFacts.length - 1 ? "md:border-r md:border-border/40" : ""
+                }`}
+                style={{ animationDelay: `${i * 120}ms` }}
+              >
+                <fact.icon className="h-5 w-5 text-carnival/80 mb-5" strokeWidth={1.5} />
+                <div
+                  className={`font-display leading-none text-crimson ${
+                    fact.wide ? "text-xl md:text-2xl text-balance" : "text-4xl md:text-5xl"
+                  }`}
+                >
+                  {fact.value}
+                </div>
+                <div className="mt-3 text-[11px] md:text-xs tracking-[0.2em] uppercase text-foreground/60">
+                  {fact.label}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
