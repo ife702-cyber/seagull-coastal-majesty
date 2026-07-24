@@ -32,12 +32,13 @@ export function Footer() {
           </ul>
         </div>
         <div className="md:col-span-2">
-          <div className="eyebrow !text-gold">Engage</div>
+          <div className="eyebrow !text-gold">Beyond December</div>
           <ul className="mt-4 space-y-2 text-ivory/80 text-sm">
-            <li><Link to="/join" className="hover:text-gold transition">Join the Band</Link></li>
-            <li><Link to="/sponsorship" className="hover:text-gold transition">Sponsorship</Link></li>
-            <li><Link to="/shop" className="hover:text-gold transition">Shop</Link></li>
-            <li><Link to="/contact" className="hover:text-gold transition">Contact</Link></li>
+            <li><Link to="/beyond/house-of-culture" className="hover:text-gold transition">House of Culture</Link></li>
+            <li><Link to="/beyond/siarp" className="hover:text-gold transition">S.I.A.R.P. Residency</Link></li>
+            <li><Link to="/beyond/gull-nest" className="hover:text-gold transition">The Gull Nest</Link></li>
+            <li><Link to="/beyond/touring-exhibition" className="hover:text-gold transition">Touring Exhibition</Link></li>
+            <li><Link to="/beyond/green-carnival-labs" className="hover:text-gold transition">Green Carnival Labs</Link></li>
           </ul>
         </div>
         <div className="md:col-span-3">
