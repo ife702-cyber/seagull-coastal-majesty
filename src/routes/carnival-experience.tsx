@@ -28,7 +28,7 @@ function CarnivalExperience() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Carnival Calabar · December 2026"
+        eyebrow="Carnival Calabar"
         title="A carnival, staged as a story."
         intro="From atelier to boulevard, the Seagull Carnival Experience is a year-long crescendo. This is how the 2026 theme, Rethinking Our Collective Destiny, is being brought to life."
         image={img.parade}
