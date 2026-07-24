@@ -1,73 +1,136 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Youtube, Newspaper, Handshake, HelpCircle } from "lucide-react";
 import { img } from "@/assets/images";
-const g2 = img.g2;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Seagull Band" },
-      { name: "description", content: "Get in touch with Seagull Band — Carnival Calabar, Cross River State, Nigeria." },
+      { name: "description", content: "Get in touch with Seagull Band — Band House address, phone, email, WhatsApp, social channels, media, partnership and general enquiries." },
       { property: "og:title", content: "Contact — Seagull Band" },
-      { property: "og:description", content: "Reach the team behind Coastal Majesty." },
+      { property: "og:description", content: "Reach the team behind Carnival Calabar's leading band." },
+      { property: "og:image", content: img.g2 },
+      { name: "twitter:image", content: img.g2 },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Contact,
 });
 
+const enquiryTypes = [
+  { id: "general", label: "General", icon: HelpCircle, body: "Questions about the band, membership or visits." },
+  { id: "media", label: "Media", icon: Newspaper, body: "Press, interviews, accreditation and image requests." },
+  { id: "partnership", label: "Partnership", icon: Handshake, body: "Sponsorship, brand collaborations and CSR." },
+] as const;
+
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [type, setType] = useState<(typeof enquiryTypes)[number]["id"]>("general");
 
   return (
     <PageShell>
       <PageHeader
         eyebrow="Contact"
         title="Speak with the coast."
-        intro="For bookings, media, partnerships and membership enquiries — we would love to hear from you."
-        image={g2}
+        intro="For bookings, media, partnerships and membership enquiries — the Seagull team would love to hear from you."
+        image={img.g2}
       />
 
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <div className="grid md:grid-cols-12 gap-12 md:gap-20">
-          <div className="md:col-span-5 space-y-10">
-            <div>
-              <div className="eyebrow">Reach us</div>
-              <h2 className="mt-3 font-display text-3xl md:text-4xl text-crimson">Correspondence.</h2>
-              <div className="mt-4 gold-line w-16" />
-            </div>
-
-            {[
-              { icon: MapPin, label: "Headquarters", value: "Calabar, Cross River State, Nigeria" },
-              { icon: Mail, label: "Email", value: "hello@seagullband.ng" },
-              { icon: Phone, label: "Telephone", value: "+234 (0) 000 000 000" },
-            ].map((c, i) => (
-              <div key={i} className="flex gap-5">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-carnival/10 text-carnival">
-                  <c.icon className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="eyebrow">{c.label}</div>
-                  <div className="mt-1 text-lg text-foreground">{c.value}</div>
-                </div>
+      {/* Quick contact cards */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="grid gap-6 md:grid-cols-4">
+          {[
+            { icon: MapPin, label: "Band House", value: "12 Marian Road, Calabar, Cross River State" },
+            { icon: Phone, label: "Telephone", value: "+234 (0) 803 000 0000", href: "tel:+2348030000000" },
+            { icon: Mail, label: "Email", value: "hello@seagullband.ng", href: "mailto:hello@seagullband.ng" },
+            { icon: MessageCircle, label: "WhatsApp", value: "Chat with the band", href: "https://wa.me/2348030000000" },
+          ].map((c) => (
+            <a
+              key={c.label}
+              href={c.href || "#"}
+              target={c.href?.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="group rounded-sm border border-border/60 bg-card p-8 transition hover:border-crimson"
+            >
+              <div className="grid h-11 w-11 place-items-center rounded-full bg-carnival/10 text-carnival group-hover:bg-crimson group-hover:text-ivory transition">
+                <c.icon className="h-4 w-4" />
               </div>
-            ))}
+              <div className="mt-6 eyebrow">{c.label}</div>
+              <div className="mt-2 text-foreground leading-relaxed">{c.value}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Map + enquiry form */}
+      <section className="border-y border-border/60 bg-[color:var(--ivory-deep)]">
+        <div className="mx-auto max-w-7xl px-6 py-24 grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <div className="eyebrow">Find us</div>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">The Seagull Band House.</h2>
+            <div className="mt-4 gold-line w-16" />
+            <p className="mt-6 text-foreground/75 leading-relaxed max-w-md">
+              Our headquarters and atelier sit along Marian Road in Calabar — steps from the boulevard where Africa's biggest street party comes alive each December.
+            </p>
+            <div className="mt-8 overflow-hidden rounded-sm border border-border/70 shadow-[var(--shadow-elegant)]">
+              <iframe
+                title="Seagull Band House, Calabar"
+                src="https://www.google.com/maps?q=Marian+Road,+Calabar,+Cross+River,+Nigeria&output=embed"
+                className="w-full h-[420px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {[
+                { icon: Instagram, href: "#", label: "Instagram" },
+                { icon: Facebook, href: "#", label: "Facebook" },
+                { icon: Youtube, href: "#", label: "YouTube" },
+                { icon: MessageCircle, href: "https://wa.me/2348030000000", label: "WhatsApp" },
+              ].map((s) => (
+                <a key={s.label} href={s.href} aria-label={s.label} className="grid h-11 w-11 place-items-center rounded-full border border-border text-foreground hover:bg-crimson hover:text-ivory hover:border-crimson transition">
+                  <s.icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
-          <div className="md:col-span-7">
+          <div className="md:col-span-6">
+            <div className="eyebrow">Send a message</div>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">How can we help?</h2>
+            <div className="mt-4 gold-line w-16" />
+
+            <div className="mt-8 grid grid-cols-3 gap-3">
+              {enquiryTypes.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => setType(t.id)}
+                  className={`rounded-sm border p-4 text-left transition ${
+                    type === t.id ? "border-crimson bg-crimson text-ivory" : "border-border bg-card text-foreground hover:border-crimson"
+                  }`}
+                >
+                  <t.icon className="h-4 w-4" />
+                  <div className="mt-3 text-sm font-medium">{t.label}</div>
+                  <div className={`mt-1 text-[11px] leading-snug ${type === t.id ? "text-ivory/80" : "text-foreground/60"}`}>{t.body}</div>
+                </button>
+              ))}
+            </div>
+
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
-              className="bg-card border border-border/60 rounded-sm p-8 md:p-12 space-y-6"
+              onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+              className="mt-6 bg-card border border-border/60 rounded-sm p-8 md:p-10 space-y-6"
               style={{ boxShadow: "var(--shadow-elegant)" }}
             >
               <div className="grid md:grid-cols-2 gap-6">
                 <Field label="Full name" name="name" />
                 <Field label="Email" name="email" type="email" />
               </div>
+              {type !== "general" && (
+                <Field label={type === "media" ? "Publication / Outlet" : "Company / Organisation"} name="org" />
+              )}
               <Field label="Subject" name="subject" />
               <div>
                 <label className="eyebrow block mb-2">Message</label>
@@ -77,11 +140,28 @@ function Contact() {
                 type="submit"
                 className="inline-flex items-center gap-3 rounded-full bg-carnival px-8 py-4 text-sm font-medium text-ivory hover:bg-crimson transition"
               >
-                {sent ? "Message sent — thank you" : "Send message"}
+                {sent ? "Message sent — thank you" : `Send ${type} enquiry`}
                 <Send className="h-4 w-4" />
               </button>
             </form>
           </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+        <div className="rounded-sm border border-border/70 bg-crimson text-ivory p-10 md:p-14 text-center">
+          <div className="eyebrow !text-gold">Newsletter</div>
+          <h2 className="mt-4 font-display text-3xl md:text-4xl leading-tight text-balance">
+            Stay close to the coast.
+          </h2>
+          <p className="mt-4 max-w-xl mx-auto text-ivory/80">
+            Monthly dispatches from the atelier, dry-run dates, and boulevard news.
+          </p>
+          <form onSubmit={(e) => e.preventDefault()} className="mt-8 mx-auto flex max-w-md flex-col sm:flex-row gap-3">
+            <input type="email" placeholder="Your email" className="flex-1 rounded-full border border-gold/40 bg-ivory/10 backdrop-blur px-6 py-3 text-sm text-ivory placeholder:text-ivory/60 outline-none focus:border-gold" />
+            <button className="rounded-full bg-gold px-8 py-3 text-sm font-medium text-crimson hover:bg-ivory transition">Subscribe</button>
+          </form>
         </div>
       </section>
     </PageShell>
