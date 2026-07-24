@@ -16,6 +16,7 @@ import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { CountUp } from "@/components/site/CountUp";
+import { SeagullLogo } from "@/components/site/Logo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
