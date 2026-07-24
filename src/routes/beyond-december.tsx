@@ -24,6 +24,14 @@ const programmes = [
   { icon: Globe2, title: "Cultural Diplomacy", body: "Delegations, exhibitions and appearances that carry the coastal story of Cross River State to international stages." },
 ];
 
+const hubs = [
+  { to: "/beyond/house-of-culture", eyebrow: "Flagship", title: "House of Culture & Museum", body: "A permanent home for the coastal story — galleries, archives, donor wall and a virtual museum preview.", image: img.stage },
+  { to: "/beyond/siarp", eyebrow: "Residency", title: "S.I.A.R.P.", body: "The Seagull International Artists Residency Programme — twelve artists, six weeks, one coastline.", image: img.about },
+  { to: "/beyond/gull-nest", eyebrow: "Incubator", title: "The Gull Nest", body: "Costume, floats, digital storytelling, AR/VR and youth mentorship inside the working atelier.", image: img.g3 },
+  { to: "/beyond/touring-exhibition", eyebrow: "Touring", title: "Touring Exhibition", body: "Lagos, Abuja, Accra, London, Atlanta — book the exhibition into your city.", image: img.parade },
+  { to: "/beyond/green-carnival-labs", eyebrow: "Sustainability", title: "Green Carnival Labs", body: "Recycled materials, bio-innovation, tree planting and a measurable path to a low-carbon parade.", image: img.g1 },
+] as const;
+
 function BeyondDecember() {
   return (
     <PageShell>
@@ -36,19 +44,47 @@ function BeyondDecember() {
 
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="max-w-3xl">
-          <div className="eyebrow">Our programmes</div>
+          <div className="eyebrow">Innovation hub</div>
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
-            Four pillars that carry the band through the year.
+            Five year-round initiatives.
           </h2>
+          <p className="mt-6 text-foreground/75 leading-relaxed">A permanent museum, an international residency, a youth incubator, a touring exhibition and a sustainability lab — the architecture of Seagull beyond the parade.</p>
         </div>
-        <div className="mt-14 grid gap-8 md:grid-cols-2">
-          {programmes.map((p) => (
-            <article key={p.title} className="group relative rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] p-10 hover:border-carnival transition">
-              <p.icon className="h-7 w-7 text-carnival" />
-              <h3 className="mt-6 font-display text-3xl text-crimson">{p.title}</h3>
-              <p className="mt-4 text-foreground/75 leading-relaxed">{p.body}</p>
-            </article>
+        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {hubs.map((h) => (
+            <Link key={h.to} to={h.to} className="group relative overflow-hidden rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] hover:border-carnival transition">
+              <div className="aspect-[4/5] overflow-hidden">
+                <img src={h.image} alt={h.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-crimson/80 via-crimson/10 to-transparent" />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-8 text-ivory">
+                <span className="eyebrow !text-gold">{h.eyebrow}</span>
+                <h3 className="mt-3 font-display text-3xl leading-tight">{h.title}</h3>
+                <p className="mt-3 text-sm text-ivory/85 leading-relaxed">{h.body}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm text-gold">Explore <ArrowRight className="h-4 w-4" /></span>
+              </div>
+            </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <div className="max-w-3xl">
+            <div className="eyebrow">Our programmes</div>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
+              Four pillars that carry the band through the year.
+            </h2>
+          </div>
+          <div className="mt-14 grid gap-8 md:grid-cols-2">
+            {programmes.map((p) => (
+              <article key={p.title} className="group relative rounded-sm border border-border/70 bg-white p-10 hover:border-carnival transition">
+                <p.icon className="h-7 w-7 text-carnival" />
+                <h3 className="mt-6 font-display text-3xl text-crimson">{p.title}</h3>
+                <p className="mt-4 text-foreground/75 leading-relaxed">{p.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -24,9 +24,11 @@ import { Route as BeyondDecemberRouteImport } from './routes/beyond-december'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BeyondTouringExhibitionRouteImport } from './routes/beyond/touring-exhibition'
 import { Route as BeyondSiarpRouteImport } from './routes/beyond/siarp'
 import { Route as BeyondHouseOfCultureRouteImport } from './routes/beyond/house-of-culture'
 import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
+import { Route as BeyondGreenCarnivalLabsRouteImport } from './routes/beyond/green-carnival-labs'
 
 const SponsorshipRoute = SponsorshipRouteImport.update({
   id: '/sponsorship',
@@ -103,6 +105,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BeyondTouringExhibitionRoute = BeyondTouringExhibitionRouteImport.update({
+  id: '/beyond/touring-exhibition',
+  path: '/beyond/touring-exhibition',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BeyondSiarpRoute = BeyondSiarpRouteImport.update({
   id: '/beyond/siarp',
   path: '/beyond/siarp',
@@ -116,6 +123,11 @@ const BeyondHouseOfCultureRoute = BeyondHouseOfCultureRouteImport.update({
 const BeyondGullNestRoute = BeyondGullNestRouteImport.update({
   id: '/beyond/gull-nest',
   path: '/beyond/gull-nest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeyondGreenCarnivalLabsRoute = BeyondGreenCarnivalLabsRouteImport.update({
+  id: '/beyond/green-carnival-labs',
+  path: '/beyond/green-carnival-labs',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -135,9 +147,11 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
   '/beyond/siarp': typeof BeyondSiarpRoute
+  '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -155,9 +169,11 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
   '/beyond/siarp': typeof BeyondSiarpRoute
+  '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -176,9 +192,11 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/house-of-culture': typeof BeyondHouseOfCultureRoute
   '/beyond/siarp': typeof BeyondSiarpRoute
+  '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -198,9 +216,11 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/house-of-culture'
     | '/beyond/siarp'
+    | '/beyond/touring-exhibition'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -218,9 +238,11 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/house-of-culture'
     | '/beyond/siarp'
+    | '/beyond/touring-exhibition'
   id:
     | '__root__'
     | '/'
@@ -238,9 +260,11 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/house-of-culture'
     | '/beyond/siarp'
+    | '/beyond/touring-exhibition'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -259,9 +283,11 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SponsorshipRoute: typeof SponsorshipRoute
+  BeyondGreenCarnivalLabsRoute: typeof BeyondGreenCarnivalLabsRoute
   BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondHouseOfCultureRoute: typeof BeyondHouseOfCultureRoute
   BeyondSiarpRoute: typeof BeyondSiarpRoute
+  BeyondTouringExhibitionRoute: typeof BeyondTouringExhibitionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -371,6 +397,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/beyond/touring-exhibition': {
+      id: '/beyond/touring-exhibition'
+      path: '/beyond/touring-exhibition'
+      fullPath: '/beyond/touring-exhibition'
+      preLoaderRoute: typeof BeyondTouringExhibitionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/beyond/siarp': {
       id: '/beyond/siarp'
       path: '/beyond/siarp'
@@ -392,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeyondGullNestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/beyond/green-carnival-labs': {
+      id: '/beyond/green-carnival-labs'
+      path: '/beyond/green-carnival-labs'
+      fullPath: '/beyond/green-carnival-labs'
+      preLoaderRoute: typeof BeyondGreenCarnivalLabsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -411,9 +451,11 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SponsorshipRoute: SponsorshipRoute,
+  BeyondGreenCarnivalLabsRoute: BeyondGreenCarnivalLabsRoute,
   BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondHouseOfCultureRoute: BeyondHouseOfCultureRoute,
   BeyondSiarpRoute: BeyondSiarpRoute,
+  BeyondTouringExhibitionRoute: BeyondTouringExhibitionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
