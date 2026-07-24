@@ -156,6 +156,7 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
   const { ref, inView } = useInView<HTMLDivElement>(0.2);
   const numericMatch = fact.value.match(/^(\d+)/);
   const suffix = fact.value.replace(/^\d+/, "");
+  const endValue = numericMatch ? Number(numericMatch[1]) : null;
   return (
     <div
       ref={ref}
@@ -170,7 +171,16 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
           fact.wide ? "text-xl md:text-2xl text-balance" : "text-4xl md:text-5xl"
         }`}
       >
-        {numericMatch ? <CountUp end={Number(numericMatch[1])} suffix={suffix} duration={2000} /> : fact.value}
+        {endValue !== null ? (
+          <>
+            <span className="sr-only">{fact.value}</span>
+            <span aria-hidden="true">
+              <CountUp end={endValue} suffix={suffix} duration={2000} />
+            </span>
+          </>
+        ) : (
+          fact.value
+        )}
       </div>
       <div className="mt-3 text-[11px] md:text-xs tracking-[0.2em] uppercase text-foreground/60">
         {fact.label}
