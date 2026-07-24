@@ -225,25 +225,7 @@ function Home() {
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
           <div className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-6">
             {quickFacts.map((fact, i) => (
-              <div
-                key={fact.label}
-                className={`reveal flex flex-col items-center text-center px-2 md:px-4 ${
-                  i !== quickFacts.length - 1 ? "md:border-r md:border-border/40" : ""
-                }`}
-                style={{ animationDelay: `${i * 120}ms` }}
-              >
-                <fact.icon className="h-5 w-5 text-carnival/80 mb-5" strokeWidth={1.5} />
-                <div
-                  className={`font-display leading-none text-crimson ${
-                    fact.wide ? "text-xl md:text-2xl text-balance" : "text-4xl md:text-5xl"
-                  }`}
-                >
-                  {fact.value}
-                </div>
-                <div className="mt-3 text-[11px] md:text-xs tracking-[0.2em] uppercase text-foreground/60">
-                  {fact.label}
-                </div>
-              </div>
+              <QuickFactCard key={fact.label} fact={fact} index={i} />
             ))}
           </div>
         </div>
