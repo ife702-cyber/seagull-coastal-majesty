@@ -17,9 +17,9 @@ export const Route = createFileRoute("/performances")({
 });
 
 const shows = [
-  { name: "Coastal Majesty Display", img: hero, tag: "Signature", desc: "The band's flagship set, a living portrait of the coast in motion, told in feathers, tide and fire." },
-  { name: "Grace and Power Show", img: g4, tag: "Award-winning", desc: "Refinement meets raw energy, the performance that earned the Grace and Power Award." },
-  { name: "Elegant Coastal Performance", img: g1, tag: "Choreography", desc: "A study in poise, precision choreography wrapped in crimson silk and gold." },
+  { name: "Coastal Majesty Display", img: hero, tag: "Signature", desc: "The band's flagship set, a living portrait of the coast in motion, told in feathers, tide and fire.", link: "https://share.google/oliEsP0G0qtBPZ9m7" },
+  { name: "Grace and Power Show", img: g4, tag: "Award-winning", desc: "Refinement meets raw energy, the performance that earned the Grace and Power Award.", link: "https://www.tiktok.com/@calabargist/video/7589396046233505044?is_from_webapp=1&sender_device=pc" },
+  { name: "Elegant Coastal Performance", img: g1, tag: "Choreography", desc: "A study in poise, precision choreography wrapped in crimson silk and gold.", link: "https://www.facebook.com/joseph.okache.31/videos/seagull-bandcarnival-calabar-2025/660427227001647/" },
   { name: "Seagull Finale", img: g3, tag: "Closing act", desc: "The final flourish, all 190 members, one sweeping crescendo that closes the parade." },
 ];
 
