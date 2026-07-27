@@ -34,26 +34,35 @@ function Performances() {
       />
 
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32 space-y-24 md:space-y-40">
-        {shows.map((s, i) => (
-          <article key={i} className={`grid gap-10 md:gap-16 md:grid-cols-12 items-center ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-            <div className="md:col-span-7 relative group overflow-hidden rounded-sm">
-              <img src={s.img} alt={s.name} loading="lazy" className="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 50%, rgba(15,30,45,0.7))" }} />
-              <div className="absolute bottom-6 left-6 flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-gold text-crimson">
-                  <Play className="h-5 w-5 fill-current" />
-                </span>
-                <span className="text-ivory eyebrow !text-gold">Watch preview</span>
+        {shows.map((s, i) => {
+          const Card = (
+            <article className={`grid gap-10 md:gap-16 md:grid-cols-12 items-center ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
+              <div className="md:col-span-7 relative group overflow-hidden rounded-sm">
+                <img src={s.img} alt={s.name} loading="lazy" className="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 50%, rgba(15,30,45,0.7))" }} />
+                <div className="absolute bottom-6 left-6 flex items-center gap-3">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-gold text-crimson">
+                    <Play className="h-5 w-5 fill-current" />
+                  </span>
+                  <span className="text-ivory eyebrow !text-gold">{s.link ? "Watch preview" : "Preview coming soon"}</span>
+                </div>
               </div>
-            </div>
-            <div className="md:col-span-5">
-              <div className="eyebrow">Act {String(i + 1).padStart(2, "0")} · {s.tag}</div>
-              <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">{s.name}</h2>
-              <div className="mt-5 gold-line w-16" />
-              <p className="mt-6 text-lg leading-relaxed text-foreground/80">{s.desc}</p>
-            </div>
-          </article>
-        ))}
+              <div className="md:col-span-5">
+                <div className="eyebrow">Act {String(i + 1).padStart(2, "0")} · {s.tag}</div>
+                <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">{s.name}</h2>
+                <div className="mt-5 gold-line w-16" />
+                <p className="mt-6 text-lg leading-relaxed text-foreground/80">{s.desc}</p>
+              </div>
+            </article>
+          );
+          return s.link ? (
+            <a key={i} href={s.link} target="_blank" rel="noopener noreferrer" className="block group/card">
+              {Card}
+            </a>
+          ) : (
+            <div key={i}>{Card}</div>
+          );
+        })}
       </section>
     </PageShell>
   );
