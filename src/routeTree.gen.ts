@@ -25,6 +25,7 @@ import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as BeyondTouringExhibitionRouteImport } from './routes/beyond/touring-exhibition'
 import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
 import { Route as BeyondGreenCarnivalLabsRouteImport } from './routes/beyond/green-carnival-labs'
@@ -109,6 +110,11 @@ const NewsIndexRoute = NewsIndexRouteImport.update({
   path: '/news/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BeyondTouringExhibitionRoute = BeyondTouringExhibitionRouteImport.update({
   id: '/beyond/touring-exhibition',
   path: '/beyond/touring-exhibition',
@@ -144,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/news/': typeof NewsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -165,6 +172,7 @@ export interface FileRoutesByTo {
   '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/news': typeof NewsIndexRoute
 }
 export interface FileRoutesById {
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/news/$slug': typeof NewsSlugRoute
   '/news/': typeof NewsIndexRoute
 }
 export interface FileRouteTypes {
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/news/$slug'
     | '/news/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/news/$slug'
     | '/news'
   id:
     | '__root__'
@@ -252,6 +263,7 @@ export interface FileRouteTypes {
     | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/news/$slug'
     | '/news/'
   fileRoutesById: FileRoutesById
 }
@@ -274,6 +286,7 @@ export interface RootRouteChildren {
   BeyondGreenCarnivalLabsRoute: typeof BeyondGreenCarnivalLabsRoute
   BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondTouringExhibitionRoute: typeof BeyondTouringExhibitionRoute
+  NewsSlugRoute: typeof NewsSlugRoute
   NewsIndexRoute: typeof NewsIndexRoute
 }
 
@@ -391,6 +404,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/beyond/touring-exhibition': {
       id: '/beyond/touring-exhibition'
       path: '/beyond/touring-exhibition'
@@ -434,6 +454,7 @@ const rootRouteChildren: RootRouteChildren = {
   BeyondGreenCarnivalLabsRoute: BeyondGreenCarnivalLabsRoute,
   BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondTouringExhibitionRoute: BeyondTouringExhibitionRoute,
+  NewsSlugRoute: NewsSlugRoute,
   NewsIndexRoute: NewsIndexRoute,
 }
 export const routeTree = rootRouteImport

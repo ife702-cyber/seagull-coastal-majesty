@@ -112,26 +112,8 @@ const pastThemes = [
   { year: "2023", title: "Play & Prosperity", tone: "past" },
 ];
 
-const newsPreview = [
-  {
-    date: "Nov 2026",
-    tag: "Announcement",
-    title: "Seagull unveils the 2026 procession",
-    image: img.hero,
-  },
-  {
-    date: "Oct 2026",
-    tag: "Studio",
-    title: "Inside the feather room: crafting the frontline",
-    image: img.about,
-  },
-  {
-    date: "Sep 2026",
-    tag: "Community",
-    title: "Cultural Academy welcomes largest cohort yet",
-    image: img.g4,
-  },
-];
+const newsPreview = sortedArticles.slice(0, 3);
+
 
 const events = [
   { date: "Dec 27, 2026", title: "Carnival Calabar Grand Parade", place: "Mary Slessor Ave, Calabar" },
