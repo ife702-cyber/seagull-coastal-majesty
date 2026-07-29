@@ -25,8 +25,6 @@ const programmes = [
 ];
 
 const hubs = [
-  { to: "/beyond/house-of-culture", eyebrow: "Flagship", title: "House of Culture & Museum", body: "A permanent home for the coastal story, galleries, archives, donor wall and a virtual museum preview.", image: img.stage },
-  { to: "/beyond/siarp", eyebrow: "Residency", title: "S.I.A.R.P.", body: "The Seagull International Artists Residency Programme, twelve artists, six weeks, one coastline.", image: img.about },
   { to: "/beyond/gull-nest", eyebrow: "Incubator", title: "The Gull Nest", body: "Costume, floats, digital storytelling, AR/VR and youth mentorship inside the working studio.", image: img.g3 },
   { to: "/beyond/touring-exhibition", eyebrow: "Touring", title: "Touring Exhibition", body: "Lagos, Abuja, Accra, London, Atlanta, book the exhibition into your city.", image: img.parade },
   { to: "/beyond/green-carnival-labs", eyebrow: "Sustainability", title: "Green Carnival Labs", body: "Recycled materials, bio-innovation, tree planting and a measurable path to a low-carbon parade.", image: img.g1 },
