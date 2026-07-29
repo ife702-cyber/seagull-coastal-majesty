@@ -11,12 +11,12 @@ export const Route = createFileRoute("/news")({
       {
         name: "description",
         content:
-          "Verified press coverage of Seagull Band from Punch Newspapers, BusinessDay, the Cross River State Government and the official Carnival Calabar website.",
+          "Verified press coverage focused on Sea Gull Band, from Punch Newspapers, BusinessDay Nigeria and the official Carnival Calabar website.",
       },
       { property: "og:title", content: "Sea Gull in the News" },
       {
         property: "og:description",
-        content: "Verified articles and official announcements about Seagull Band and Carnival Calabar.",
+        content: "Verified articles about Sea Gull Band, its leadership, awards and performances.",
       },
       { property: "og:image", content: img.history },
       { name: "twitter:image", content: img.history },
@@ -71,7 +71,7 @@ const articles: Article[] = [
   {
     title: "Sea Gull Band and the Migration Theme",
     publication: "BusinessDay Nigeria",
-    date: "BusinessDay Nigeria",
+    date: "Date not stated",
     category: "Culture",
     summary:
       "BusinessDay examines the sustainability and migration narrative that Sea Gull Band carried into its carnival presentation. The article connects the band's storytelling with wider cultural and social themes explored on the parade route.",
@@ -107,7 +107,7 @@ function News() {
       <PageHeader
         eyebrow="Press & Coverage"
         title="Sea Gull in the News."
-        intro="Verified reporting and official announcements about Seagull Band and Carnival Calabar, linked directly to their original publishers."
+        intro="Verified reporting about Sea Gull Band, its leadership, awards and performances, linked directly to the original publishers."
         image={img.history}
       />
 
