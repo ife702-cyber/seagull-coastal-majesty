@@ -343,26 +343,12 @@ function Home() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
-          {newsPreview.map((n) => (
-            <article key={n.title} className="group">
-              <div className="relative overflow-hidden rounded-sm">
-                <img
-                  src={n.image}
-                  alt={n.title}
-                  loading="lazy"
-                  className="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="mt-5 eyebrow flex items-center gap-2">
-                <Calendar className="h-3 w-3" /> {n.date} · {n.tag}
-              </div>
-              <h3 className="mt-3 font-display text-2xl text-crimson leading-snug group-hover:text-carnival transition">
-                {n.title}
-              </h3>
-            </article>
+        <div className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-3">
+          {newsPreview.map((a) => (
+            <ArticleCard key={a.slug} a={a} />
           ))}
         </div>
+
       </section>
 
       {/* ============ UPCOMING EVENTS ============ */}
