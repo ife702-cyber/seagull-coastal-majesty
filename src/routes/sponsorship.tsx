@@ -11,7 +11,6 @@ import {
   Leaf,
   Check,
   Minus,
-  Download,
   Building2,
   Landmark,
   Quote,
@@ -22,7 +21,7 @@ export const Route = createFileRoute("/sponsorship")({
   head: () => ({
     meta: [
       { title: "Corporate Partnerships: Seagull Band" },
-      { name: "description", content: "Partner with Seagull Band, one of Africa's leading cultural institutions. Sponsorship packages, ESG opportunities and brand activations at Calabar Carnival 2026." },
+      { name: "description", content: "Partner with Seagull Band, one of Africa's leading cultural institutions. Sponsorship packages, ESG opportunities and brand activations at Calabar Carnival." },
       { property: "og:title", content: "Corporate Partnerships: Seagull Band" },
       { property: "og:description", content: "Audience reach, media exposure, tourism impact and ESG opportunities for global partners." },
       { property: "og:type", content: "website" },
@@ -47,26 +46,22 @@ const stats = [
   { top: "2M+", label: "Live parade audience" },
   { top: "40M", label: "Broadcast & digital reach" },
   { top: "500+", label: "Performers & artisans" },
-  { top: "17 yrs", label: "Of cultural legacy" },
+  { top: "20+ yrs", label: "Of cultural legacy" },
 ];
 
 const packages = [
-  { name: "Cultural Patron", price: "From ₦5M", color: "text-charcoal" },
-  { name: "Section Sponsor", price: "From ₦25M", color: "text-crimson" },
-  { name: "Headline Partner", price: "From ₦100M", color: "text-gold", featured: true },
+  { name: "Bronze Partner", color: "text-charcoal" },
+  { name: "Silver Partner", color: "text-carnival" },
+  { name: "Gold Partner", color: "text-gold", featured: true },
+  { name: "Platinum Partner", color: "text-crimson" },
 ];
 
 const matrix: Array<{ feature: string; values: (boolean | string)[] }> = [
-  { feature: "Logo on official band collateral", values: [true, true, true] },
-  { feature: "Recognition on Seagull digital channels", values: ["Standard", "Enhanced", "Presenting"] },
-  { feature: "Branded section within the procession", values: [false, true, true] },
-  { feature: "Costume co-branding rights", values: [false, "Limited", "Full"] },
-  { feature: "Broadcast mentions & press integration", values: [false, true, true] },
-  { feature: "VIP viewing pavilion access", values: ["4 seats", "12 seats", "40 seats + private suite"] },
-  { feature: "Studio & backstage experiences", values: [false, "1 experience", "Bespoke programme"] },
-  { feature: "Behind-the-scenes content package", values: [false, true, true] },
-  { feature: "Year-round programme association", values: [true, true, "Named partnership"] },
-  { feature: "Naming rights on cultural initiative", values: [false, false, true] },
+  { feature: "Brand Visibility", values: ["Basic", "Enhanced", "Prominent", "Premier"] },
+  { feature: "Website Recognition", values: ["Logo listing", "Dedicated profile", "Featured placement", "Permanent partner wall"] },
+  { feature: "Social Media Exposure", values: ["Mentions", "Shared posts", "Campaign features", "Dedicated content series"] },
+  { feature: "Event Branding", values: ["Programme inclusion", "On-site signage", "Co-branded stage", "Title presentation"] },
+  { feature: "Community Impact", values: ["Supported", "Recognised", "Named programme", "Founding partnership"] },
 ];
 
 const testimonials = [
@@ -88,15 +83,14 @@ function Cell({ v }: { v: boolean | string }) {
 }
 
 function Sponsorship() {
-  const [form, setForm] = useState({ name: "", company: "", email: "", tier: "Headline Partner", message: "" });
-  const [museum, setMuseum] = useState({ name: "", email: "", amount: "", intent: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", tier: "Platinum Partner", message: "" });
 
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Corporate Partnerships"
-        title="Align your brand with one of Africa's leading cultural institutions."
-        intro="Seagull Band invites forward-thinking corporations, foundations and government partners to co-create the future of Calabar Carnival and our year-round cultural programme."
+        eyebrow="Strategic Partnerships"
+        title="Partner with a living cultural institution."
+        intro="Sea Gull Band is one of Africa's foremost carnival institutions. We invite corporations, foundations and government agencies to join us as strategic partners in preserving, producing and exporting Calabar's cultural heritage to the world."
         image={img.parade}
       />
 
@@ -146,11 +140,13 @@ function Sponsorship() {
       </section>
 
       {/* Packages comparison */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+      <section id="packages" className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="max-w-3xl">
-          <div className="eyebrow">Sponsorship Packages</div>
+          <div className="eyebrow">Sponsorship Tiers</div>
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal">Choose your level of partnership.</h2>
-          <p className="mt-4 text-muted-foreground">All packages are customisable. Contact our partnerships team to design a programme aligned with your brand objectives.</p>
+          <p className="mt-4 text-muted-foreground">
+            Each tier is designed to deliver meaningful brand value and community impact. All sponsorship packages can be customised to suit each partner's objectives.
+          </p>
         </div>
 
         {/* Desktop table */}
@@ -163,9 +159,8 @@ function Sponsorship() {
                 </th>
                 {packages.map((p) => (
                   <th key={p.name} className={`px-6 py-8 text-center align-bottom ${p.featured ? "bg-charcoal text-ivory" : ""}`}>
-                    <div className={`eyebrow ${p.featured ? "text-gold" : ""}`}>{p.featured ? "Most Requested" : "Package"}</div>
+                    <div className={`eyebrow ${p.featured ? "text-gold" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
                     <div className={`mt-3 font-display text-2xl ${p.featured ? "text-ivory" : p.color}`}>{p.name}</div>
-                    <div className={`mt-2 text-sm ${p.featured ? "text-ivory/70" : "text-muted-foreground"}`}>{p.price}</div>
                   </th>
                 ))}
               </tr>
@@ -173,7 +168,7 @@ function Sponsorship() {
             <tbody>
               {matrix.map((row, i) => (
                 <tr key={row.feature} className={i % 2 === 0 ? "bg-white" : "bg-[color:var(--ivory-deep)]/50"}>
-                  <td className="px-6 py-5 text-sm text-charcoal">{row.feature}</td>
+                  <td className="px-6 py-5 text-sm text-charcoal font-medium">{row.feature}</td>
                   {row.values.map((v, j) => (
                     <td key={j} className={`px-6 py-5 text-center ${packages[j].featured ? "bg-charcoal/[.03]" : ""}`}>
                       <Cell v={v} />
@@ -189,9 +184,8 @@ function Sponsorship() {
         <div className="mt-10 grid gap-6 md:hidden">
           {packages.map((p, idx) => (
             <div key={p.name} className={`rounded-sm border p-6 ${p.featured ? "bg-charcoal text-ivory border-charcoal" : "bg-white border-border/70"}`}>
-              <div className={`eyebrow ${p.featured ? "text-gold" : ""}`}>{p.featured ? "Most Requested" : "Package"}</div>
+              <div className={`eyebrow ${p.featured ? "text-gold" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
               <div className={`mt-2 font-display text-2xl ${p.featured ? "text-ivory" : p.color}`}>{p.name}</div>
-              <div className={`mt-1 text-sm ${p.featured ? "text-ivory/70" : "text-muted-foreground"}`}>{p.price}</div>
               <ul className="mt-6 space-y-3">
                 {matrix.map((row) => (
                   <li key={row.feature} className="flex items-start gap-3 text-sm">
@@ -211,7 +205,7 @@ function Sponsorship() {
             href="#inquiry"
             className="inline-flex items-center gap-2 rounded-sm bg-crimson px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-crimson/90"
           >
-            <Download className="h-4 w-4" /> Download Proposal (PDF)
+            Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href="#inquiry"
@@ -265,7 +259,7 @@ function Sponsorship() {
             <div className="eyebrow text-gold">Sponsor Inquiry</div>
             <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">Begin the conversation.</h2>
             <p className="mt-6 text-ivory/70 leading-relaxed max-w-md">
-              Share a few details and our partnerships team will reach out within two business days with a bespoke proposal and downloadable deck.
+              Share a few details and our partnerships team will reach out within two business days with a bespoke proposal tailored to your objectives.
             </p>
             <div className="mt-10 space-y-4 text-sm text-ivory/80">
               <div className="flex items-center gap-3"><Building2 className="h-4 w-4 text-gold" /> partnerships@seagullband.com</div>
@@ -274,7 +268,7 @@ function Sponsorship() {
           </div>
 
           <form
-            onSubmit={(e) => { e.preventDefault(); alert("Thank you, our partnerships team will be in touch."); }}
+            onSubmit={(e) => { e.preventDefault(); alert("Thank you, our partnerships team will be in touch with a sponsorship proposal."); }}
             className="grid gap-4"
           >
             <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -285,60 +279,18 @@ function Sponsorship() {
               className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory placeholder:text-ivory/40 focus:border-gold focus:outline-none" />
             <select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })}
               className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none">
-              <option className="text-charcoal">Headline Partner</option>
-              <option className="text-charcoal">Section Sponsor</option>
-              <option className="text-charcoal">Cultural Patron</option>
-              <option className="text-charcoal">Bespoke partnership</option>
+              <option className="text-charcoal">Platinum Partner</option>
+              <option className="text-charcoal">Gold Partner</option>
+              <option className="text-charcoal">Silver Partner</option>
+              <option className="text-charcoal">Bronze Partner</option>
+              <option className="text-charcoal">Custom partnership</option>
             </select>
             <textarea rows={4} placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory placeholder:text-ivory/40 focus:border-gold focus:outline-none" />
             <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-8 py-4 text-sm font-medium tracking-wide text-charcoal transition hover:bg-gold/90">
-              Request Proposal <ArrowRight className="h-4 w-4" />
+              Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
             </button>
           </form>
-        </div>
-      </section>
-
-      {/* Museum donor form */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <div className="grid gap-16 lg:grid-cols-2 items-start">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-sm">
-            <img src={img.awards} alt="Sea Gull House of Culture & Museum" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 to-transparent" />
-            <div className="absolute bottom-8 left-8 right-8 text-ivory">
-              <div className="eyebrow text-gold">Founding Museum Donor</div>
-              <div className="mt-3 font-display text-2xl md:text-3xl">Sea Gull House of Culture & Museum</div>
-            </div>
-          </div>
-          <div>
-            <div className="eyebrow">Legacy Giving</div>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal leading-tight">Become a Founding Donor.</h2>
-            <p className="mt-6 text-muted-foreground leading-relaxed">
-              A rare opportunity to be inscribed on the founding donor wall of Nigeria's first carnival museum. Founding donors receive permanent recognition, private previews and lifetime programme access.
-            </p>
-            <form
-              onSubmit={(e) => { e.preventDefault(); alert("Thank you, a founding donor liaison will contact you personally."); }}
-              className="mt-10 grid gap-4"
-            >
-              <input required placeholder="Full name (as it should appear on the donor wall)" value={museum.name} onChange={(e) => setMuseum({ ...museum, name: e.target.value })}
-                className="rounded-sm border border-border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-muted-foreground/60 focus:border-crimson focus:outline-none" />
-              <input required type="email" placeholder="Email" value={museum.email} onChange={(e) => setMuseum({ ...museum, email: e.target.value })}
-                className="rounded-sm border border-border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-muted-foreground/60 focus:border-crimson focus:outline-none" />
-              <select value={museum.amount} onChange={(e) => setMuseum({ ...museum, amount: e.target.value })}
-                className="rounded-sm border border-border bg-white px-4 py-3 text-sm text-charcoal focus:border-crimson focus:outline-none">
-                <option value="">Select contribution tier</option>
-                <option>Patron, ₦10M</option>
-                <option>Benefactor, ₦25M</option>
-                <option>Founding Donor, ₦50M+</option>
-                <option>Corporate Founding Partner, ₦100M+</option>
-              </select>
-              <textarea rows={3} placeholder="Dedication or intent (optional)" value={museum.intent} onChange={(e) => setMuseum({ ...museum, intent: e.target.value })}
-                className="rounded-sm border border-border bg-white px-4 py-3 text-sm text-charcoal placeholder:text-muted-foreground/60 focus:border-crimson focus:outline-none" />
-              <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-sm bg-crimson px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-crimson/90">
-                Pledge as Founding Donor <ArrowRight className="h-4 w-4" />
-              </button>
-            </form>
-          </div>
         </div>
       </section>
     </PageShell>
