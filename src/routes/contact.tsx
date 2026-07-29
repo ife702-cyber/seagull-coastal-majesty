@@ -43,9 +43,9 @@ function Contact() {
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <div className="grid gap-6 md:grid-cols-4">
           {[
-            { icon: MapPin, label: "Band House", value: "12 Marian Road, Calabar, Cross River State" },
+            { icon: MapPin, label: "Rehearsals & Meetings", value: "Big Qua Shopping Mall, Opposite U.J. Esuene Stadium, Calabar, Cross River State, Nigeria" },
             { icon: Phone, label: "Telephone", value: "+234 (0) 803 000 0000", href: "tel:+2348030000000" },
-            { icon: Mail, label: "Email", value: "hello@seagullband.ng", href: "mailto:hello@seagullband.ng" },
+            { icon: Mail, label: "Email", value: "Coming Soon" },
             { icon: MessageCircle, label: "WhatsApp", value: "Chat with the band", href: "https://wa.me/2348030000000" },
           ].map((c) => (
             <a
@@ -70,15 +70,15 @@ function Contact() {
         <div className="mx-auto max-w-7xl px-6 py-24 grid gap-12 md:grid-cols-12">
           <div className="md:col-span-6">
             <div className="eyebrow">Find us</div>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">The Seagull Band House.</h2>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">The Seagull Rehearsal Point.</h2>
             <div className="mt-4 gold-line w-16" />
             <p className="mt-6 text-foreground/75 leading-relaxed max-w-md">
-              Our headquarters and studio sit along Marian Road in Calabar, steps from the parade where Africa's biggest street party comes alive each December.
+              Our official rehearsals and meetings take place at Big Qua Shopping Mall, directly opposite U.J. Esuene Stadium in Calabar. This is where the band gathers, plans, and prepares for Carnival and year-round projects.
             </p>
             <div className="mt-8 overflow-hidden rounded-sm border border-border/70 shadow-[var(--shadow-elegant)]">
               <iframe
-                title="Seagull Band House, Calabar"
-                src="https://www.google.com/maps?q=Marian+Road,+Calabar,+Cross+River,+Nigeria&output=embed"
+                title="Big Qua Shopping Mall, Calabar"
+                src="https://www.google.com/maps?q=Big+Qua+Shopping+Mall,+Calabar,+Cross+River,+Nigeria&output=embed"
                 className="w-full h-[420px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
