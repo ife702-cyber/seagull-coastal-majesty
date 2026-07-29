@@ -23,8 +23,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/leadership", priority: "0.6" },
           { path: "/awards", priority: "0.6" },
           { path: "/performances", priority: "0.7" },
-          { path: "/beyond/house-of-culture", priority: "0.8" },
-          { path: "/beyond/siarp", priority: "0.8" },
           { path: "/beyond/gull-nest", priority: "0.8" },
           { path: "/beyond/touring-exhibition", priority: "0.8" },
           { path: "/beyond/green-carnival-labs", priority: "0.8" },
