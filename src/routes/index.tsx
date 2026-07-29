@@ -13,6 +13,9 @@ import {
   Play,
   Mail,
 } from "lucide-react";
+import { ArticleCard } from "@/components/site/ArticleCard";
+import { sortedArticles } from "@/content/articles";
+
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -112,26 +115,8 @@ const pastThemes = [
   { year: "2023", title: "Play & Prosperity", tone: "past" },
 ];
 
-const newsPreview = [
-  {
-    date: "Nov 2026",
-    tag: "Announcement",
-    title: "Seagull unveils the 2026 procession",
-    image: img.hero,
-  },
-  {
-    date: "Oct 2026",
-    tag: "Studio",
-    title: "Inside the feather room: crafting the frontline",
-    image: img.about,
-  },
-  {
-    date: "Sep 2026",
-    tag: "Community",
-    title: "Cultural Academy welcomes largest cohort yet",
-    image: img.g4,
-  },
-];
+const newsPreview = sortedArticles.slice(0, 3);
+
 
 const events = [
   { date: "Dec 27, 2026", title: "Carnival Calabar Grand Parade", place: "Mary Slessor Ave, Calabar" },
@@ -361,26 +346,12 @@ function Home() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3">
-          {newsPreview.map((n) => (
-            <article key={n.title} className="group">
-              <div className="relative overflow-hidden rounded-sm">
-                <img
-                  src={n.image}
-                  alt={n.title}
-                  loading="lazy"
-                  className="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="mt-5 eyebrow flex items-center gap-2">
-                <Calendar className="h-3 w-3" /> {n.date} · {n.tag}
-              </div>
-              <h3 className="mt-3 font-display text-2xl text-crimson leading-snug group-hover:text-carnival transition">
-                {n.title}
-              </h3>
-            </article>
+        <div className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-3">
+          {newsPreview.map((a) => (
+            <ArticleCard key={a.slug} a={a} />
           ))}
         </div>
+
       </section>
 
       {/* ============ UPCOMING EVENTS ============ */}

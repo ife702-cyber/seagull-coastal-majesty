@@ -13,7 +13,6 @@ import { Route as SponsorshipRouteImport } from './routes/sponsorship'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as PerformancesRouteImport } from './routes/performances'
-import { Route as NewsRouteImport } from './routes/news'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as JoinRouteImport } from './routes/join'
@@ -25,6 +24,8 @@ import { Route as BeyondDecemberRouteImport } from './routes/beyond-december'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as BeyondTouringExhibitionRouteImport } from './routes/beyond/touring-exhibition'
 import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
 import { Route as BeyondGreenCarnivalLabsRouteImport } from './routes/beyond/green-carnival-labs'
@@ -47,11 +48,6 @@ const ShopRoute = ShopRouteImport.update({
 const PerformancesRoute = PerformancesRouteImport.update({
   id: '/performances',
   path: '/performances',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewsRoute = NewsRouteImport.update({
-  id: '/news',
-  path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediaRoute = MediaRouteImport.update({
@@ -109,6 +105,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsIndexRoute = NewsIndexRouteImport.update({
+  id: '/news/',
+  path: '/news/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsSlugRoute = NewsSlugRouteImport.update({
+  id: '/news/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BeyondTouringExhibitionRoute = BeyondTouringExhibitionRouteImport.update({
   id: '/beyond/touring-exhibition',
   path: '/beyond/touring-exhibition',
@@ -137,7 +143,6 @@ export interface FileRoutesByFullPath {
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
   '/media': typeof MediaRoute
-  '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -145,6 +150,8 @@ export interface FileRoutesByFullPath {
   '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/news/': typeof NewsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,7 +165,6 @@ export interface FileRoutesByTo {
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
   '/media': typeof MediaRoute
-  '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -166,6 +172,8 @@ export interface FileRoutesByTo {
   '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/news': typeof NewsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -180,7 +188,6 @@ export interface FileRoutesById {
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
   '/media': typeof MediaRoute
-  '/news': typeof NewsRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -188,6 +195,8 @@ export interface FileRoutesById {
   '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/news/$slug': typeof NewsSlugRoute
+  '/news/': typeof NewsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -203,7 +212,6 @@ export interface FileRouteTypes {
     | '/join'
     | '/leadership'
     | '/media'
-    | '/news'
     | '/performances'
     | '/shop'
     | '/sitemap.xml'
@@ -211,6 +219,8 @@ export interface FileRouteTypes {
     | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/news/$slug'
+    | '/news/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -224,7 +234,6 @@ export interface FileRouteTypes {
     | '/join'
     | '/leadership'
     | '/media'
-    | '/news'
     | '/performances'
     | '/shop'
     | '/sitemap.xml'
@@ -232,6 +241,8 @@ export interface FileRouteTypes {
     | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/news/$slug'
+    | '/news'
   id:
     | '__root__'
     | '/'
@@ -245,7 +256,6 @@ export interface FileRouteTypes {
     | '/join'
     | '/leadership'
     | '/media'
-    | '/news'
     | '/performances'
     | '/shop'
     | '/sitemap.xml'
@@ -253,6 +263,8 @@ export interface FileRouteTypes {
     | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/news/$slug'
+    | '/news/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -267,7 +279,6 @@ export interface RootRouteChildren {
   JoinRoute: typeof JoinRoute
   LeadershipRoute: typeof LeadershipRoute
   MediaRoute: typeof MediaRoute
-  NewsRoute: typeof NewsRoute
   PerformancesRoute: typeof PerformancesRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -275,6 +286,8 @@ export interface RootRouteChildren {
   BeyondGreenCarnivalLabsRoute: typeof BeyondGreenCarnivalLabsRoute
   BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondTouringExhibitionRoute: typeof BeyondTouringExhibitionRoute
+  NewsSlugRoute: typeof NewsSlugRoute
+  NewsIndexRoute: typeof NewsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -305,13 +318,6 @@ declare module '@tanstack/react-router' {
       path: '/performances'
       fullPath: '/performances'
       preLoaderRoute: typeof PerformancesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/news': {
-      id: '/news'
-      path: '/news'
-      fullPath: '/news'
-      preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/media': {
@@ -391,6 +397,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/news/': {
+      id: '/news/'
+      path: '/news'
+      fullPath: '/news/'
+      preLoaderRoute: typeof NewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/$slug': {
+      id: '/news/$slug'
+      path: '/news/$slug'
+      fullPath: '/news/$slug'
+      preLoaderRoute: typeof NewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/beyond/touring-exhibition': {
       id: '/beyond/touring-exhibition'
       path: '/beyond/touring-exhibition'
@@ -427,7 +447,6 @@ const rootRouteChildren: RootRouteChildren = {
   JoinRoute: JoinRoute,
   LeadershipRoute: LeadershipRoute,
   MediaRoute: MediaRoute,
-  NewsRoute: NewsRoute,
   PerformancesRoute: PerformancesRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -435,6 +454,8 @@ const rootRouteChildren: RootRouteChildren = {
   BeyondGreenCarnivalLabsRoute: BeyondGreenCarnivalLabsRoute,
   BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondTouringExhibitionRoute: BeyondTouringExhibitionRoute,
+  NewsSlugRoute: NewsSlugRoute,
+  NewsIndexRoute: NewsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
