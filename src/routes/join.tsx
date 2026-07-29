@@ -1,28 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
-import {
-  Check,
-  Sparkles,
-  Palette,
-  HandHeart,
-  Globe2,
-  Calendar,
-  MessageCircle,
-  ChevronDown,
-  Quote,
-  ShieldCheck,
-  Music2,
-} from "lucide-react";
+import { Check, Sparkles, Shirt, ChevronDown, Quote, ShieldCheck, Music2, Calendar, Clock } from "lucide-react";
 
 export const Route = createFileRoute("/join")({
   head: () => ({
     meta: [
-      { title: "Membership, Join Seagull Band 2026" },
-      { name: "description", content: "Become a Dancer, Designer, Volunteer or Diaspora Member. Register, pick your costume size, view rehearsals and pay securely with Paystack or Flutterwave." },
-      { property: "og:title", content: "Join Seagull Band: Membership 2026" },
-      { property: "og:description", content: "Four ways to belong to Africa's leading carnival band." },
+      { title: "Registration, Join Seagull Band 2026" },
+      { name: "description", content: "Register for Seagull Band 2026. Choose Souvenir Membership ($100) or Standard Membership ($50), with live Naira pricing, and complete your registration online." },
+      { property: "og:title", content: "Registration: Seagull Band 2026" },
+      { property: "og:description", content: "Souvenir and Standard membership options with live Naira pricing and online registration." },
       { property: "og:image", content: img.g1 },
       { name: "twitter:image", content: img.g1 },
       { name: "twitter:card", content: "summary_large_image" },
@@ -32,92 +20,58 @@ export const Route = createFileRoute("/join")({
   component: Membership,
 });
 
-const WHATSAPP_URL = "https://chat.whatsapp.com/seagullband";
+type PlanKey = "souvenir" | "standard";
 
-type CategoryKey = "dancer" | "designer" | "volunteer" | "diaspora";
-
-const categories: {
-  key: CategoryKey;
+const plans: {
+  key: PlanKey;
   name: string;
   tag: string;
   icon: typeof Sparkles;
-  fee: string;
-  feeNote: string;
+  usd: number;
   image: string;
+  body: string;
   perks: string[];
 }[] = [
   {
-    key: "dancer",
-    name: "Dancer",
-    tag: "Walk the parade",
+    key: "souvenir",
+    name: "Souvenir Membership",
+    tag: "Keep your costume",
     icon: Sparkles,
-    fee: "₦185,000",
-    feeNote: "Full costume + rehearsals included",
+    usd: 100,
     image: img.g1,
+    body: "Participants receive a carnival costume and are allowed to keep it as a souvenir after the event.",
     perks: [
-      "Official 2026 costume in your section",
-      "All rehearsals & technical run-throughs",
-      "Road-march refreshments & security",
-      "Digital souvenir kit + certificate",
+      "Official 2026 carnival costume",
+      "Costume is yours to keep after the event",
+      "Full parade participation",
+      "Rehearsal and orientation access",
     ],
   },
   {
-    key: "designer",
-    name: "Designer",
-    tag: "Craft the collection",
-    icon: Palette,
-    fee: "By application",
-    feeNote: "Portfolio review, no membership fee",
+    key: "standard",
+    name: "Standard Membership",
+    tag: "Costume returned after carnival",
+    icon: Shirt,
+    usd: 50,
     image: img.g4,
+    body: "Participants receive a carnival costume for use during the event. The costume is to be returned after Carnival.",
     perks: [
-      "Studio studio access & materials budget",
-      "Credit in the season lookbook",
-      "Mentorship from the design directorate",
-      "Priority commissions for 2027 season",
-    ],
-  },
-  {
-    key: "volunteer",
-    name: "Volunteer",
-    tag: "Move the machine",
-    icon: HandHeart,
-    fee: "₦15,000",
-    feeNote: "Covers uniform & logistics",
-    image: img.parade,
-    perks: [
-      "Operations, hospitality or medical squad",
-      "Backstage & marshalling access",
-      "Team meals during carnival week",
-      "Reference letter on completion",
-    ],
-  },
-  {
-    key: "diaspora",
-    name: "Diaspora Member",
-    tag: "From anywhere in the world",
-    icon: Globe2,
-    fee: "$450",
-    feeNote: "Includes concierge & airport transfer",
-    image: img.about,
-    perks: [
-      "Priority frontline costume slot",
-      "Calabar concierge & hotel guidance",
-      "Airport pickup during carnival week",
-      "Private welcome dinner with leadership",
+      "Official 2026 carnival costume on loan",
+      "Costume returned after Carnival",
+      "Full parade participation",
+      "Rehearsal and orientation access",
     ],
   },
 ];
 
-const sizes = ["XS", "S", "M", "L", "XL", "XXL", "Custom"] as const;
-
-const rehearsals = [
-  { date: "Sat · Sep 12", time: "4:00 – 7:00 PM", type: "Open Call", venue: "Cultural Centre, Calabar" },
-  { date: "Sat · Oct 03", time: "4:00 – 7:00 PM", type: "Section Rehearsal", venue: "Cultural Centre, Calabar" },
-  { date: "Sun · Oct 25", time: "3:00 – 6:00 PM", type: "Choreography Lock", venue: "Millennium Park" },
-  { date: "Sat · Nov 14", time: "4:00 – 8:00 PM", type: "Costume Fitting", venue: "Seagull Studio" },
-  { date: "Sat · Dec 05", time: "6:00 – 9:00 PM", type: "Full Dress Run", venue: "Calabar Stadium" },
-  { date: "Sat · Dec 26", time: "12:00 PM", type: "Grand Parade", venue: "Mary Slessor Ave." },
-];
+const sections = [
+  "Frontline",
+  "Mid-section",
+  "Backline",
+  "Kings & Queens",
+  "Drum & Percussion",
+  "Non-performing",
+] as const;
 
 const faqs = [
   {
@@ -125,16 +79,16 @@ const faqs = [
     a: "All payments are processed through Paystack or Flutterwave over TLS. Seagull Band never sees or stores your card details, and every transaction returns a receipt to your email.",
   },
   {
+    q: "What is the difference between Souvenir and Standard membership?",
+    a: "Souvenir members keep their costume after the event. Standard members wear the costume for Carnival and return it afterwards.",
+  },
+  {
     q: "Do I have to live in Calabar?",
-    a: "No. Dancers travel in from across Nigeria and abroad every year. Diaspora members receive concierge support, hotel guidance and airport transfer during carnival week.",
+    a: "No. Members travel in from across Nigeria and abroad every year. We provide guidance on hotels and arrival during carnival week.",
   },
   {
     q: "What if my costume size changes?",
-    a: "Fittings happen in November. Minor adjustments are made on-site by the studio at no extra cost. Custom sizing is available on request during registration.",
-  },
-  {
-    q: "Are rehearsals mandatory?",
-    a: "We require at least four rehearsals for Dancers and the full Dress Run in December. Volunteers attend an orientation and one operations rehearsal.",
+    a: "Fittings happen at the Mass Camp. Minor adjustments are made on-site by the studio at no extra cost.",
   },
   {
     q: "Can I get a refund?",
@@ -146,36 +100,70 @@ const testimonials = [
   {
     quote: "Walking with Seagull was the most electric week of my life. The costume, the crowd, the discipline of the rehearsals, everything felt world-class.",
     name: "Amaka Obi",
-    role: "Dancer · 2024, 2025",
+    role: "Member, 2024 and 2025",
     image: img.g2,
   },
   {
-    quote: "I flew in from London and Seagull handled everything, airport pickup, hotel, fittings. I only had to show up and shine on Mary Slessor Avenue.",
+    quote: "I flew in from London and Seagull handled everything. I only had to show up and shine on Mary Slessor Avenue.",
     name: "Kelechi Umeh",
-    role: "Diaspora Member · 2025",
+    role: "Member, 2025",
     image: img.g3,
   },
   {
-    quote: "As a young designer, the studio gave me a mentor and a real budget. My beading work was on the frontline costume last year.",
+    quote: "The Mass Camp orientation made it easy. Collected my costume, learned the routine, and was ready for the road.",
     name: "Bassey Effiom",
-    role: "Designer · 2025",
+    role: "Member, 2025",
     image: img.g4,
   },
 ];
 
-function Membership() {
-  const [category, setCategory] = useState<CategoryKey>("dancer");
-  const [size, setSize] = useState<(typeof sizes)[number]>("M");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+const FALLBACK_RATE = 1550;
 
-  const selected = useMemo(() => categories.find((c) => c.key === category)!, [category]);
+function useUsdToNgn() {
+  const [rate, setRate] = useState<number>(FALLBACK_RATE);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await fetch("https://open.er-api.com/v6/latest/USD");
+        const data = await res.json();
+        const ngn = data?.rates?.NGN;
+        if (!cancelled && typeof ngn === "number" && ngn > 0) {
+          setRate(ngn);
+          setLive(true);
+        }
+      } catch {
+        /* keep fallback */
+      }
+    };
+    load();
+    const id = setInterval(load, 1000 * 60 * 60);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, []);
+
+  return { rate, live };
+}
+
+const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
+
+function Membership() {
+  const [plan, setPlan] = useState<PlanKey>("souvenir");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const { rate, live } = useUsdToNgn();
+
+  const selected = useMemo(() => plans.find((p) => p.key === plan)!, [plan]);
 
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Membership 2026"
+        eyebrow="Registration 2026"
         title="Belong to the band."
-        intro="Four ways to walk with Seagull, as a Dancer, Designer, Volunteer or Diaspora Member. Register, choose your costume size, secure your place."
+        intro="Two ways to walk with Seagull. Choose your membership, complete the registration form, and secure your place on the road."
         image={img.g1}
       />
 
@@ -188,46 +176,51 @@ function Membership() {
         </div>
       </div>
 
-      {/* Categories */}
+      {/* Membership options */}
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
         <div className="max-w-2xl">
-          <div className="eyebrow">Choose your path</div>
-          <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Membership categories.</h2>
-          <p className="mt-4 text-foreground/70">Every category is a different way to shape carnival, on the street, in the studio, backstage, or from across the world.</p>
+          <div className="eyebrow">Membership options</div>
+          <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Choose your membership.</h2>
+          <p className="mt-4 text-foreground/70">
+            Prices are set in US dollars. Naira equivalents update automatically with the current exchange rate
+            {live ? "" : " (indicative)"}.
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {categories.map((c) => {
-            const active = c.key === category;
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          {plans.map((p) => {
+            const active = p.key === plan;
             return (
               <button
-                key={c.key}
-                onClick={() => setCategory(c.key)}
+                key={p.key}
+                onClick={() => setPlan(p.key)}
                 className={`group relative overflow-hidden rounded-sm border text-left transition ${
                   active ? "border-carnival ring-2 ring-carnival/40" : "border-border/70 hover:border-carnival"
                 }`}
               >
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <img src={c.image} alt={c.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-crimson/90 via-crimson/20 to-transparent" />
                   <div className="absolute top-4 left-4 grid h-10 w-10 place-items-center rounded-full bg-ivory/90 text-crimson">
-                    <c.icon className="h-5 w-5" />
+                    <p.icon className="h-5 w-5" />
                   </div>
                   <div className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                    <div className="text-[10px] tracking-widest uppercase text-gold">{c.tag}</div>
-                    <div className="mt-1 font-display text-3xl leading-tight">{c.name}</div>
-                    <div className="mt-2 text-sm text-ivory/85">{c.fee}</div>
+                    <div className="text-[10px] tracking-widest uppercase text-gold">{p.tag}</div>
+                    <div className="mt-1 font-display text-3xl leading-tight">{p.name}</div>
                   </div>
                 </div>
-                <div className="p-5 bg-ivory">
-                  <ul className="space-y-1.5">
-                    {c.perks.slice(0, 2).map((p) => (
-                      <li key={p} className="flex gap-2 text-xs text-foreground/75">
-                        <Check className="h-3.5 w-3.5 text-carnival mt-0.5 shrink-0" /> {p}
+                <div className="p-6 bg-ivory">
+                  <div className="font-display text-4xl text-crimson">${p.usd}</div>
+                  <div className="mt-1 text-sm text-carnival">{naira(p.usd * rate)}</div>
+                  <p className="mt-4 text-sm text-foreground/75 leading-relaxed">{p.body}</p>
+                  <ul className="mt-5 space-y-1.5">
+                    {p.perks.map((k) => (
+                      <li key={k} className="flex gap-2 text-xs text-foreground/75">
+                        <Check className="h-3.5 w-3.5 text-carnival mt-0.5 shrink-0" /> {k}
                       </li>
                     ))}
                   </ul>
-                  <div className={`mt-4 text-xs tracking-widest uppercase ${active ? "text-carnival" : "text-foreground/50"}`}>
+                  <div className={`mt-6 text-xs tracking-widest uppercase ${active ? "text-carnival" : "text-foreground/50"}`}>
                     {active ? "Selected" : "Select"}
                   </div>
                 </div>
@@ -243,61 +236,56 @@ function Membership() {
           <div className="lg:col-span-7">
             <div className="eyebrow !text-gold">Registration</div>
             <h2 className="mt-3 font-display text-4xl md:text-5xl text-ivory leading-tight">Reserve your place for 2026.</h2>
-            <p className="mt-4 text-ivory/80 max-w-xl">You&apos;re registering as a <span className="text-gold">{selected.name}</span>. Complete the form to lock in your costume size and rehearsal seat.</p>
+            <p className="mt-4 text-ivory/80 max-w-xl">
+              You&apos;re registering for <span className="text-gold">{selected.name}</span>. Complete the form to secure your costume and section.
+            </p>
 
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="mt-10 grid gap-5 md:grid-cols-2"
-            >
+            <form onSubmit={(e) => e.preventDefault()} className="mt-10 grid gap-5 md:grid-cols-2">
               <Field label="Full name" required>
                 <input type="text" required maxLength={100} className="input" placeholder="Ada Effiom" />
               </Field>
-              <Field label="Email" required>
+              <Field label="Email address" required>
                 <input type="email" required maxLength={255} className="input" placeholder="you@email.com" />
               </Field>
-              <Field label="Phone (WhatsApp preferred)" required>
+              <Field label="Phone number" required>
                 <input type="tel" required maxLength={30} className="input" placeholder="+234 800 000 0000" />
               </Field>
-              <Field label="City & Country" required>
-                <input type="text" required maxLength={100} className="input" placeholder="Calabar, Nigeria" />
+              <Field label="Country" required>
+                <input type="text" required maxLength={60} className="input" placeholder="Nigeria" />
               </Field>
-
-              <Field label="Membership category" required>
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value as CategoryKey)}
-                  className="input"
-                >
-                  {categories.map((c) => (
-                    <option key={c.key} value={c.key}>{c.name}</option>
+              <Field label="City" required>
+                <input type="text" required maxLength={60} className="input" placeholder="Calabar" />
+              </Field>
+              <Field label="Gender" required>
+                <select required defaultValue="" className="input">
+                  <option value="" disabled>Select gender</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                  <option value="undisclosed">Prefer not to say</option>
+                </select>
+              </Field>
+              <Field label="Date of birth (optional)">
+                <input type="date" className="input" />
+              </Field>
+              <Field label="Emergency contact" required>
+                <input type="text" required maxLength={120} className="input" placeholder="Name and phone number" />
+              </Field>
+              <Field label="Preferred section" required>
+                <select required defaultValue="" className="input">
+                  <option value="" disabled>Select section</option>
+                  {sections.map((s) => (
+                    <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
               </Field>
-
-              <Field label="Costume size" required>
-                <div className="flex flex-wrap gap-2">
-                  {sizes.map((s) => (
-                    <button
-                      type="button"
-                      key={s}
-                      onClick={() => setSize(s)}
-                      className={`px-4 py-2 text-xs tracking-widest uppercase border transition ${
-                        size === s
-                          ? "bg-gold text-crimson border-gold"
-                          : "border-ivory/40 text-ivory/80 hover:border-gold hover:text-gold"
-                      }`}
-                    >
-                      {s}
-                    </button>
+              <Field label="Membership type" required>
+                <select value={plan} onChange={(e) => setPlan(e.target.value as PlanKey)} className="input">
+                  {plans.map((p) => (
+                    <option key={p.key} value={p.key}>{`${p.name} ($${p.usd})`}</option>
                   ))}
-                </div>
+                </select>
               </Field>
-
-              <div className="md:col-span-2">
-                <Field label="Anything we should know? (allergies, dietary, accessibility)">
-                  <textarea rows={3} maxLength={500} className="input resize-none" placeholder="Optional notes for the studio & operations team" />
-                </Field>
-              </div>
 
               <label className="md:col-span-2 flex items-start gap-3 text-sm text-ivory/80">
                 <input type="checkbox" required className="mt-1 h-4 w-4 accent-gold" />
@@ -321,9 +309,31 @@ function Membership() {
                 </button>
               </div>
               <p className="md:col-span-2 text-[11px] text-ivory/60">
-                Secure checkout in ₦, $ and £ · Instant email receipt · 30-day money-back guarantee
+                Secure checkout in $ and ₦ · Instant email receipt · 30-day money-back guarantee
               </p>
             </form>
+
+            {/* Rehearsal information */}
+            <div className="mt-14 relative overflow-hidden rounded-sm border border-gold/40 bg-ivory/[0.06] backdrop-blur-sm p-8 md:p-10">
+              <div className="flex items-start gap-5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold/60 text-gold">
+                  <Clock className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="eyebrow !text-gold">Rehearsal information</div>
+                  <h3 className="mt-3 font-display text-2xl md:text-3xl text-ivory leading-snug">The road to the parade.</h3>
+                  <p className="mt-4 text-ivory/80 leading-relaxed max-w-2xl">
+                    Performing sections begin rehearsals 45 days before Carnival. Members in non-performing sections are not
+                    required to attend regular rehearsals but should report to the Mass Camp 48 hours before Carnival for a soft
+                    rehearsal, orientation, and costume collection.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-xs tracking-widest uppercase text-ivory/60">
+                    <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> Rehearsals open 45 days out</span>
+                    <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> Mass Camp, 48 hours before</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Summary card */}
@@ -342,9 +352,14 @@ function Membership() {
 
               <div className="mt-8 flex items-baseline justify-between border-b border-ivory/20 pb-4">
                 <span className="text-ivory/70 text-sm">Membership fee</span>
-                <span className="font-display text-3xl text-gold">{selected.fee}</span>
+                <div className="text-right">
+                  <div className="font-display text-3xl text-gold">${selected.usd}</div>
+                  <div className="mt-1 text-xs text-ivory/70">{naira(selected.usd * rate)}</div>
+                </div>
               </div>
-              <div className="mt-2 text-xs text-ivory/60">{selected.feeNote}</div>
+              <div className="mt-2 text-xs text-ivory/60">
+                Naira equivalent at {naira(rate)} per $1{live ? ", updated live" : ", indicative rate"}.
+              </div>
 
               <ul className="mt-6 space-y-3">
                 {selected.perks.map((p) => (
@@ -354,43 +369,8 @@ function Membership() {
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-8 flex items-center justify-between text-sm">
-                <span className="text-ivory/70">Costume size</span>
-                <span className="text-gold tracking-widest">{size}</span>
-              </div>
             </div>
           </aside>
-        </div>
-      </section>
-
-      {/* Rehearsal calendar */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-xl">
-            <div className="eyebrow">Rehearsals</div>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">The road to December.</h2>
-            <p className="mt-4 text-foreground/70">Six mandatory milestones from open call to the grand parade.</p>
-          </div>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm text-carnival hover:text-crimson"
-          >
-            <Calendar className="h-4 w-4" /> Add to calendar
-          </a>
-        </div>
-
-        <div className="mt-10 divide-y divide-border border-y border-border">
-          {rehearsals.map((r) => (
-            <div key={r.date + r.type} className="grid grid-cols-12 gap-4 py-5 items-center hover:bg-[color:var(--ivory-deep)] px-2 transition">
-              <div className="col-span-4 md:col-span-3 font-display text-xl text-crimson">{r.date}</div>
-              <div className="col-span-4 md:col-span-2 text-sm text-foreground/70">{r.time}</div>
-              <div className="col-span-4 md:col-span-3 text-sm tracking-widest uppercase text-carnival">{r.type}</div>
-              <div className="hidden md:block md:col-span-4 text-sm text-foreground/70">{r.venue}</div>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -432,18 +412,12 @@ function Membership() {
           {faqs.map((f, i) => {
             const open = openFaq === i;
             return (
-              <button
-                key={f.q}
-                onClick={() => setOpenFaq(open ? null : i)}
-                className="w-full py-6 text-left"
-              >
+              <button key={f.q} onClick={() => setOpenFaq(open ? null : i)} className="w-full py-6 text-left">
                 <div className="flex items-center justify-between gap-6">
                   <span className="font-display text-xl md:text-2xl text-crimson">{f.q}</span>
                   <ChevronDown className={`h-5 w-5 text-carnival shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
                 </div>
-                {open && (
-                  <p className="mt-4 text-foreground/75 leading-relaxed max-w-3xl reveal">{f.a}</p>
-                )}
+                {open && <p className="mt-4 text-foreground/75 leading-relaxed max-w-3xl reveal">{f.a}</p>}
               </button>
             );
           })}
@@ -460,7 +434,7 @@ function Membership() {
             Register now, join us on the parade.
           </h2>
           <p className="mt-6 max-w-xl mx-auto text-ivory/85">
-            Complete registration in under three minutes. Pay securely with Paystack or Flutterwave, then join our WhatsApp community for updates.
+            Complete registration in under three minutes and pay securely with Paystack or Flutterwave.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
@@ -469,28 +443,9 @@ function Membership() {
             >
               Register now
             </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 text-sm tracking-widest uppercase font-medium hover:bg-ivory hover:text-crimson transition"
-            >
-              <MessageCircle className="h-4 w-4" /> Join WhatsApp
-            </a>
           </div>
         </div>
       </section>
-
-      {/* Floating WhatsApp */}
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#25D366] text-white px-5 py-3 text-sm font-medium shadow-2xl hover:scale-105 transition"
-        aria-label="Join Seagull Band on WhatsApp"
-      >
-        <MessageCircle className="h-5 w-5" /> WhatsApp
-      </a>
     </PageShell>
   );
 }
