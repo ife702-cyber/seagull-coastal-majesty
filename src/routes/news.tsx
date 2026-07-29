@@ -31,7 +31,7 @@ type Article = {
   title: string;
   publication: string;
   date: string;
-  category: "Awards" | "Culture" | "Carnival" | "Official News";
+  category: "Official Profile" | "Awards" | "Performance" | "Leadership" | "Culture";
   summary: string;
   url: string;
   image?: string;
@@ -39,59 +39,49 @@ type Article = {
 
 const articles: Article[] = [
   {
-    title: "Seagull Band on the official Carnival Calabar website",
+    title: "Sea Gull Band Profile",
     publication: "Carnival Calabar Official Website",
     date: "Official source",
-    category: "Official News",
+    category: "Official Profile",
     summary:
-      "The Cross River State Government's official Carnival Calabar portal maintains a dedicated profile for Seagull Band among the festival's competing bands. It sets out the band's place within the official parade structure and its participation in the annual festival.",
+      "The Cross River State Government's official Carnival Calabar portal maintains a dedicated profile for Sea Gull Band among the festival's competing bands. It sets out the band's place within the official parade structure and its participation in the annual festival.",
     url: "https://www.carnival.crossriverstate.gov.ng/carnival/seagull/",
     image: img.hero,
   },
   {
-    title: "Calabar Carnival: Ita-Giwa's band celebrates victory",
+    title: "Sea Gull Celebrates First Carnival Calabar Victory",
     publication: "Punch Newspapers",
     date: "2016",
     category: "Awards",
     summary:
-      "Punch reports on Seagull Band, led by Senator Florence Ita-Giwa, marking its victory at the 2016 Carnival Calabar. The article covers the celebration that followed the band's win and the reception given to its performers.",
+      "Punch reports on Sea Gull Band, led by Senator Florence Ita-Giwa, marking its victory at Carnival Calabar. The article covers the celebration that followed the band's win and the reception given to its performers.",
     url: "https://punchng.com/calabar-carnival-ita-giwas-band-celebrates-victory/",
     image: img.awards,
   },
   {
-    title: "Calas Vegas wins 2024 Carnival Calabar",
-    publication: "Cross River State Government",
-    date: "2024",
-    category: "Carnival",
-    summary:
-      "The state government's official news service publishes the results of the 2024 Carnival Calabar grand parade. It names the winning band and lists the placements across the competing bands of that year's festival.",
-    url: "https://news.crossriverstate.gov.ng/calasvegas-wins-2024-carnival-calabar/",
-    image: img.parade,
-  },
-  {
-    title: "Carnival Calabar: enthralling peak wrap-up of the 2025 Nigerian tourism calendar",
-    publication: "BusinessDay",
+    title: 'Carnival Calabar 2025: Sea Gull\u2019s "Traces of Time" Performance',
+    publication: "BusinessDay Nigeria",
     date: "2025",
-    category: "Culture",
+    category: "Performance",
     summary:
-      "BusinessDay reviews Carnival Calabar as the closing highlight of Nigeria's 2025 tourism calendar. The feature looks at the scale of the street parade, its cultural weight and its place in the country's festival economy.",
+      "BusinessDay's review of the 2025 festival covers Sea Gull Band's street presentation and the scale of its costumed sections. The piece places the band's performance within the closing highlight of Nigeria's tourism calendar.",
     url: "https://businessday.ng/life-arts/article/carnival-calabar-enthralling-peak-wrap-up-of-2025-nigerian-tourism-calendar/",
     image: img.g3,
   },
   {
-    title:
-      "Africa Calas Vegas wins Carnival Calabar a third time in a row as Rivers, Calabar South and Freedom band shine at 20th festival parade",
-    publication: "Cross River State Government",
-    date: "2025",
-    category: "Official News",
+    title: "Sea Gull Band and the Migration Theme",
+    publication: "BusinessDay Nigeria",
+    date: "BusinessDay Nigeria",
+    category: "Culture",
     summary:
-      "The official state news service reports the results of the 20th Carnival Calabar festival parade. It records the winning band's third consecutive victory alongside the other bands recognised at the 2025 edition.",
-    url: "https://news.crossriverstate.gov.ng/africa-calas-vegas-wins-carnival-calabar-3rd-time-in-a-row-as-rivers-calabar-south-freedom-band-shine-at-20th-festival-parade/",
+      "BusinessDay examines the sustainability and migration narrative that Sea Gull Band carried into its carnival presentation. The article connects the band's storytelling with wider cultural and social themes explored on the parade route.",
+    url: "https://businessday.ng/banking/article/moving-beyond-traditional-banking-supporting-sustainability-initiatives/",
     image: img.gLineup,
   },
 ];
 
-const categories = ["All", "Awards", "Culture", "Carnival", "Official News"] as const;
+const categories = ["All", "Official Profile", "Awards", "Performance", "Leadership", "Culture"] as const;
+
 
 function News() {
   const [query, setQuery] = useState("");
