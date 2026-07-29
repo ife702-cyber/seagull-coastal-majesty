@@ -44,9 +44,9 @@ function BeyondDecember() {
         <div className="max-w-3xl">
           <div className="eyebrow">Innovation hub</div>
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-crimson leading-tight text-balance">
-            Five year-round initiatives.
+            Three year-round initiatives.
           </h2>
-          <p className="mt-6 text-foreground/75 leading-relaxed">A permanent museum, an international residency, a youth incubator, a touring exhibition and a sustainability lab, the architecture of Seagull beyond the parade.</p>
+          <p className="mt-6 text-foreground/75 leading-relaxed">A youth incubator, a touring exhibition and a sustainability lab, the architecture of Seagull beyond the parade.</p>
         </div>
         <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {hubs.map((h) => (
