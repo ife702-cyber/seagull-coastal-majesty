@@ -13,6 +13,9 @@ import {
   Play,
   Mail,
 } from "lucide-react";
+import { ArticleCard } from "@/components/site/ArticleCard";
+import { sortedArticles } from "@/content/articles";
+
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
