@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { storyArticles, isPublished } from "@/content/articles";
 
 const BASE_URL = "";
 
@@ -27,6 +28,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/beyond/touring-exhibition", priority: "0.8" },
           { path: "/beyond/green-carnival-labs", priority: "0.8" },
         ];
+        for (const a of storyArticles) {
+          if (isPublished(a)) entries.push({ path: `/news/${a.slug}`, priority: "0.7" });
+        }
         const urls = entries.map(
           (e) =>
             `  <url><loc>${BASE_URL}${e.path}</loc><changefreq>weekly</changefreq><priority>${e.priority}</priority></url>`
