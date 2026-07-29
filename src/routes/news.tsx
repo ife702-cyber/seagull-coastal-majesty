@@ -1,16 +1,23 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
-import { ArrowRight, Calendar, Clock, GraduationCap, Landmark, Megaphone, Sparkles } from "lucide-react";
+import { ArrowUpRight, Calendar, Newspaper, Search } from "lucide-react";
 
 export const Route = createFileRoute("/news")({
   head: () => ({
     meta: [
-      { title: "News & Journal: Seagull Band" },
-      { name: "description", content: "Updates from the Seagull studio, dry-run announcements, academy applications, museum updates and the 2026 Carnival Calabar countdown." },
-      { property: "og:title", content: "Seagull Band: News & Journal" },
-      { property: "og:description", content: "Announcements, editorial features and press from the studio and the parade." },
+      { title: "Sea Gull in the News: Press & Coverage" },
+      {
+        name: "description",
+        content:
+          "Verified press coverage of Seagull Band from Punch Newspapers, BusinessDay, the Cross River State Government and the official Carnival Calabar website.",
+      },
+      { property: "og:title", content: "Sea Gull in the News" },
+      {
+        property: "og:description",
+        content: "Verified articles and official announcements about Seagull Band and Carnival Calabar.",
+      },
       { property: "og:image", content: img.history },
       { name: "twitter:image", content: img.history },
       { property: "og:type", content: "website" },
@@ -20,217 +27,238 @@ export const Route = createFileRoute("/news")({
   component: News,
 });
 
-const posts = [
+type Article = {
+  title: string;
+  publication: string;
+  date: string;
+  category: "Awards" | "Culture" | "Carnival" | "Official News";
+  summary: string;
+  url: string;
+  image?: string;
+};
+
+const articles: Article[] = [
   {
-    date: "Nov 15, 2026",
-    tag: "Announcement",
-    readTime: "6 min read",
-    title: "Seagull unveils the 2026 procession: Rethinking Our Collective Destiny",
-    excerpt: "The band's creative direction for the 2026 edition draws on unity and imagination, with five sections carrying the theme along the parade.",
+    title: "Seagull Band on the official Carnival Calabar website",
+    publication: "Carnival Calabar Official Website",
+    date: "Official source",
+    category: "Official News",
+    summary:
+      "The Cross River State Government's official Carnival Calabar portal maintains a dedicated profile for Seagull Band among the festival's competing bands. It sets out the band's place within the official parade structure and its participation in the annual festival.",
+    url: "https://www.carnival.crossriverstate.gov.ng/carnival/seagull/",
     image: img.hero,
-    slug: "2026-procession",
   },
   {
-    date: "Oct 22, 2026",
-    tag: "Studio",
-    readTime: "8 min read",
-    title: "Inside the feather room: crafting the 2026 frontline",
-    excerpt: "A visit to the Seagull studio as designers, feather-workers and beaders shape the season's signature silhouettes.",
-    image: img.about,
-    slug: "feather-room-2026",
-  },
-  {
-    date: "Sep 30, 2026",
-    tag: "Academy",
-    readTime: "4 min read",
-    title: "Cultural Academy welcomes its largest cohort yet",
-    excerpt: "Ninety new students begin the year's programme in dance, drum and costume design across three Calabar campuses.",
-    image: img.g4,
-    slug: "academy-cohort",
-  },
-  {
-    date: "Aug 12, 2026",
-    tag: "Museum",
-    readTime: "5 min read",
-    title: "House of Culture breaks ground on the Calabar waterfront",
-    excerpt: "The permanent home for Seagull's archives and living heritage moves from concept renders to construction site.",
+    title: "Calabar Carnival: Ita-Giwa's band celebrates victory",
+    publication: "Punch Newspapers",
+    date: "2016",
+    category: "Awards",
+    summary:
+      "Punch reports on Seagull Band, led by Senator Florence Ita-Giwa, marking its victory at the 2016 Carnival Calabar. The article covers the celebration that followed the band's win and the reception given to its performers.",
+    url: "https://punchng.com/calabar-carnival-ita-giwas-band-celebrates-victory/",
     image: img.awards,
-    slug: "museum-groundbreaking",
   },
   {
-    date: "Jul 04, 2026",
-    tag: "Press",
-    readTime: "7 min read",
-    title: "Seagull featured in the international carnival review",
-    excerpt: "A wide-ranging profile on the band's craft, leadership and place among the world's great carnival institutions.",
-    image: img.g3,
-    slug: "international-review",
-  },
-  {
-    date: "Jun 20, 2026",
-    tag: "Dry Run",
-    readTime: "3 min read",
-    title: "First dry run of the season, Marian Road, 14 June",
-    excerpt: "Frontline and mass sections meet for the season's opening rehearsal on the parade.",
+    title: "Calas Vegas wins 2024 Carnival Calabar",
+    publication: "Cross River State Government",
+    date: "2024",
+    category: "Carnival",
+    summary:
+      "The state government's official news service publishes the results of the 2024 Carnival Calabar grand parade. It names the winning band and lists the placements across the competing bands of that year's festival.",
+    url: "https://news.crossriverstate.gov.ng/calasvegas-wins-2024-carnival-calabar/",
     image: img.parade,
-    slug: "dry-run-june",
+  },
+  {
+    title: "Carnival Calabar: enthralling peak wrap-up of the 2025 Nigerian tourism calendar",
+    publication: "BusinessDay",
+    date: "2025",
+    category: "Culture",
+    summary:
+      "BusinessDay reviews Carnival Calabar as the closing highlight of Nigeria's 2025 tourism calendar. The feature looks at the scale of the street parade, its cultural weight and its place in the country's festival economy.",
+    url: "https://businessday.ng/life-arts/article/carnival-calabar-enthralling-peak-wrap-up-of-2025-nigerian-tourism-calendar/",
+    image: img.g3,
+  },
+  {
+    title:
+      "Africa Calas Vegas wins Carnival Calabar a third time in a row as Rivers, Calabar South and Freedom band shine at 20th festival parade",
+    publication: "Cross River State Government",
+    date: "2025",
+    category: "Official News",
+    summary:
+      "The official state news service reports the results of the 20th Carnival Calabar festival parade. It records the winning band's third consecutive victory alongside the other bands recognised at the 2025 edition.",
+    url: "https://news.crossriverstate.gov.ng/africa-calas-vegas-wins-carnival-calabar-3rd-time-in-a-row-as-rivers-calabar-south-freedom-band-shine-at-20th-festival-parade/",
+    image: img.gLineup,
   },
 ];
 
-const events = [
-  { date: "14 Jun 2026", label: "Season opening dry run", place: "Marian Road, Calabar" },
-  { date: "22 Aug 2026", label: "Academy application deadline", place: "Online" },
-  { date: "05 Sep 2026", label: "Costume unveiling, 2026 collection", place: "Seagull Studio" },
-  { date: "18 Oct 2026", label: "Public dry run & band showcase", place: "U.J. Esuene Stadium" },
-  { date: "19 Dec 2026", label: "Carnival Calabar Grand Parade", place: "Calabar" },
-];
-
-function useCountdown(target: Date) {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  const diff = Math.max(0, target.getTime() - now.getTime());
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const minutes = Math.floor((diff % 3600000) / 60000);
-  const seconds = Math.floor((diff % 60000) / 1000);
-  return { days, hours, minutes, seconds };
-}
+const categories = ["All", "Awards", "Culture", "Carnival", "Official News"] as const;
 
 function News() {
-  const carnival = new Date("2026-12-19T09:00:00+01:00");
-  const { days, hours, minutes, seconds } = useCountdown(carnival);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState<(typeof categories)[number]>("All");
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return articles.filter((a) => {
+      const matchesCat = active === "All" || a.category === active;
+      const matchesQuery =
+        !q ||
+        a.title.toLowerCase().includes(q) ||
+        a.publication.toLowerCase().includes(q) ||
+        a.summary.toLowerCase().includes(q);
+      return matchesCat && matchesQuery;
+    });
+  }, [query, active]);
+
+  const [featured, ...rest] = filtered;
 
   return (
     <PageShell>
       <PageHeader
-        eyebrow="News & Journal"
-        title="Updates from the band."
-        intro="Announcements, editorial features, dry-run schedules, academy news and museum updates, from the studio to the parade."
+        eyebrow="Press & Coverage"
+        title="Sea Gull in the News."
+        intro="Verified reporting and official announcements about Seagull Band and Carnival Calabar, linked directly to their original publishers."
         image={img.history}
       />
 
-      {/* Countdown */}
-      <section className="border-b border-border/60 bg-crimson text-ivory">
-        <div className="mx-auto max-w-7xl px-6 py-14 grid gap-8 md:grid-cols-2 items-center">
-          <div>
-            <div className="eyebrow !text-gold">Carnival Calabar 2026</div>
-            <h2 className="mt-3 font-display text-3xl md:text-4xl leading-tight">Countdown to the parade.</h2>
-            <p className="mt-3 text-ivory/75 text-sm">19 December 2026 · Calabar, Cross River State.</p>
+      {/* Search & filters */}
+      <section className="border-b border-border/60 bg-[color:var(--ivory-deep)]">
+        <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col lg:flex-row lg:items-center gap-6 lg:justify-between">
+          <div className="relative w-full lg:max-w-sm">
+            <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/40" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search articles or publications"
+              aria-label="Search articles"
+              className="w-full rounded-full border border-border bg-ivory pl-12 pr-6 py-3 text-sm outline-none transition focus:border-crimson"
+            />
           </div>
-          <div className="grid grid-cols-4 gap-3 md:gap-4">
-            {[
-              { v: days, l: "Days" },
-              { v: hours, l: "Hours" },
-              { v: minutes, l: "Minutes" },
-              { v: seconds, l: "Seconds" },
-            ].map((u) => (
-              <div key={u.l} className="rounded-sm border border-gold/30 bg-ivory/5 backdrop-blur px-3 py-5 text-center">
-                <div className="font-display text-4xl md:text-5xl text-gold tabular-nums">{String(u.v).padStart(2, "0")}</div>
-                <div className="mt-1 text-[10px] uppercase tracking-[0.25em] text-ivory/70">{u.l}</div>
-              </div>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <button
+                key={c}
+                onClick={() => setActive(c)}
+                className={`rounded-full border px-5 py-2 text-[11px] uppercase tracking-[0.2em] transition ${
+                  active === c
+                    ? "border-crimson bg-crimson text-ivory"
+                    : "border-border text-foreground/70 hover:border-crimson hover:text-crimson"
+                }`}
+              >
+                {c}
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured + posts */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <article className="grid gap-10 md:grid-cols-12 items-center">
-          <div className="md:col-span-7 relative overflow-hidden rounded-sm">
-            <img src={posts[0].image} alt={posts[0].title} className="w-full aspect-[16/10] object-cover" />
-          </div>
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-3 eyebrow">
-              <Calendar className="h-3.5 w-3.5" /> {posts[0].date} · {posts[0].tag}
-            </div>
-            <h2 className="mt-5 font-display text-3xl md:text-5xl text-crimson leading-tight text-balance">
-              {posts[0].title}
-            </h2>
-            <p className="mt-5 text-foreground/75 leading-relaxed">{posts[0].excerpt}</p>
-            <div className="mt-4 inline-flex items-center gap-2 text-xs text-foreground/60"><Clock className="h-3.5 w-3.5" /> {posts[0].readTime}</div>
-            <Link to="/carnival-experience" className="mt-6 flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
-              Read the story <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </article>
-
-        <div className="mt-24 grid gap-10 md:grid-cols-3">
-          {posts.slice(1).map((p) => (
-            <article key={p.slug} className="group">
-              <div className="relative overflow-hidden rounded-sm">
-                <img src={p.image} alt={p.title} loading="lazy" className="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-105" />
-                <span className="absolute top-4 left-4 rounded-full bg-ivory/95 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-crimson">{p.tag}</span>
-              </div>
-              <div className="mt-5 eyebrow flex items-center gap-2">
-                <Calendar className="h-3.5 w-3.5" /> {p.date} · {p.readTime}
-              </div>
-              <h3 className="mt-3 font-display text-2xl text-crimson leading-snug">{p.title}</h3>
-              <p className="mt-3 text-foreground/75 leading-relaxed text-sm">{p.excerpt}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Event calendar */}
-      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-24">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div>
-              <div className="eyebrow">Event calendar</div>
-              <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson">Season 2026.</h2>
-              <div className="mt-4 gold-line w-16" />
-            </div>
-            <p className="max-w-md text-foreground/70">Dry runs, showcases, applications and the grand parade, key dates for the 2026 season.</p>
-          </div>
-          <div className="mt-12 divide-y divide-border/70 border-t border-b border-border/70">
-            {events.map((e) => (
-              <div key={e.label} className="grid md:grid-cols-12 gap-4 py-6 items-center">
-                <div className="md:col-span-3 font-display text-2xl text-crimson">{e.date}</div>
-                <div className="md:col-span-6 text-foreground">{e.label}</div>
-                <div className="md:col-span-3 text-sm text-foreground/60 md:text-right">{e.place}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Update columns */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-8 md:grid-cols-3">
-        {[
-          { icon: Megaphone, tag: "Dry Runs", title: "2026 rehearsal calendar published", body: "Six public dry-run dates announced across Calabar between June and November." },
-          { icon: GraduationCap, tag: "Academy", title: "Applications open for Sept 2026 intake", body: "Dance, drum, and costume-design tracks. Scholarships available for Cross River residents." },
-          { icon: Landmark, tag: "Museum", title: "House of Culture, construction diary", body: "Monthly updates from the waterfront site as the museum moves toward its 2027 opening." },
-        ].map((c) => (
-          <article key={c.title} className="rounded-sm border border-border/60 bg-card p-8">
-            <div className="grid h-11 w-11 place-items-center rounded-full bg-carnival/10 text-carnival"><c.icon className="h-4 w-4" /></div>
-            <div className="mt-6 eyebrow">{c.tag}</div>
-            <h3 className="mt-2 font-display text-2xl text-crimson leading-snug">{c.title}</h3>
-            <p className="mt-3 text-sm text-foreground/70 leading-relaxed">{c.body}</p>
-            <Link to="/beyond-december" className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-carnival hover:text-crimson">
-              Learn more <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </article>
-        ))}
-      </section>
-
-      {/* Newsletter */}
-      <section className="mx-auto max-w-7xl px-6 pb-24 md:pb-32">
-        <div className="rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] p-10 md:p-14 text-center">
-          <div className="inline-flex items-center gap-2 eyebrow"><Sparkles className="h-3.5 w-3.5" /> Journal</div>
-          <h2 className="mt-4 font-display text-3xl md:text-4xl text-crimson leading-tight text-balance">
-            Get updates from the studio.
-          </h2>
-          <p className="mt-4 max-w-xl mx-auto text-foreground/75">
-            Monthly editorial letters, announcements, dry-run dates, and stories from the parade.
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+        {filtered.length === 0 && (
+          <p className="text-center text-foreground/60 py-16">
+            No articles match that search. Try a different term or category.
           </p>
-          <form onSubmit={(e) => e.preventDefault()} className="mt-8 mx-auto flex max-w-md flex-col sm:flex-row gap-3">
-            <input type="email" placeholder="Your email" className="flex-1 rounded-full border border-border bg-ivory px-6 py-3 text-sm outline-none focus:border-crimson" />
-            <button className="rounded-full bg-crimson px-8 py-3 text-sm font-medium text-ivory hover:bg-carnival transition">Subscribe</button>
-          </form>
-        </div>
+        )}
+
+        {featured && (
+          <article className="group grid gap-10 md:grid-cols-12 items-center">
+            <a
+              href={featured.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="md:col-span-7 relative overflow-hidden rounded-sm bg-[color:var(--ivory-deep)]"
+            >
+              {featured.image ? (
+                <img
+                  src={featured.image}
+                  alt={featured.title}
+                  className="w-full aspect-[16/10] object-cover transition duration-700 group-hover:scale-[1.03]"
+                />
+              ) : (
+                <div className="grid aspect-[16/10] w-full place-items-center text-foreground/30">
+                  <Newspaper className="h-10 w-10" />
+                </div>
+              )}
+            </a>
+            <div className="md:col-span-5">
+              <div className="flex flex-wrap items-center gap-3 eyebrow">
+                <span className="rounded-full border border-carnival/40 px-3 py-1 text-[10px] text-carnival">
+                  {featured.category}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Calendar className="h-3.5 w-3.5" /> {featured.date}
+                </span>
+              </div>
+              <h2 className="mt-5 font-display text-3xl md:text-4xl text-crimson leading-tight text-balance">
+                {featured.title}
+              </h2>
+              <div className="mt-3 text-xs uppercase tracking-[0.25em] text-foreground/55">
+                {featured.publication}
+              </div>
+              <p className="mt-5 text-foreground/75 leading-relaxed">{featured.summary}</p>
+              <a
+                href={featured.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-crimson px-7 py-3 text-sm font-medium text-ivory transition hover:bg-carnival"
+              >
+                Read Full Article <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+        )}
+
+        {rest.length > 0 && (
+          <div className="mt-24 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {rest.map((a) => (
+              <article
+                key={a.url}
+                className="group flex flex-col rounded-sm border border-border/60 bg-card overflow-hidden transition duration-500 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <a href={a.url} target="_blank" rel="noopener noreferrer" className="relative block overflow-hidden">
+                  {a.image ? (
+                    <img
+                      src={a.image}
+                      alt={a.title}
+                      loading="lazy"
+                      className="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="grid aspect-[4/3] w-full place-items-center bg-[color:var(--ivory-deep)] text-foreground/30">
+                      <Newspaper className="h-8 w-8" />
+                    </div>
+                  )}
+                  <span className="absolute top-4 left-4 rounded-full bg-ivory/95 backdrop-blur px-3 py-1 text-[10px] uppercase tracking-[0.25em] text-crimson">
+                    {a.category}
+                  </span>
+                </a>
+                <div className="flex flex-1 flex-col p-7">
+                  <div className="eyebrow flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5" /> {a.date}
+                  </div>
+                  <h3 className="mt-3 font-display text-2xl text-crimson leading-snug">{a.title}</h3>
+                  <div className="mt-2 text-[11px] uppercase tracking-[0.25em] text-foreground/55">
+                    {a.publication}
+                  </div>
+                  <p className="mt-4 text-sm text-foreground/70 leading-relaxed">{a.summary}</p>
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center gap-2 self-start rounded-full border border-crimson px-6 py-2.5 text-xs uppercase tracking-[0.2em] text-crimson transition hover:bg-crimson hover:text-ivory"
+                  >
+                    Read Full Article <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <p className="mt-20 text-center text-xs text-foreground/50 max-w-2xl mx-auto leading-relaxed">
+          All coverage links to the original publisher. Seagull Band does not host or reproduce third-party
+          articles.
+        </p>
       </section>
     </PageShell>
   );
