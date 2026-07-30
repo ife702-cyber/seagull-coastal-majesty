@@ -44,7 +44,7 @@ function Contact() {
         <div className="grid gap-6 md:grid-cols-4">
           {[
             { icon: MapPin, label: "Rehearsals & Meetings", value: "Big Qua Shopping Mall, Opposite U.J. Esuene Stadium, Calabar, Cross River State, Nigeria" },
-            { icon: Phone, label: "Telephone", value: "+234 (0) 803 000 0000", href: "tel:+2348030000000" },
+            { icon: Phone, label: "Telephone", value: "Coming Soon" },
             { icon: Mail, label: "Email", value: "Coming Soon" },
             { icon: MessageCircle, label: "WhatsApp", value: "Chat with the band", href: "https://wa.me/2348030000000" },
           ].map((c) => (
