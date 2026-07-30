@@ -488,39 +488,22 @@ function Home() {
       </section>
 
       {/* ============ GALLERY PREVIEW ============ */}
-
-      <section className="mx-auto max-w-7xl px-6 pb-24 md:pb-32">
-        <div className="flex items-end justify-between flex-wrap gap-6">
-          <div>
-            <div className="eyebrow">Gallery</div>
-            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-              Moments from the parade.
-            </h2>
-          </div>
-          <Link to="/gallery" className="text-sm font-medium text-carnival hover:text-crimson inline-flex items-center gap-2">
-            View full gallery <ArrowRight className="h-4 w-4" />
+      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 text-center">
+          <div className="eyebrow">Gallery</div>
+          <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+            Moments from the parade.
+          </h2>
+          <p className="mt-6 max-w-2xl mx-auto text-foreground/70 leading-relaxed">
+            A curated visual archive of costumes, processions, and the people who bring the Seagull story to life each December.
+          </p>
+          <Link
+            to="/gallery"
+            className="mt-10 inline-flex items-center gap-3 rounded-full bg-crimson px-9 py-4 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition"
+          >
+            View Gallery
+            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </Link>
-        </div>
-
-        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          {[img.g1, img.g2, img.g3, img.g4, img.parade, img.hero, img.about, img.stage].map(
-            (src, i) => (
-              <div
-                key={i}
-                className={`relative overflow-hidden rounded-sm group ${
-                  i === 0 || i === 5 ? "md:row-span-2 md:col-span-2 aspect-square md:aspect-auto" : "aspect-square"
-                }`}
-              >
-                <img
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-crimson/0 group-hover:bg-crimson/20 transition" />
-              </div>
-            )
-          )}
         </div>
       </section>
 
