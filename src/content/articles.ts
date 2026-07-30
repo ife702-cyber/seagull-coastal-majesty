@@ -144,20 +144,6 @@ export const articles: Article[] = [
     externalUrl:
       "https://businessday.ng/life-arts/article/carnival-calabar-enthralling-peak-wrap-up-of-2025-nigerian-tourism-calendar/",
   },
-  {
-    slug: "sea-gull-band-and-the-migration-theme",
-    title: "Sea Gull Band and the Migration Theme",
-    category: "Culture",
-    date: "2025-06-01",
-    dateLabel: "Date not stated",
-    excerpt:
-      "BusinessDay examines the sustainability and migration narrative that Sea Gull Band carried into its carnival presentation.",
-    image: img.gLineup,
-    imageAlt: "Seagull Band leadership and guests at Carnival Calabar",
-    publication: "BusinessDay Nigeria",
-    externalUrl:
-      "https://businessday.ng/banking/article/moving-beyond-traditional-banking-supporting-sustainability-initiatives/",
-  },
 ];
 
 export const sortedArticles = [...articles].sort(
