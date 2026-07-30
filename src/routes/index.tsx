@@ -173,6 +173,7 @@ function Home() {
   return (
     <div className="overflow-x-hidden bg-background">
       <Nav />
+      <main>
 
       {/* ============ HERO ============ */}
       <section className="relative h-dvh min-h-[720px] w-full overflow-hidden">
@@ -626,6 +627,7 @@ function Home() {
         </form>
       </section>
 
+      </main>
       <Footer />
     </div>
   );
