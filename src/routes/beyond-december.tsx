@@ -27,7 +27,6 @@ const programmes = [
 const hubs = [
   { to: "/beyond/gull-nest", eyebrow: "Incubator", title: "The Gull Nest", body: "Costume, floats, digital storytelling, AR/VR and youth mentorship inside the working studio.", image: img.g3 },
   { to: "/beyond/touring-exhibition", eyebrow: "Touring", title: "Touring Exhibition", body: "Lagos, Abuja, Accra, London, Atlanta, book the exhibition into your city.", image: img.parade },
-  { to: "/beyond/green-carnival-labs", eyebrow: "Sustainability", title: "Green Carnival Labs", body: "Recycled materials, bio-innovation, tree planting and a measurable path to a low-carbon parade.", image: img.g1 },
 ] as const;
 
 function BeyondDecember() {
@@ -35,7 +34,7 @@ function BeyondDecember() {
     <PageShell>
       <PageHeader
         eyebrow="Year-round work"
-        title="Carnival is one week. Culture is every day."
+        title="Carnival is one month away. Culture is every day."
         intro="Beyond December, Seagull Band is a living cultural institution, teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."
         image={img.about}
       />

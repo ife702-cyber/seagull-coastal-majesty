@@ -28,7 +28,6 @@ import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as BeyondTouringExhibitionRouteImport } from './routes/beyond/touring-exhibition'
 import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
-import { Route as BeyondGreenCarnivalLabsRouteImport } from './routes/beyond/green-carnival-labs'
 
 const SponsorshipRoute = SponsorshipRouteImport.update({
   id: '/sponsorship',
@@ -125,11 +124,6 @@ const BeyondGullNestRoute = BeyondGullNestRouteImport.update({
   path: '/beyond/gull-nest',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BeyondGreenCarnivalLabsRoute = BeyondGreenCarnivalLabsRouteImport.update({
-  id: '/beyond/green-carnival-labs',
-  path: '/beyond/green-carnival-labs',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -147,7 +141,6 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
-  '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -169,7 +162,6 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
-  '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -192,7 +184,6 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
-  '/beyond/green-carnival-labs': typeof BeyondGreenCarnivalLabsRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
@@ -216,7 +207,6 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
-    | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
@@ -238,7 +228,6 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
-    | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
@@ -260,7 +249,6 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
-    | '/beyond/green-carnival-labs'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
@@ -283,7 +271,6 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SponsorshipRoute: typeof SponsorshipRoute
-  BeyondGreenCarnivalLabsRoute: typeof BeyondGreenCarnivalLabsRoute
   BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondTouringExhibitionRoute: typeof BeyondTouringExhibitionRoute
   NewsSlugRoute: typeof NewsSlugRoute
@@ -425,13 +412,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeyondGullNestRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/beyond/green-carnival-labs': {
-      id: '/beyond/green-carnival-labs'
-      path: '/beyond/green-carnival-labs'
-      fullPath: '/beyond/green-carnival-labs'
-      preLoaderRoute: typeof BeyondGreenCarnivalLabsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -451,7 +431,6 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SponsorshipRoute: SponsorshipRoute,
-  BeyondGreenCarnivalLabsRoute: BeyondGreenCarnivalLabsRoute,
   BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondTouringExhibitionRoute: BeyondTouringExhibitionRoute,
   NewsSlugRoute: NewsSlugRoute,
@@ -460,3 +439,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

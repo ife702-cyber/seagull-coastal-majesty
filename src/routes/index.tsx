@@ -438,7 +438,56 @@ function Home() {
         </div>
       </section>
 
+      {/* ============ LEADERSHIP ============ */}
+      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:gap-16 md:grid-cols-12 items-center">
+          <div className="md:col-span-5 relative">
+            <div className="absolute -inset-6 bg-gradient-to-br from-gold/25 via-transparent to-carnival/15 blur-2xl" />
+            <img
+              src={img.leader}
+              alt="Senator Florence Ita-Giwa, leader of Seagull Band"
+              loading="lazy"
+              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[center_20%] rounded-sm"
+              style={{ boxShadow: "var(--shadow-elegant)" }}
+            />
+          </div>
+          <div className="md:col-span-7">
+            <div className="eyebrow">Leadership</div>
+            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+              Senator <em className="not-italic text-carnival">Florence Ita-Giwa.</em>
+            </h2>
+            <div className="mt-6 gold-line w-32" />
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-foreground/80">
+              The visionary at the heart of Seagull Band. Her leadership has played a defining role
+              in shaping the band's identity, cultural depth, and enduring success at Carnival
+              Calabar.
+            </p>
+            <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
+              <div>
+                <div className="font-display text-4xl text-crimson">20+</div>
+                <div className="eyebrow mt-1">Years leading</div>
+              </div>
+              <div>
+                <div className="font-display text-4xl text-crimson">500+</div>
+                <div className="eyebrow mt-1">Members</div>
+              </div>
+              <div>
+                <div className="font-display text-4xl text-crimson">5</div>
+                <div className="eyebrow mt-1">Major awards</div>
+              </div>
+            </div>
+            <Link
+              to="/leadership"
+              className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson"
+            >
+              Meet the leadership <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ============ GALLERY PREVIEW ============ */}
+
       <section className="mx-auto max-w-7xl px-6 pb-24 md:pb-32">
         <div className="flex items-end justify-between flex-wrap gap-6">
           <div>
@@ -487,7 +536,7 @@ function Home() {
           <div className="md:col-span-7">
             <div className="eyebrow !text-gold">Beyond December</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-[1.05] text-balance">
-              Carnival is one week. Culture is every day.
+              Carnival is one month away. Culture is every day.
             </h2>
             <p className="mt-6 max-w-xl text-ivory/85 leading-relaxed">
               A cultural academy, an artisan studio, community outreach, and a diplomatic mission
