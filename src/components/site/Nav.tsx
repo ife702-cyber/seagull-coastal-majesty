@@ -38,7 +38,7 @@ export function Nav() {
       style={scrolled ? undefined : { background: "linear-gradient(180deg, rgba(15,30,45,0.4), transparent)" }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:py-5">
-        <Link to="/" className="group flex shrink-0 items-center gap-3">
+        <Link to="/" className="group flex min-w-0 items-center gap-3">
           <SeagullLogo tone={scrolled ? "dark" : "light"} />
         </Link>
 

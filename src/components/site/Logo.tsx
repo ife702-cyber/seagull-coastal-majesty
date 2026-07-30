@@ -40,7 +40,7 @@ export function SeagullLogo({
   showTagline = true,
 }: LogoProps & { showTagline?: boolean }) {
   const title = tone === "light" ? "text-ivory" : "text-crimson";
-  const tag = tone === "light" ? "text-gold-soft" : "text-muted-foreground";
+  const tag = tone === "light" ? "text-ivory/70" : "text-muted-foreground";
   const mark = tone === "light" ? "text-ivory" : "text-crimson";
 
   return (
@@ -53,7 +53,7 @@ export function SeagullLogo({
           Seagull Band
         </span>
         {showTagline && (
-          <span className={`text-[10px] uppercase tracking-[0.28em] ${tag}`}>
+          <span className={`hidden sm:block text-[10px] uppercase tracking-[0.28em] ${tag}`}>
             Coastal Majesty · Est. 2004
           </span>
         )}
