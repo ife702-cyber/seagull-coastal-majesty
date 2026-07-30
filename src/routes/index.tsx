@@ -171,11 +171,11 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
 
 function Home() {
   return (
-    <div className="bg-background">
+    <div className="overflow-x-hidden bg-background">
       <Nav />
 
       {/* ============ HERO ============ */}
-      <section className="relative h-screen min-h-[720px] w-full overflow-hidden">
+      <section className="relative h-dvh min-h-[720px] w-full overflow-hidden">
         <HeroMedia />
 
         {/* 50% dark overlay for readability */}
