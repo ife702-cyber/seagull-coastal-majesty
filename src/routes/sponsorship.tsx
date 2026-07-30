@@ -253,15 +253,15 @@ function Sponsorship() {
       </section>
 
       {/* Inquiry form */}
-      <section id="inquiry" className="bg-charcoal text-ivory">
+      <section id="inquiry" className="bg-charcoal text-white">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-16 lg:grid-cols-2">
           <div>
-            <div className="eyebrow text-ivory">Sponsor Inquiry</div>
+            <div className="eyebrow text-white">Sponsor Inquiry</div>
             <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">Begin the conversation.</h2>
-            <p className="mt-6 text-ivory leading-relaxed max-w-md">
+            <p className="mt-6 text-white leading-relaxed max-w-md">
               Share a few details and our partnerships team will reach out within two business days with a bespoke proposal tailored to your objectives.
             </p>
-            <div className="mt-10 space-y-4 text-sm text-ivory">
+            <div className="mt-10 space-y-4 text-sm text-white">
               <div className="flex items-center gap-3"><Building2 className="h-4 w-4 text-gold" /> partnerships@seagullband.com</div>
               <div className="flex items-center gap-3"><Globe2 className="h-4 w-4 text-gold" /> Lagos · Calabar · London</div>
             </div>
@@ -271,18 +271,18 @@ function Sponsorship() {
             onSubmit={(e) => { e.preventDefault(); alert("Thank you, our partnerships team will be in touch with a sponsorship proposal."); }}
             className="grid gap-4"
           >
-            <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory placeholder:text-ivory/70 focus:border-gold focus:outline-none" />
-            <input required placeholder="Company / Organisation" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory placeholder:text-ivory/70 focus:border-gold focus:outline-none" />
-            <input required type="email" placeholder="Corporate email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory placeholder:text-ivory/70 focus:border-gold focus:outline-none" />
+            <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
+            <input required placeholder="Company / Organisation" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
+            <input required type="email" placeholder="Corporate email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
             <select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })}
-              className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none">
+              className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white focus:border-gold focus:outline-none">
               <option className="text-charcoal">Platinum Partner</option>
               <option className="text-charcoal">Gold Partner</option>
               <option className="text-charcoal">Silver Partner</option>
               <option className="text-charcoal">Bronze Partner</option>
               <option className="text-charcoal">Custom partnership</option>
             </select>
-            <textarea rows={4} placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-ivory placeholder:text-ivory/70 focus:border-gold focus:outline-none" />
+            <textarea rows={4} placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
             <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-8 py-4 text-sm font-medium tracking-wide text-charcoal transition hover:bg-gold/90">
               Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
             </button>
