@@ -36,7 +36,6 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-ivory/80 text-sm">
             <li><Link to="/beyond/gull-nest" className="hover:text-gold transition">The Gull Nest</Link></li>
             <li><Link to="/beyond/touring-exhibition" className="hover:text-gold transition">Touring Exhibition</Link></li>
-            <li><Link to="/beyond/green-carnival-labs" className="hover:text-gold transition">Green Carnival Labs</Link></li>
           </ul>
         </div>
         <div className="md:col-span-3">

@@ -487,7 +487,7 @@ function Home() {
           <div className="md:col-span-7">
             <div className="eyebrow !text-gold">Beyond December</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-[1.05] text-balance">
-              Carnival is one week. Culture is every day.
+              Carnival is one month away. Culture is every day.
             </h2>
             <p className="mt-6 max-w-xl text-ivory/85 leading-relaxed">
               A cultural academy, an artisan studio, community outreach, and a diplomatic mission

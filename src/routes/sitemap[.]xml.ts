@@ -26,7 +26,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/performances", priority: "0.7" },
           { path: "/beyond/gull-nest", priority: "0.8" },
           { path: "/beyond/touring-exhibition", priority: "0.8" },
-          { path: "/beyond/green-carnival-labs", priority: "0.8" },
         ];
         for (const a of storyArticles) {
           if (isPublished(a)) entries.push({ path: `/news/${a.slug}`, priority: "0.7" });
