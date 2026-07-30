@@ -271,17 +271,17 @@ function Sponsorship() {
             onSubmit={(e) => { e.preventDefault(); alert("Thank you, our partnerships team will be in touch with a sponsorship proposal."); }}
             className="grid gap-4 rounded-sm border border-gold/40 bg-ivory/[0.06] backdrop-blur-sm p-8"
           >
-            <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" />
-            <input required placeholder="Company / Organisation" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="input" />
-            <input required type="email" placeholder="Corporate email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input" />
-            <select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })} className="input">
+            <input required aria-label="Full name" placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" />
+            <input required aria-label="Company or organisation" placeholder="Company / Organisation" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="input" />
+            <input required type="email" aria-label="Corporate email" placeholder="Corporate email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input" />
+            <select aria-label="Sponsorship tier" value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })} className="input">
               <option className="text-charcoal">Platinum Partner</option>
               <option className="text-charcoal">Gold Partner</option>
               <option className="text-charcoal">Silver Partner</option>
               <option className="text-charcoal">Bronze Partner</option>
               <option className="text-charcoal">Custom partnership</option>
             </select>
-            <textarea rows={4} placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input" />
+            <textarea rows={4} aria-label="Your objectives" placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input" />
             <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 bg-gold px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-ivory">
               Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
             </button>

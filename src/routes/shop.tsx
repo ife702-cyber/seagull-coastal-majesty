@@ -94,6 +94,7 @@ function Shop() {
                 <input
                   type="email"
                   placeholder="Your email address"
+                  aria-label="Email address"
                   className="w-full rounded-full border border-border bg-card pl-11 pr-6 py-4 text-sm text-foreground outline-none focus:border-crimson transition"
                 />
               </div>

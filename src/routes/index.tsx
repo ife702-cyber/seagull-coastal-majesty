@@ -171,11 +171,12 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
 
 function Home() {
   return (
-    <div className="bg-background">
+    <div className="overflow-x-hidden bg-background">
       <Nav />
+      <main>
 
       {/* ============ HERO ============ */}
-      <section className="relative h-screen min-h-[720px] w-full overflow-hidden">
+      <section className="relative h-dvh min-h-[720px] w-full overflow-hidden">
         <HeroMedia />
 
         {/* 50% dark overlay for readability */}
@@ -609,22 +610,24 @@ function Home() {
           onSubmit={(e) => e.preventDefault()}
           className="mt-10 mx-auto flex max-w-lg items-center gap-2 rounded-full border border-border bg-card p-2 focus-within:border-carnival transition"
         >
-          <Mail className="h-4 w-4 text-carnival ml-3" />
+          <Mail className="h-4 w-4 shrink-0 text-carnival ml-3" aria-hidden="true" />
           <input
             type="email"
             required
+            aria-label="Email address"
             placeholder="your@email.com"
-            className="flex-1 bg-transparent px-2 py-3 text-sm outline-none placeholder:text-foreground/40"
+            className="min-w-0 flex-1 bg-transparent px-2 py-3 text-sm outline-none placeholder:text-foreground/40"
           />
           <button
             type="submit"
-            className="rounded-full bg-crimson px-6 py-3 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition"
+            className="shrink-0 rounded-full bg-crimson px-5 sm:px-6 py-3 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition"
           >
             Subscribe
           </button>
         </form>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

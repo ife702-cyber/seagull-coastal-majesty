@@ -81,13 +81,58 @@
 }
 
 
+/* Dark theme: same premium identity, warm near-black surfaces,
+   crimson and gold preserved as brand accents. */
 .dark {
-  --background: oklch(0.16 0.03 25);
-  --foreground: var(--ivory);
-  --card: oklch(0.22 0.05 25);
-  --card-foreground: var(--ivory);
-  --border: oklch(0.3 0.04 30);
+  --surface-0: #14100F;   /* page */
+  --surface-1: #1C1817;   /* cards / light sections */
+  --surface-2: #262120;   /* elevated / hover */
+  --ink: #F4F0EA;         /* primary text */
+  --ink-muted: #B9B0A7;   /* secondary text */
+  --crimson-on-dark: #E28C99;
+
+  --ivory-deep: var(--surface-1);
+  --background: var(--surface-0);
+  --foreground: var(--ink);
+  --card: var(--surface-1);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--ink);
+  --muted: var(--surface-1);
+  --muted-foreground: var(--ink-muted);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--crimson-on-dark);
+  --accent-foreground: #2A0910;
+  --gold-soft: rgba(244, 240, 234, 0.14);
+  --border: rgba(244, 240, 234, 0.14);
+  --input: rgba(244, 240, 234, 0.14);
 }
+
+/* Map the light-surface utilities used across the site onto dark surfaces.
+   Whole-token selectors so responsive/hover variants stay untouched. */
+.dark [class~="bg-ivory"],
+.dark [class~="bg-ivory/95"],
+.dark [class~="bg-ivory/90"],
+.dark [class~="bg-ivory/85"],
+.dark [class~="bg-white"],
+.dark [class~="bg-muted"] {
+  background-color: var(--surface-1);
+}
+.dark [class~="bg-muted/50"] { background-color: var(--surface-1); }
+.dark [class~="hover:bg-ivory"]:hover { background-color: var(--surface-2); }
+
+/* Text tokens that assume a light background */
+.dark [class~="text-charcoal"] { color: var(--ink); }
+.dark [class~="text-charcoal/40"] { color: var(--ink-muted); }
+.dark [class~="text-crimson"] { color: var(--crimson-on-dark); }
+/* keep dark ink on gold and brand-coloured buttons */
+.dark [class~="bg-gold"][class~="text-crimson"],
+.dark [class~="text-crimson"][class*="bg-[#"] { color: #2A0910; }
+
+.dark .eyebrow { color: var(--crimson-on-dark); }
+.dark [class~="bg-crimson/5"] { background-color: rgba(226, 140, 153, 0.08); }
+.dark [class~="bg-carnival/10"] { background-color: rgba(226, 140, 153, 0.12); }
+
 
 @layer base {
   * { border-color: var(--color-border); }

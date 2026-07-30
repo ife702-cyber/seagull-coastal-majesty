@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { SeagullLogo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { to: "/", label: "Home" },
@@ -37,7 +38,7 @@ export function Nav() {
       style={scrolled ? undefined : { background: "linear-gradient(180deg, rgba(15,30,45,0.4), transparent)" }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 lg:py-5">
-        <Link to="/" className="group flex shrink-0 items-center gap-3">
+        <Link to="/" className="group flex min-w-0 items-center gap-3">
           <SeagullLogo tone={scrolled ? "dark" : "light"} />
         </Link>
 
@@ -50,24 +51,28 @@ export function Nav() {
               className={`relative text-[13px] tracking-wide transition-colors ${
                 scrolled ? "text-foreground/80 hover:text-crimson" : "text-ivory/85 hover:text-ivory"
               }`}
-              activeProps={{ className: "!text-carnival font-medium" }}
+              activeProps={{ className: scrolled ? "!text-carnival font-medium" : "!text-gold font-medium" }}
             >
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className={`xl:hidden grid h-10 w-10 place-items-center rounded-full border ${
-            scrolled ? "border-border text-crimson" : "border-ivory/40 text-ivory"
-          }`}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle tone={scrolled ? "dark" : "light"} />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className={`xl:hidden grid h-10 w-10 place-items-center rounded-full border ${
+              scrolled ? "border-border text-crimson" : "border-ivory/40 text-ivory"
+            }`}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
+
 
       {open && (
         <div className="xl:hidden bg-ivory border-t border-border max-h-[80vh] overflow-y-auto">
