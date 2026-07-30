@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useId } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Youtube, Newspaper, Handshake, HelpCircle } from "lucide-react";
 import { img } from "@/assets/images";
@@ -133,8 +133,8 @@ function Contact() {
               )}
               <Field label="Subject" name="subject" />
               <div>
-                <label className="eyebrow block mb-2">Message</label>
-                <textarea rows={5} className="w-full bg-transparent border-b border-border focus:border-carnival outline-none py-3 text-foreground resize-none" />
+                <label htmlFor="contact-message" className="eyebrow block mb-2">Message</label>
+                <textarea id="contact-message" name="message" aria-label="Message" rows={5} className="w-full bg-transparent border-b border-border focus:border-carnival outline-none py-3 text-foreground resize-none" />
               </div>
               <button
                 type="submit"
@@ -159,7 +159,7 @@ function Contact() {
             Monthly updates from the studio, dry-run dates, and parade news.
           </p>
           <form onSubmit={(e) => e.preventDefault()} className="mt-8 mx-auto flex max-w-md flex-col sm:flex-row gap-3">
-            <input type="email" placeholder="Your email" className="flex-1 rounded-full border border-gold/40 bg-ivory/10 backdrop-blur px-6 py-3 text-sm text-ivory placeholder:text-ivory/60 outline-none focus:border-gold" />
+            <input type="email" aria-label="Email address" placeholder="Your email" className="flex-1 rounded-full border border-gold/40 bg-ivory/10 backdrop-blur px-6 py-3 text-sm text-ivory placeholder:text-ivory/60 outline-none focus:border-gold" />
             <button className="rounded-full bg-gold px-8 py-3 text-sm font-medium text-crimson hover:bg-ivory transition">Subscribe</button>
           </form>
         </div>
@@ -169,10 +169,12 @@ function Contact() {
 }
 
 function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
+  const id = useId();
   return (
     <div>
-      <label className="eyebrow block mb-2">{label}</label>
+      <label htmlFor={id} className="eyebrow block mb-2">{label}</label>
       <input
+        id={id}
         name={name}
         type={type}
         className="w-full bg-transparent border-b border-border focus:border-carnival outline-none py-3 text-foreground"
