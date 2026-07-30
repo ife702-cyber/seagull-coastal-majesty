@@ -253,7 +253,7 @@ function Sponsorship() {
       </section>
 
       {/* Inquiry form */}
-      <section id="inquiry" className="bg-charcoal text-white">
+      <section id="inquiry" className="bg-[#2F2F2F] text-white">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-16 lg:grid-cols-2">
           <div>
             <div className="eyebrow text-white">Sponsor Inquiry</div>
