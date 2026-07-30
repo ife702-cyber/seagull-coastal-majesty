@@ -13,8 +13,7 @@ import {
   Play,
   Mail,
 } from "lucide-react";
-import { ArticleCard } from "@/components/site/ArticleCard";
-import { sortedArticles } from "@/content/articles";
+import { sortedPressNews, formatPressDate } from "@/content/pressNews";
 
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
@@ -114,8 +113,7 @@ const pastThemes = [
   { year: "2024", title: "Africa: The Ultimate Frontier", tone: "past" },
   { year: "2023", title: "Play & Prosperity", tone: "past" },
 ];
-
-const newsPreview = sortedArticles.slice(0, 3);
+const newsPreview = sortedPressNews.slice(0, 3);
 
 
 const events = [
@@ -339,19 +337,60 @@ function Home() {
           <div>
             <div className="eyebrow">Latest News</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance max-w-3xl">
-              Updates from the studio.
+              Seagull Band in the press.
             </h2>
+            <p className="mt-5 max-w-2xl text-base text-foreground/75 leading-relaxed">
+              Verified coverage of the band from credible Nigerian newsrooms.
+            </p>
           </div>
           <Link to="/news" className="text-sm font-medium text-carnival hover:text-crimson inline-flex items-center gap-2">
             All news <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-x-10 gap-y-14 md:grid-cols-3">
-          {newsPreview.map((a) => (
-            <ArticleCard key={a.slug} a={a} />
-          ))}
-        </div>
+        {newsPreview.length === 0 ? (
+          <div className="mt-14 rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] px-8 py-16 text-center">
+            <p className="font-display text-2xl md:text-3xl text-crimson">
+              Latest verified Seagull Band news coming soon
+            </p>
+            <p className="mt-4 text-sm text-foreground/70">
+              We publish press coverage here only once it is confirmed against its original source.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-14 grid gap-8 md:grid-cols-3">
+            {newsPreview.map((n) => (
+              <article
+                key={n.url}
+                className="group flex flex-col rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] p-7 transition duration-500 hover:-translate-y-1 hover:border-carnival/50"
+              >
+                <div className="eyebrow flex flex-wrap items-center gap-2">
+                  <Calendar className="h-3 w-3" />
+                  {formatPressDate(n.date)}
+                  <span className="text-foreground/50">· {n.source}</span>
+                </div>
+                <h3 className="mt-4 font-display text-2xl leading-snug text-crimson transition group-hover:text-carnival">
+                  {n.headline}
+                </h3>
+                <p className="mt-4 text-[0.95rem] leading-[1.75] text-foreground/80">
+                  {n.summary}
+                </p>
+                <a
+                  href={n.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-7 inline-flex items-center gap-2 self-start border-b border-carnival/40 pb-1 text-xs uppercase tracking-[0.2em] text-carnival transition hover:border-carnival focus:outline-none focus-visible:ring-2 focus-visible:ring-carnival/50"
+                >
+                  Read more <ArrowRight className="h-3.5 w-3.5" />
+                  <span className="sr-only">
+                    {n.headline}, opens on {n.source} in a new tab
+                  </span>
+                </a>
+              </article>
+            ))}
+          </div>
+        )}
+
 
       </section>
 
