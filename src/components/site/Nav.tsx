@@ -51,7 +51,7 @@ export function Nav() {
               className={`relative text-[13px] tracking-wide transition-colors ${
                 scrolled ? "text-foreground/80 hover:text-crimson" : "text-ivory/85 hover:text-ivory"
               }`}
-              activeProps={{ className: "!text-carnival font-medium" }}
+              activeProps={{ className: scrolled ? "!text-carnival font-medium" : "!text-gold font-medium" }}
             >
               {l.label}
             </Link>
