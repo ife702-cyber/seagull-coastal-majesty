@@ -27,7 +27,7 @@ export function PageHeader({
     <section className="relative overflow-hidden">
       <div className="absolute inset-0">
         <img src={image} alt="" className="h-full w-full object-cover ken-burns" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(15,30,45,0.75) 0%, rgba(15,30,45,0.5) 40%, var(--ivory) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(15,30,45,0.75) 0%, rgba(15,30,45,0.5) 40%, var(--background) 100%)" }} />
       </div>
       <div className="relative mx-auto max-w-7xl px-6 pt-40 pb-24 md:pt-48 md:pb-32">
         <div className="max-w-3xl reveal">

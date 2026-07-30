@@ -104,7 +104,7 @@ function ArticlePage() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(15,30,45,0.72) 0%, rgba(15,30,45,0.55) 45%, var(--ivory) 100%)",
+                  "linear-gradient(180deg, rgba(15,30,45,0.72) 0%, rgba(15,30,45,0.55) 45%, var(--background) 100%)",
               }}
             />
           </div>
@@ -307,7 +307,7 @@ function ComingSoon({ title, image }: { title?: string; image: string }) {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(15,30,45,0.78) 0%, rgba(15,30,45,0.6) 50%, var(--ivory) 100%)",
+                "linear-gradient(180deg, rgba(15,30,45,0.78) 0%, rgba(15,30,45,0.6) 50%, var(--background) 100%)",
             }}
           />
         </div>
