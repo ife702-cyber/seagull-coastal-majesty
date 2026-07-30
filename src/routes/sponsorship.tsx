@@ -130,9 +130,9 @@ function Sponsorship() {
       {/* Editorial image band */}
       <section className="relative h-[50vh] min-h-[420px] overflow-hidden">
         <img src={img.g3} alt="Seagull Band procession" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-charcoal/60" />
+        <div className="absolute inset-0 bg-crimson/85" />
         <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center px-6 text-center">
-          <div className="eyebrow text-ivory">A Cultural Institution</div>
+          <div className="eyebrow !text-gold">A Cultural Institution</div>
           <p className="mt-6 font-display text-3xl md:text-5xl text-ivory leading-tight">
             "Sponsoring Seagull is not sponsorship of an event. It is investment in a living cultural institution."
           </p>
