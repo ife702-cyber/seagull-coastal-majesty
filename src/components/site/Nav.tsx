@@ -58,17 +58,21 @@ export function Nav() {
           ))}
         </nav>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className={`xl:hidden grid h-10 w-10 place-items-center rounded-full border ${
-            scrolled ? "border-border text-crimson" : "border-ivory/40 text-ivory"
-          }`}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle tone={scrolled ? "dark" : "light"} />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className={`xl:hidden grid h-10 w-10 place-items-center rounded-full border ${
+              scrolled ? "border-border text-crimson" : "border-ivory/40 text-ivory"
+            }`}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
+
 
       {open && (
         <div className="xl:hidden bg-ivory border-t border-border max-h-[80vh] overflow-y-auto">
