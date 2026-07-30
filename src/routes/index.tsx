@@ -13,8 +13,7 @@ import {
   Play,
   Mail,
 } from "lucide-react";
-import { ArticleCard } from "@/components/site/ArticleCard";
-import { sortedArticles } from "@/content/articles";
+import { sortedPressNews, formatPressDate } from "@/content/pressNews";
 
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
@@ -114,8 +113,7 @@ const pastThemes = [
   { year: "2024", title: "Africa: The Ultimate Frontier", tone: "past" },
   { year: "2023", title: "Play & Prosperity", tone: "past" },
 ];
-
-const newsPreview = sortedArticles.slice(0, 3);
+const newsPreview = sortedPressNews.slice(0, 3);
 
 
 const events = [
