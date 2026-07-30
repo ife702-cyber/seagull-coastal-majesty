@@ -18,14 +18,6 @@ export type PressItem = {
 
 export const pressNews: PressItem[] = [
   {
-    headline: "Calas Vegas band wins 2025 Carnival Calabar",
-    summary:
-      "Reporting the official Carnival Calabar 2025 results, The Trumpet confirms Seagull Band finished second overall, behind Calas Vegas and ahead of Passion 4.",
-    date: "2025-12-30",
-    source: "The Trumpet",
-    url: "https://thetrumpet.ng/calas-vegas-band-wins-2025-carnival-calabar/",
-  },
-  {
     headline:
       "2018 Carnival Calabar will be the biggest, most relevant so far, says Ita-Giwa",
     summary:
