@@ -158,8 +158,8 @@ function Sponsorship() {
                   <div className="eyebrow">Benefits</div>
                 </th>
                 {packages.map((p) => (
-                  <th key={p.name} className={`px-6 py-8 text-center align-bottom ${p.featured ? "bg-charcoal text-ivory" : ""}`}>
-                    <div className={`eyebrow ${p.featured ? "text-ivory" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
+                  <th key={p.name} className={`px-6 py-8 text-center align-bottom ${p.featured ? "bg-crimson text-ivory" : ""}`}>
+                    <div className={`eyebrow ${p.featured ? "!text-gold" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
                     <div className={`mt-3 font-display text-2xl ${p.featured ? "text-ivory" : p.color}`}>{p.name}</div>
                   </th>
                 ))}
@@ -170,7 +170,7 @@ function Sponsorship() {
                 <tr key={row.feature} className={i % 2 === 0 ? "bg-white" : "bg-[color:var(--ivory-deep)]/50"}>
                   <td className="px-6 py-5 text-sm text-charcoal font-medium">{row.feature}</td>
                   {row.values.map((v, j) => (
-                    <td key={j} className={`px-6 py-5 text-center ${packages[j].featured ? "bg-charcoal/[.03]" : ""}`}>
+                    <td key={j} className={`px-6 py-5 text-center ${packages[j].featured ? "bg-crimson/[.04]" : ""}`}>
                       <Cell v={v} />
                     </td>
                   ))}
@@ -183,8 +183,8 @@ function Sponsorship() {
         {/* Mobile stacked */}
         <div className="mt-10 grid gap-6 md:hidden">
           {packages.map((p, idx) => (
-            <div key={p.name} className={`rounded-sm border p-6 ${p.featured ? "bg-charcoal text-ivory border-charcoal" : "bg-white border-border/70"}`}>
-              <div className={`eyebrow ${p.featured ? "text-ivory" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
+            <div key={p.name} className={`rounded-sm border p-6 ${p.featured ? "bg-crimson text-ivory border-crimson" : "bg-white border-border/70"}`}>
+              <div className={`eyebrow ${p.featured ? "!text-gold" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
               <div className={`mt-2 font-display text-2xl ${p.featured ? "text-ivory" : p.color}`}>{p.name}</div>
               <ul className="mt-6 space-y-3">
                 {matrix.map((row) => (
@@ -203,13 +203,13 @@ function Sponsorship() {
         <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <a
             href="#inquiry"
-            className="inline-flex items-center gap-2 rounded-sm bg-crimson px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-crimson/90"
+            className="inline-flex items-center gap-2 bg-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-ivory transition hover:bg-gold hover:text-crimson"
           >
             Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href="#inquiry"
-            className="inline-flex items-center gap-2 rounded-sm border border-charcoal px-8 py-4 text-sm font-medium tracking-wide text-charcoal transition hover:bg-charcoal hover:text-ivory"
+            className="inline-flex items-center gap-2 border border-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-crimson hover:text-ivory"
           >
             Speak to Partnerships <ArrowRight className="h-4 w-4" />
           </a>
