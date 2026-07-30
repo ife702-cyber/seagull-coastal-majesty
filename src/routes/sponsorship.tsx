@@ -130,9 +130,9 @@ function Sponsorship() {
       {/* Editorial image band */}
       <section className="relative h-[50vh] min-h-[420px] overflow-hidden">
         <img src={img.g3} alt="Seagull Band procession" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-charcoal/60" />
+        <div className="absolute inset-0 bg-crimson/85" />
         <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center px-6 text-center">
-          <div className="eyebrow text-ivory">A Cultural Institution</div>
+          <div className="eyebrow !text-gold">A Cultural Institution</div>
           <p className="mt-6 font-display text-3xl md:text-5xl text-ivory leading-tight">
             "Sponsoring Seagull is not sponsorship of an event. It is investment in a living cultural institution."
           </p>
@@ -158,8 +158,8 @@ function Sponsorship() {
                   <div className="eyebrow">Benefits</div>
                 </th>
                 {packages.map((p) => (
-                  <th key={p.name} className={`px-6 py-8 text-center align-bottom ${p.featured ? "bg-charcoal text-ivory" : ""}`}>
-                    <div className={`eyebrow ${p.featured ? "text-ivory" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
+                  <th key={p.name} className={`px-6 py-8 text-center align-bottom ${p.featured ? "bg-crimson text-ivory" : ""}`}>
+                    <div className={`eyebrow ${p.featured ? "!text-gold" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
                     <div className={`mt-3 font-display text-2xl ${p.featured ? "text-ivory" : p.color}`}>{p.name}</div>
                   </th>
                 ))}
@@ -170,7 +170,7 @@ function Sponsorship() {
                 <tr key={row.feature} className={i % 2 === 0 ? "bg-white" : "bg-[color:var(--ivory-deep)]/50"}>
                   <td className="px-6 py-5 text-sm text-charcoal font-medium">{row.feature}</td>
                   {row.values.map((v, j) => (
-                    <td key={j} className={`px-6 py-5 text-center ${packages[j].featured ? "bg-charcoal/[.03]" : ""}`}>
+                    <td key={j} className={`px-6 py-5 text-center ${packages[j].featured ? "bg-crimson/[.04]" : ""}`}>
                       <Cell v={v} />
                     </td>
                   ))}
@@ -183,8 +183,8 @@ function Sponsorship() {
         {/* Mobile stacked */}
         <div className="mt-10 grid gap-6 md:hidden">
           {packages.map((p, idx) => (
-            <div key={p.name} className={`rounded-sm border p-6 ${p.featured ? "bg-charcoal text-ivory border-charcoal" : "bg-white border-border/70"}`}>
-              <div className={`eyebrow ${p.featured ? "text-ivory" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
+            <div key={p.name} className={`rounded-sm border p-6 ${p.featured ? "bg-crimson text-ivory border-crimson" : "bg-white border-border/70"}`}>
+              <div className={`eyebrow ${p.featured ? "!text-gold" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
               <div className={`mt-2 font-display text-2xl ${p.featured ? "text-ivory" : p.color}`}>{p.name}</div>
               <ul className="mt-6 space-y-3">
                 {matrix.map((row) => (
@@ -203,13 +203,13 @@ function Sponsorship() {
         <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <a
             href="#inquiry"
-            className="inline-flex items-center gap-2 rounded-sm bg-crimson px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-crimson/90"
+            className="inline-flex items-center gap-2 bg-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-ivory transition hover:bg-gold hover:text-crimson"
           >
             Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
           </a>
           <a
             href="#inquiry"
-            className="inline-flex items-center gap-2 rounded-sm border border-charcoal px-8 py-4 text-sm font-medium tracking-wide text-charcoal transition hover:bg-charcoal hover:text-ivory"
+            className="inline-flex items-center gap-2 border border-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-crimson hover:text-ivory"
           >
             Speak to Partnerships <ArrowRight className="h-4 w-4" />
           </a>
@@ -253,15 +253,15 @@ function Sponsorship() {
       </section>
 
       {/* Inquiry form */}
-      <section id="inquiry" className="bg-[#2F2F2F] text-white">
+      <section id="inquiry" className="bg-crimson text-ivory">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-16 lg:grid-cols-2">
           <div>
-            <div className="eyebrow text-white">Sponsor Inquiry</div>
-            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight">Begin the conversation.</h2>
-            <p className="mt-6 text-white leading-relaxed max-w-md">
+            <div className="eyebrow !text-gold">Sponsor Inquiry</div>
+            <h2 className="mt-4 font-display text-4xl md:text-5xl leading-tight text-ivory">Begin the conversation.</h2>
+            <p className="mt-6 text-ivory/90 leading-relaxed max-w-md">
               Share a few details and our partnerships team will reach out within two business days with a bespoke proposal tailored to your objectives.
             </p>
-            <div className="mt-10 space-y-4 text-sm text-white">
+            <div className="mt-10 space-y-4 text-sm text-ivory/90">
               <div className="flex items-center gap-3"><Building2 className="h-4 w-4 text-gold" /> partnerships@seagullband.com</div>
               <div className="flex items-center gap-3"><Globe2 className="h-4 w-4 text-gold" /> Lagos · Calabar · London</div>
             </div>
@@ -269,21 +269,20 @@ function Sponsorship() {
 
           <form
             onSubmit={(e) => { e.preventDefault(); alert("Thank you, our partnerships team will be in touch with a sponsorship proposal."); }}
-            className="grid gap-4"
+            className="grid gap-4 rounded-sm border border-gold/40 bg-ivory/[0.06] backdrop-blur-sm p-8"
           >
-            <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
-            <input required placeholder="Company / Organisation" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
-            <input required type="email" placeholder="Corporate email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
-            <select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })}
-              className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white focus:border-gold focus:outline-none">
+            <input required placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" />
+            <input required placeholder="Company / Organisation" value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="input" />
+            <input required type="email" placeholder="Corporate email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="input" />
+            <select value={form.tier} onChange={(e) => setForm({ ...form, tier: e.target.value })} className="input">
               <option className="text-charcoal">Platinum Partner</option>
               <option className="text-charcoal">Gold Partner</option>
               <option className="text-charcoal">Silver Partner</option>
               <option className="text-charcoal">Bronze Partner</option>
               <option className="text-charcoal">Custom partnership</option>
             </select>
-            <textarea rows={4} placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="rounded-sm border border-ivory/20 bg-transparent px-4 py-3 text-sm text-white placeholder:text-white/90 focus:border-gold focus:outline-none" />
-            <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-8 py-4 text-sm font-medium tracking-wide text-charcoal transition hover:bg-gold/90">
+            <textarea rows={4} placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input" />
+            <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 bg-gold px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-ivory">
               Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
             </button>
           </form>
