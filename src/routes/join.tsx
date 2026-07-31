@@ -151,12 +151,99 @@ function useUsdToNgn() {
 
 const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 
+const emptyForm: RegistrationInput = {
+  full_name: "",
+  email: "",
+  phone: "",
+  gender: "Female",
+  date_of_birth: "",
+  address: "",
+  city: "Calabar",
+  country: "Nigeria",
+  participation_role: "Dancer",
+  tier: "Souvenir Membership",
+  costume_size: undefined,
+  emergency_contact_name: "",
+  emergency_contact_phone: "",
+  emergency_contact_relationship: "",
+  notes: "",
+};
+
 function Membership() {
   const [plan, setPlan] = useState<PlanKey>("souvenir");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { rate, live } = useUsdToNgn();
 
   const selected = useMemo(() => plans.find((p) => p.key === plan)!, [plan]);
+
+  const [form, setForm] = useState<RegistrationInput>(emptyForm);
+  const [section, setSection] = useState<string>("");
+  const [agreed, setAgreed] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+  const [done, setDone] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  const set = <K extends keyof RegistrationInput>(key: K, value: RegistrationInput[K]) =>
+    setForm((f) => ({ ...f, [key]: value }));
+
+  useEffect(() => {
+    setForm((f) => ({
+      ...f,
+      tier: plan === "souvenir" ? "Souvenir Membership" : "Standard Membership",
+    }));
+  }, [plan]);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (saving) return;
+    setServerError(null);
+    const parsed = registrationSchema.safeParse(form);
+    if (!parsed.success) {
+      const next: Record<string, string> = {};
+      for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message;
+      setErrors(next);
+      return;
+    }
+    if (!section) {
+      setErrors({ section: "Select a preferred section" });
+      return;
+    }
+    setErrors({});
+    setSaving(true);
+    const d = parsed.data;
+    const notes = [section ? `Preferred section: ${section}` : "", d.notes || ""]
+      .filter(Boolean)
+      .join(" | ");
+    const { error } = await supabase.from("registrations").insert({
+      full_name: d.full_name,
+      email: d.email,
+      phone: d.phone,
+      gender: d.gender,
+      date_of_birth: d.date_of_birth,
+      address: d.address || null,
+      city: d.city || null,
+      country: d.country || null,
+      participation_role: d.participation_role,
+      tier: d.tier ?? null,
+      costume_size: d.costume_size ?? null,
+      emergency_contact_name: d.emergency_contact_name,
+      emergency_contact_phone: d.emergency_contact_phone,
+      emergency_contact_relationship: d.emergency_contact_relationship || null,
+      notes: notes || null,
+    });
+    setSaving(false);
+    if (error) {
+      setServerError("We couldn't save your registration. Please try again in a moment.");
+      return;
+    }
+    setDone(true);
+    setForm(emptyForm);
+    setSection("");
+    setAgreed(false);
+    document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
 
   return (
     <PageShell>
