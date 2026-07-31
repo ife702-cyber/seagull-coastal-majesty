@@ -502,6 +502,13 @@ function Home() {
                   >
                     {t.title}
                   </h3>
+                  <p
+                    className={`mt-4 text-sm leading-relaxed ${
+                      featured ? "text-ivory/80" : "text-foreground/70"
+                    }`}
+                  >
+                    {t.description}
+                  </p>
                 </div>
               </article>
             );
