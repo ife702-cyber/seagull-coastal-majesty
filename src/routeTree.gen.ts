@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SponsorshipRouteImport } from './routes/sponsorship'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopRouteImport } from './routes/shop'
-import { Route as RegisterRouteImport } from './routes/register'
 import { Route as PerformancesRouteImport } from './routes/performances'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as JoinRouteImport } from './routes/join'
@@ -45,11 +44,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerformancesRoute = PerformancesRouteImport.update({
@@ -155,7 +149,6 @@ export interface FileRoutesByFullPath {
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
   '/performances': typeof PerformancesRoute
-  '/register': typeof RegisterRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
@@ -178,7 +171,6 @@ export interface FileRoutesByTo {
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
   '/performances': typeof PerformancesRoute
-  '/register': typeof RegisterRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
@@ -203,7 +195,6 @@ export interface FileRoutesById {
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
   '/performances': typeof PerformancesRoute
-  '/register': typeof RegisterRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
@@ -228,7 +219,6 @@ export interface FileRouteTypes {
     | '/join'
     | '/leadership'
     | '/performances'
-    | '/register'
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
@@ -251,7 +241,6 @@ export interface FileRouteTypes {
     | '/join'
     | '/leadership'
     | '/performances'
-    | '/register'
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
@@ -275,7 +264,6 @@ export interface FileRouteTypes {
     | '/join'
     | '/leadership'
     | '/performances'
-    | '/register'
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
@@ -300,7 +288,6 @@ export interface RootRouteChildren {
   JoinRoute: typeof JoinRoute
   LeadershipRoute: typeof LeadershipRoute
   PerformancesRoute: typeof PerformancesRoute
-  RegisterRoute: typeof RegisterRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SponsorshipRoute: typeof SponsorshipRoute
@@ -331,13 +318,6 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/performances': {
@@ -494,7 +474,6 @@ const rootRouteChildren: RootRouteChildren = {
   JoinRoute: JoinRoute,
   LeadershipRoute: LeadershipRoute,
   PerformancesRoute: PerformancesRoute,
-  RegisterRoute: RegisterRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SponsorshipRoute: SponsorshipRoute,
@@ -506,3 +485,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
