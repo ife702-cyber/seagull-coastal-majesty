@@ -336,78 +336,128 @@ function Membership() {
               You&apos;re registering for <span className="text-gold">{selected.name}</span>. Complete the form to secure your costume and section.
             </p>
 
-            <form onSubmit={(e) => e.preventDefault()} className="mt-10 grid gap-5 md:grid-cols-2">
-              <Field label="Full name" required>
-                <input type="text" required maxLength={100} className="input" placeholder="Ada Effiom" />
+            {done ? (
+              <div className="mt-10 rounded-sm border border-gold/50 bg-ivory/[0.08] backdrop-blur-sm p-10 text-center">
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold text-crimson">
+                  <Check className="h-6 w-6" />
+                </div>
+                <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory">Registration received</h3>
+                <p className="mt-4 text-ivory/80 max-w-lg mx-auto">
+                  Thank you for registering with Seagull Band. Our membership desk will contact you with next
+                  steps, rehearsal dates and costume details.
+                </p>
+                <button
+                  onClick={() => setDone(false)}
+                  className="mt-8 inline-flex items-center gap-2 border border-ivory/40 px-6 py-3 text-sm tracking-widest uppercase text-ivory hover:bg-gold hover:text-crimson hover:border-gold transition"
+                >
+                  Register another person
+                </button>
+              </div>
+            ) : (
+            <form onSubmit={onSubmit} noValidate className="mt-10 grid gap-5 md:grid-cols-2">
+              <Field label="Full name" required error={errors.full_name}>
+                <input type="text" aria-label="Full name" maxLength={120} className="input" placeholder="Ada Effiom"
+                  value={form.full_name} onChange={(e) => set("full_name", e.target.value)} />
               </Field>
-              <Field label="Email address" required>
-                <input type="email" required maxLength={255} className="input" placeholder="you@email.com" />
+              <Field label="Email address" required error={errors.email}>
+                <input type="email" aria-label="Email address" maxLength={255} className="input" placeholder="you@email.com"
+                  value={form.email} onChange={(e) => set("email", e.target.value)} />
               </Field>
-              <Field label="Phone number" required>
-                <input type="tel" required maxLength={30} className="input" placeholder="+234 800 000 0000" />
+              <Field label="Phone number" required error={errors.phone}>
+                <input type="tel" aria-label="Phone number" maxLength={30} className="input" placeholder="+234 800 000 0000"
+                  value={form.phone} onChange={(e) => set("phone", e.target.value)} />
               </Field>
-              <Field label="Country" required>
-                <input type="text" required maxLength={60} className="input" placeholder="Nigeria" />
+              <Field label="Country" error={errors.country}>
+                <input type="text" aria-label="Country" maxLength={60} className="input" placeholder="Nigeria"
+                  value={form.country ?? ""} onChange={(e) => set("country", e.target.value)} />
               </Field>
-              <Field label="City" required>
-                <input type="text" required maxLength={60} className="input" placeholder="Calabar" />
+              <Field label="City" error={errors.city}>
+                <input type="text" aria-label="City" maxLength={60} className="input" placeholder="Calabar"
+                  value={form.city ?? ""} onChange={(e) => set("city", e.target.value)} />
               </Field>
-              <Field label="Gender" required>
-                <select required defaultValue="" className="input">
-                  <option value="" disabled>Select gender</option>
-                  <option value="female">Female</option>
-                  <option value="male">Male</option>
-                  <option value="other">Other</option>
-                  <option value="undisclosed">Prefer not to say</option>
+              <Field label="Gender" required error={errors.gender}>
+                <select aria-label="Gender" className="input" value={form.gender}
+                  onChange={(e) => set("gender", e.target.value as RegistrationInput["gender"])}>
+                  {genders.map((g) => (
+                    <option key={g} value={g}>{g}</option>
+                  ))}
                 </select>
               </Field>
-              <Field label="Date of birth (optional)">
-                <input type="date" className="input" />
+              <Field label="Date of birth" required error={errors.date_of_birth}>
+                <input type="date" aria-label="Date of birth" className="input"
+                  value={form.date_of_birth} onChange={(e) => set("date_of_birth", e.target.value)} />
               </Field>
-              <Field label="Emergency contact" required>
-                <input type="text" required maxLength={120} className="input" placeholder="Name and phone number" />
+              <Field label="Role in the band" required error={errors.participation_role}>
+                <select aria-label="Role in the band" className="input" value={form.participation_role}
+                  onChange={(e) => set("participation_role", e.target.value as RegistrationInput["participation_role"])}>
+                  {participationRoles.map((r) => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </select>
               </Field>
-              <Field label="Preferred section" required>
-                <select required defaultValue="" className="input">
+              <Field label="Emergency contact name" required error={errors.emergency_contact_name}>
+                <input type="text" aria-label="Emergency contact name" maxLength={120} className="input" placeholder="Full name"
+                  value={form.emergency_contact_name} onChange={(e) => set("emergency_contact_name", e.target.value)} />
+              </Field>
+              <Field label="Emergency contact phone" required error={errors.emergency_contact_phone}>
+                <input type="tel" aria-label="Emergency contact phone" maxLength={30} className="input" placeholder="+234 800 000 0000"
+                  value={form.emergency_contact_phone} onChange={(e) => set("emergency_contact_phone", e.target.value)} />
+              </Field>
+              <Field label="Preferred section" required error={errors.section}>
+                <select aria-label="Preferred section" className="input" value={section} onChange={(e) => setSection(e.target.value)}>
                   <option value="" disabled>Select section</option>
                   {sections.map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
               </Field>
+              <Field label="Costume size">
+                <select aria-label="Costume size" className="input" value={form.costume_size ?? ""}
+                  onChange={(e) => set("costume_size", (e.target.value || undefined) as RegistrationInput["costume_size"])}>
+                  <option value="">Not sure yet</option>
+                  {costumeSizes.map((s) => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
+              </Field>
               <Field label="Membership type" required>
-                <select value={plan} onChange={(e) => setPlan(e.target.value as PlanKey)} className="input">
+                <select aria-label="Membership type" value={plan} onChange={(e) => setPlan(e.target.value as PlanKey)} className="input">
                   {plans.map((p) => (
                     <option key={p.key} value={p.key}>{`${p.name} ($${p.usd})`}</option>
                   ))}
                 </select>
               </Field>
+              <div className="md:col-span-2">
+                <Field label="Anything else we should know?">
+                  <textarea rows={3} aria-label="Additional notes" maxLength={1000} className="input resize-none"
+                    value={form.notes ?? ""} onChange={(e) => set("notes", e.target.value)} />
+                </Field>
+              </div>
 
               <label className="md:col-span-2 flex items-start gap-3 text-sm text-ivory/80">
-                <input type="checkbox" required className="mt-1 h-4 w-4 accent-gold" />
+                <input type="checkbox" required className="mt-1 h-4 w-4 accent-gold"
+                  checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
                 <span>I agree to Seagull Band&apos;s membership terms, rehearsal commitment and code of conduct.</span>
               </label>
+
+              {serverError && <p className="md:col-span-2 text-sm text-gold">{serverError}</p>}
 
               <div className="md:col-span-2 mt-4 grid gap-3 sm:grid-cols-2">
                 <button
                   type="submit"
-                  className="group inline-flex items-center justify-center gap-3 bg-[#00C3F7] text-crimson px-6 py-4 text-sm tracking-widest uppercase font-medium hover:bg-ivory transition"
+                  disabled={saving}
+                  className="group inline-flex items-center justify-center gap-3 bg-gold text-crimson px-6 py-4 text-sm tracking-widest uppercase font-medium hover:bg-ivory transition disabled:opacity-60"
                 >
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-crimson text-[#00C3F7] font-bold text-[11px]">P</span>
-                  Pay with Paystack
-                </button>
-                <button
-                  type="submit"
-                  className="group inline-flex items-center justify-center gap-3 bg-[#F5A623] text-crimson px-6 py-4 text-sm tracking-widest uppercase font-medium hover:bg-ivory transition"
-                >
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-crimson text-[#F5A623] font-bold text-[11px]">F</span>
-                  Pay with Flutterwave
+                  {saving && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {saving ? "Submitting" : "Submit registration"}
                 </button>
               </div>
               <p className="md:col-span-2 text-[11px] text-ivory/60">
-                Secure checkout in $ and ₦ · Instant email receipt · 30-day money-back guarantee
+                Payment details are shared by our membership desk after your registration is received.
               </p>
             </form>
+            )}
+
 
             {/* Rehearsal information */}
             <div className="mt-14 relative overflow-hidden rounded-sm border border-gold/40 bg-ivory/[0.06] backdrop-blur-sm p-8 md:p-10">
