@@ -2,7 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
-import { Check, Sparkles, Shirt, ChevronDown, Quote, ShieldCheck, Music2, Calendar, Clock } from "lucide-react";
+import { Check, Sparkles, Shirt, ChevronDown, Quote, ShieldCheck, Music2, Calendar, Clock, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  registrationSchema,
+  genders,
+  participationRoles,
+  costumeSizes,
+  type RegistrationInput,
+} from "@/lib/registration-schema";
+
 
 export const Route = createFileRoute("/join")({
   head: () => ({
