@@ -596,13 +596,14 @@ function Membership() {
   );
 }
 
-function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
+function Field({ label, required, error, children }: { label: string; required?: boolean; error?: string; children: React.ReactNode }) {
   return (
     <label className="block">
       <span className="block text-[11px] tracking-widest uppercase text-ivory/70 mb-2">
         {label}{required && <span className="text-gold"> *</span>}
       </span>
       {children}
+      {error && <span className="mt-2 block text-xs text-gold">{error}</span>}
     </label>
   );
 }
