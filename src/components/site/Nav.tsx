@@ -11,7 +11,6 @@ const links = [
   { to: "/beyond-december", label: "Beyond December" },
   { to: "/gallery", label: "Gallery" },
   { to: "/join", label: "Join the Band" },
-  { to: "/register", label: "Register" },
   { to: "/sponsorship", label: "Sponsorship" },
   { to: "/shop", label: "Shop" },
   { to: "/news", label: "News" },

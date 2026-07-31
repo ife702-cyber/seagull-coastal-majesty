@@ -1,0 +1,1 @@
+DELETE FROM public.registrations WHERE email IN ('qa1280@example.com','qa390@example.com');
