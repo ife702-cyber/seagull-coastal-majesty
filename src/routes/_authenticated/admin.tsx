@@ -197,9 +197,9 @@ function AdminPage() {
               <table className="w-full min-w-[1100px] text-left text-sm">
                 <thead className="bg-muted/50">
                   <tr>
-                    {columns.slice(0, 9).map((c) => (
-                      <th key={c.key} className="whitespace-nowrap px-4 py-4 eyebrow">
-                        {c.label}
+                    {["Full name","Email","Phone","Gender","Date of birth","Role","Tier","Emergency contact","Registered on"].map((c) => (
+                      <th key={c} className="whitespace-nowrap px-4 py-4 eyebrow">
+                        {c}
                       </th>
                     ))}
                   </tr>
