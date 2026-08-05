@@ -23,6 +23,7 @@ import {
 export const Route = createFileRoute("/sponsorship")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/sponsorship" },
       { title: "Corporate Partnerships: Seagull Band" },
       { name: "description", content: "Partner with Seagull Band, one of Africa's leading cultural institutions. Sponsorship packages, ESG opportunities and brand activations at Calabar Carnival." },
       { property: "og:title", content: "Corporate Partnerships: Seagull Band" },
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/sponsorship")({
       { property: "og:image", content: img.parade },
       { name: "twitter:image", content: img.parade },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/sponsorship" }],
   }),
   component: Sponsorship,
 });

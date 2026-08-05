@@ -19,6 +19,7 @@ import {
 export const Route = createFileRoute("/join")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/join" },
       { title: "Registration, Join Seagull Band 2026" },
       { name: "description", content: "Register for Seagull Band 2026. Choose Souvenir Membership ($100) or Standard Membership ($50), with live Naira pricing, and complete your registration online." },
       { property: "og:title", content: "Registration: Seagull Band 2026" },
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/join")({
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/join" }],
   }),
   component: Membership,
 });

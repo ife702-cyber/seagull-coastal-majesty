@@ -17,6 +17,7 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/auth" },
       { title: "Admin Sign In: Seagull Band" },
       {
         name: "description",
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/auth")({
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/auth" }],
   }),
   component: AuthPage,
 });

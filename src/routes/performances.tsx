@@ -7,11 +7,13 @@ import { Play } from "lucide-react";
 export const Route = createFileRoute("/performances")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/performances" },
       { title: "Performances: Seagull Band" },
       { name: "description", content: "Coastal Majesty Display, Grace and Power Show, Elegant Coastal Performance and the Seagull Finale, signature performances of Seagull Band." },
       { property: "og:title", content: "Performances: Seagull Band" },
       { property: "og:description", content: "Signature shows that define the Seagull stage." },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/performances" }],
   }),
   component: Performances,
 });

@@ -11,6 +11,7 @@ import { img } from "@/assets/images";
 export const Route = createFileRoute("/vote")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/vote" },
       { title: "Vote Seagull: Carnival Calabar Digital Voting" },
       {
         name: "description",
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/vote")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/vote" }],
   }),
   component: VotePage,
 });

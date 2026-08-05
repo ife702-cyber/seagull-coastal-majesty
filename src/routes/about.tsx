@@ -8,11 +8,13 @@ import { Users, Calendar, Star, Palette } from "lucide-react";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/about" },
       { title: "About: Seagull Band" },
       { name: "description", content: "Founded in 2004 under Senator Florence Ita-Giwa. 500+ active members. The story of Seagull Band at Carnival Calabar, bringing the 2026 theme, Rethinking Our Collective Destiny, to life." },
       { property: "og:title", content: "About Seagull Band" },
       { property: "og:description", content: "One of the largest and most celebrated bands of Carnival Calabar." },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/about" }],
   }),
   component: About,
 });

@@ -6,6 +6,7 @@ import { Scissors, Boxes, Video, Glasses, GraduationCap, Star, ArrowRight } from
 export const Route = createFileRoute("/beyond/gull-nest")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/beyond/gull-nest" },
       { title: "The Gull Nest Creative Incubator, Beyond December" },
       { name: "description", content: "A youth-led incubator for costume design, float building, digital storytelling and AR/VR, mentored by Seagull's masters." },
       { property: "og:title", content: "The Gull Nest Creative Incubator" },
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/beyond/gull-nest")({
       { property: "og:image", content: img.g3 },
       { name: "twitter:image", content: img.g3 },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/beyond/gull-nest" }],
   }),
   component: GullNest,
 });

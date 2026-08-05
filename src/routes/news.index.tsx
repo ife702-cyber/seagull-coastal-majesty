@@ -9,6 +9,7 @@ import { categories, sortedArticles, years } from "@/content/articles";
 export const Route = createFileRoute("/news/")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/news" },
       { title: "News & Stories: Seagull Band" },
       {
         name: "description",

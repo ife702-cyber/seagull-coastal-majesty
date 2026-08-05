@@ -8,11 +8,13 @@ import { Quote } from "lucide-react";
 export const Route = createFileRoute("/leadership")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/leadership" },
       { title: "Leadership, Senator Florence Ita-Giwa" },
       { name: "description", content: "Seagull Band is led by Senator Florence Ita-Giwa, whose vision has shaped its identity and success." },
       { property: "og:title", content: "Leadership: Seagull Band" },
       { property: "og:description", content: "Meet the leader behind Coastal Majesty." },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/leadership" }],
   }),
   component: Leadership,
 });

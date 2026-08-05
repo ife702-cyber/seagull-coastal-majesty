@@ -31,6 +31,7 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/" },
       { title: "Seagull Band: Leading Africa's Biggest Street Party Since 2004" },
       {
         name: "description",
@@ -48,6 +49,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/" }],
   }),
   component: Home,
 });

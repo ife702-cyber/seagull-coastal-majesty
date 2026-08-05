@@ -7,11 +7,13 @@ import { Trophy } from "lucide-react";
 export const Route = createFileRoute("/awards")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/awards" },
       { title: "Awards: Seagull Band" },
       { name: "description", content: "The awards and honours that define Seagull Band's journey at Carnival Calabar." },
       { property: "og:title", content: "Awards: Seagull Band" },
       { property: "og:description", content: "Excellence, elegance, grace and majesty, the honours of Seagull Band." },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/awards" }],
   }),
   component: Awards,
 });

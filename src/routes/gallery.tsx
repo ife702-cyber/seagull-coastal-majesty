@@ -8,11 +8,13 @@ const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacoc
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/gallery" },
       { title: "Gallery: Seagull Band" },
       { name: "description", content: "Portraits, details and moments from Seagull Band's performances at Carnival Calabar." },
       { property: "og:title", content: "Gallery: Seagull Band" },
       { property: "og:description", content: "A visual archive of Coastal Majesty." },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/gallery" }],
   }),
   component: Gallery,
 });

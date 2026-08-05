@@ -6,11 +6,13 @@ const history = img.history;
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/history" },
       { title: "History: Seagull Band" },
       { name: "description", content: "From 2004 to today, the timeline of Seagull Band, from founding to award-winning performances at Carnival Calabar." },
       { property: "og:title", content: "History of Seagull Band" },
       { property: "og:description", content: "A timeline of milestones from 2004 to today." },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/history" }],
   }),
   component: History,
 });
