@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 import { Check, Sparkles, Shirt, ChevronDown, Quote, ShieldCheck, Music2, Calendar, Clock, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { startMembershipCheckout, getPaymentStatus } from "@/lib/payments.functions";
+
 import { MembershipJourney } from "@/components/site/MembershipJourney";
 import {
   registrationSchema,
