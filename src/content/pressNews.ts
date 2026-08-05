@@ -91,6 +91,15 @@ export const pressArchive: PressItem[] = [
     url: "https://www.thisdaylive.com/2017/09/17/following-the-trend-of-carnival-bands-around-the-world-ita-giwa-takes-carnival-calabar-seagull-band-on-road-show/",
     image: img.g4,
   },
+  {
+    headline: "Ita Giwa's Calabar Carnival Seagull Band to storm Lagos",
+    summary:
+      "Vanguard reports that Seagull Band, having won every category at Carnival Calabar for the first time in the event's history, planned a March show in Lagos to re-enact its Climate Change presentation and promote the green revolution.",
+    date: "2017-01-14",
+    source: "Vanguard",
+    url: "https://www.vanguardngr.com/2017/01/ita-giwas-calabar-carnival-seagull-band-storm-lagos/",
+    image: img.g2,
+  },
 ];
 
 const byNewest = (a: PressItem, b: PressItem) => (a.date < b.date ? 1 : -1);
