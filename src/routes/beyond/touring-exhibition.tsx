@@ -7,6 +7,7 @@ import { useState } from "react";
 export const Route = createFileRoute("/beyond/touring-exhibition")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/beyond/touring-exhibition" },
       { title: "Touring Exhibition, Seagull Beyond December" },
       { name: "description", content: "Seagull's touring exhibition of costume, photography and film, Lagos, Abuja, Accra, London and Atlanta." },
       { property: "og:title", content: "Seagull Touring Exhibition" },
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/beyond/touring-exhibition")({
       { property: "og:image", content: img.parade },
       { name: "twitter:image", content: img.parade },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/beyond/touring-exhibition" }],
   }),
   component: Touring,
 });

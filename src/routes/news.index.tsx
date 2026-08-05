@@ -9,6 +9,7 @@ import { categories, sortedArticles, years } from "@/content/articles";
 export const Route = createFileRoute("/news/")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/news" },
       { title: "News & Stories: Seagull Band" },
       {
         name: "description",
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/news/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://seagull-coastal-majesty.lovable.app/news" }],
+    links: [{ rel: "canonical", href: "https://seagullband.org/news" }],
   }),
   component: NewsArchive,
 });

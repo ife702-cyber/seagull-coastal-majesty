@@ -10,6 +10,7 @@ import { img } from "@/assets/images";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/contact" },
       { title: "Contact: Seagull Band" },
       { name: "description", content: "Get in touch with Seagull Band: Band House address, phone, email, WhatsApp, social channels, media, partnership and general enquiries." },
       { property: "og:title", content: "Contact: Seagull Band" },
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/contact" }],
   }),
   component: Contact,
 });

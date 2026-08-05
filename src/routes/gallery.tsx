@@ -8,11 +8,13 @@ const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacoc
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/gallery" },
       { title: "Gallery: Seagull Band" },
       { name: "description", content: "Portraits, details and moments from Seagull Band's performances at Carnival Calabar." },
       { property: "og:title", content: "Gallery: Seagull Band" },
       { property: "og:description", content: "A visual archive of Coastal Majesty." },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/gallery" }],
   }),
   component: Gallery,
 });
@@ -130,6 +132,7 @@ function Gallery() {
             <button
               key={i}
               onClick={() => setOpen(i)}
+              aria-label={`Open ${it.type === "video" ? "video" : "photo"}: ${it.caption}`}
               className={`group relative overflow-hidden rounded-sm ${it.span}`}
             >
               {it.type === "video" ? (
@@ -172,6 +175,7 @@ function Gallery() {
         >
           <button
             onClick={() => setOpen(null)}
+            aria-label="Close gallery"
             className="absolute top-6 right-6 grid h-11 w-11 place-items-center rounded-full border border-ivory/40 text-ivory hover:bg-ivory hover:text-crimson transition"
           >
             <X className="h-5 w-5" />

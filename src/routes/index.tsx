@@ -31,11 +31,12 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/" },
       { title: "Seagull Band: Leading Africa's Biggest Street Party Since 2004" },
       {
         name: "description",
         content:
-          "For over 20 years, Seagull Band has led the Calabar Carnival, Africa's Biggest Street Party. 500+ members, award-winning performances, and a cultural legacy reaching millions.",
+          "For over 20 years, Seagull Band has led the Calabar Carnival. 500+ members, award-winning performances, and a cultural legacy reaching millions.",
       },
       { property: "og:title", content: "Seagull Band: Africa's Biggest Street Party" },
       {
@@ -47,6 +48,56 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: img.hero },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Seagull Band",
+          alternateName: "Sea Gull Band",
+          url: "https://seagullband.org/",
+          logo: "https://seagullband.org/favicon.png",
+          foundingDate: "2004",
+          description:
+            "One of the leading bands of Carnival Calabar, founded in 2004 by Senator Florence Ita-Giwa.",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Calabar",
+            addressRegion: "Cross River State",
+            addressCountry: "NG",
+          },
+          email: "info@seagullband.org",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(
+          events.map((e) => ({
+            "@context": "https://schema.org",
+            "@type": "Event",
+            name: e.title,
+            startDate: new Date(`${e.date} 00:00:00 GMT+0100`).toISOString().slice(0, 10),
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+            location: {
+              "@type": "Place",
+              name: e.place,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: e.place,
+                addressLocality: "Calabar",
+                addressRegion: "Cross River State",
+                addressCountry: "NG",
+              },
+            },
+            organizer: { "@type": "Organization", name: "Seagull Band", url: "https://seagullband.org/" },
+            url: "https://seagullband.org/",
+          }))
+        ),
+      },
     ],
   }),
   component: Home,

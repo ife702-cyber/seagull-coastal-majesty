@@ -6,6 +6,7 @@ import { GraduationCap, HandHeart, Globe2, Palette, ArrowRight } from "lucide-re
 export const Route = createFileRoute("/beyond-december")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/beyond-december" },
       { title: "Beyond December: Seagull Band" },
       { name: "description", content: "Seagull Band's year-round work: cultural education, community outreach, artisan development, and international ambassadorship, carrying the coastal spirit far beyond Carnival Calabar." },
       { property: "og:title", content: "Beyond December, Year-round with Seagull Band" },
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/beyond-december")({
       { property: "og:image", content: img.about },
       { name: "twitter:image", content: img.about },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/beyond-december" }],
   }),
   component: BeyondDecember,
 });

@@ -6,6 +6,7 @@ import { ArrowRight, Sparkles, Music, Crown, Flame } from "lucide-react";
 export const Route = createFileRoute("/carnival-experience")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/carnival-experience" },
       { title: "Carnival Experience: Seagull Band" },
       { name: "description", content: "Inside Seagull Band's Carnival Calabar experience: the 2026 theme Rethinking Our Collective Destiny, costume studios, choreography, and the road march that turns Calabar into Africa's Biggest Street Party." },
       { property: "og:title", content: "Carnival Experience: Seagull Band" },
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/carnival-experience")({
       { property: "og:image", content: img.parade },
       { name: "twitter:image", content: img.parade },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/carnival-experience" }],
   }),
   component: CarnivalExperience,
 });

@@ -21,7 +21,7 @@ import {
 } from "@/content/articles";
 import { img } from "@/assets/images";
 
-const SITE = "https://seagull-coastal-majesty.lovable.app";
+const SITE = "https://seagullband.org";
 
 export const Route = createFileRoute("/news/$slug")({
   head: ({ params }) => {

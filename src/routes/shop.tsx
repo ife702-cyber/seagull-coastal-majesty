@@ -6,6 +6,7 @@ import { Shirt, Layers, HardHat, ShoppingBag, Coffee, Gift, Sparkles, Mail } fro
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
+      { property: "og:url", content: "https://seagullband.org/shop" },
       { title: "Shop: Seagull Band" },
       { name: "description", content: "The official Seagull Band merchandise store is coming soon. Premium apparel, accessories, and collectibles." },
       { property: "og:title", content: "Seagull Band Official Shop" },
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/shop")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://seagullband.org/shop" }],
   }),
   component: Shop,
 });
