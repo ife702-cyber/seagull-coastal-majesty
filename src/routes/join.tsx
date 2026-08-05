@@ -381,7 +381,7 @@ function Membership() {
                 </p>
 
                 <button
-                  onClick={() => setDone(false)}
+                  onClick={() => { setDone(false); setPayment(null); }}
                   className="mt-8 inline-flex items-center gap-2 border border-ivory/40 px-6 py-3 text-sm tracking-widest uppercase text-ivory hover:bg-gold hover:text-crimson hover:border-gold transition"
                 >
                   Register another person
