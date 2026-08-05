@@ -39,7 +39,7 @@ export const Route = createFileRoute("/api/public/webhooks/paystack")({
           .update({
             status: paid ? "paid" : "failed",
             provider_reference: event.data?.id ? String(event.data.id) : null,
-            raw: event as unknown as Record<string, unknown>,
+            raw: JSON.parse(body),
           })
           .eq("id", payment.id);
 
