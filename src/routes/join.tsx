@@ -124,26 +124,8 @@ const faqs = [
   },
 ];
 
-const testimonials = [
-  {
-    quote: "Walking with Seagull was the most electric week of my life. The costume, the crowd, the discipline of the rehearsals, everything felt world-class.",
-    name: "Amaka Obi",
-    role: "Member, 2024 and 2025",
-    image: img.g2,
-  },
-  {
-    quote: "I flew in from London and Seagull handled everything. I only had to show up and shine on Mary Slessor Avenue.",
-    name: "Kelechi Umeh",
-    role: "Member, 2025",
-    image: img.g3,
-  },
-  {
-    quote: "The Mass Camp orientation made it easy. Collected my costume, learned the routine, and was ready for the road.",
-    name: "Bassey Effiom",
-    role: "Member, 2025",
-    image: img.g4,
-  },
-];
+
+
 
 const FALLBACK_RATE = 1550;
 
