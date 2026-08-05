@@ -44,6 +44,15 @@ const items: Item[] = [
   { type: "image", src: awardsImg, alt: "Award trophy", caption: "One of many Band of the Year honours won by Seagull Band.", credit: "Photo: Seagull Band Archives", span: "" },
   { type: "image", src: gPeacock, alt: "Young performer in peacock costume", caption: "A young performer in a peacock-inspired costume with drum motifs.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
   { type: "image", src: gTroupe, alt: "Troupe portrait in feathers and sequins", caption: "Members of Seagull Band pose in feathered and sequined costumes.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
+  { type: "image", src: gxRoyal, alt: "Band leaders in red rose gown and gold cape on the parade route", caption: "The band's leading couple opens the route in a rose gown and gold cape.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
+  { type: "image", src: gxPlume, alt: "Dancer in full red plume headdress and boots", caption: "Full plume regalia, crimson from crown to boot.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+  { type: "image", src: gxJoy, alt: "Smiling performer in winged red feather costume", caption: "Joy on the route, winged feathers catching the afternoon light.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+  { type: "image", src: gxLine, alt: "Line of dancers in matching red feather costumes", caption: "The front line moves as one in matching crimson plumes.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
+  { type: "image", src: gxGala, alt: "Senator Florence Ita-Giwa in headdress seated with band members", caption: "Senator Florence Ita-Giwa in ceremonial headdress at a band gathering.", credit: "Photo: Seagull Band Archives", span: "" },
+  { type: "image", src: gxMasks, alt: "Oversized carnival head sculptures beside performers", caption: "Oversized head sculptures wait to join the procession.", credit: "Photo: Seagull Band Media Team", span: "row-span-2" },
+  { type: "image", src: gxHarvest, alt: "Harvest float with plantain, yam and produce", caption: "A harvest float carrying plantain, yam and produce of the delta.", credit: "Photo: Seagull Band Archives", span: "" },
+  { type: "image", src: gxStage, alt: "Dancers performing on stage in white and red plumes", caption: "An indoor stage set in white and red plumes.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
+  { type: "image", src: gxGold, alt: "Members in gold and crimson costumes posing together", caption: "Gold and crimson, a portrait taken before the route.", credit: "Photo: Seagull Band Archives", span: "" },
 ];
 
 function Gallery() {
