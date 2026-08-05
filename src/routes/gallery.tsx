@@ -132,6 +132,7 @@ function Gallery() {
             <button
               key={i}
               onClick={() => setOpen(i)}
+              aria-label={`Open ${it.type === "video" ? "video" : "photo"}: ${it.caption}`}
               className={`group relative overflow-hidden rounded-sm ${it.span}`}
             >
               {it.type === "video" ? (
@@ -174,6 +175,7 @@ function Gallery() {
         >
           <button
             onClick={() => setOpen(null)}
+            aria-label="Close gallery"
             className="absolute top-6 right-6 grid h-11 w-11 place-items-center rounded-full border border-ivory/40 text-ivory hover:bg-ivory hover:text-crimson transition"
           >
             <X className="h-5 w-5" />
