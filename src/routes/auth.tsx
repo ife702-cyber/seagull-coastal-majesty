@@ -5,12 +5,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { SeagullLogo } from "@/components/site/Logo";
 import { Loader2 } from "lucide-react";
 
-function safeNext(value: unknown): string {
-  return typeof value === "string" && value.startsWith("/") && !value.startsWith("//") ? value : "";
+function safeNext(value: unknown): string | undefined {
+  return typeof value === "string" && value.startsWith("/") && !value.startsWith("//")
+    ? value
+    : undefined;
 }
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({ next: safeNext(search.next) }),
+  validateSearch: (search: Record<string, unknown>): { next?: string } => ({
+    next: safeNext(search.next),
+  }),
   head: () => ({
     meta: [
       { title: "Admin Sign In: Seagull Band" },
