@@ -45,7 +45,7 @@ function Contact() {
           {[
             { icon: MapPin, label: "Rehearsals & Meetings", value: "Big Qua Shopping Mall, Opposite U.J. Esuene Stadium, Calabar, Cross River State, Nigeria" },
             { icon: Phone, label: "Telephone", value: "Coming Soon" },
-            { icon: Mail, label: "Email", value: "Coming Soon" },
+            { icon: Mail, label: "Email", value: "info@seagullband.org" },
             { icon: MessageCircle, label: "WhatsApp", value: "Chat with the band", href: "https://wa.me/2348030000000" },
           ].map((c) => (
             <a
