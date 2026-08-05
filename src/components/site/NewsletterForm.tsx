@@ -52,6 +52,7 @@ export function NewsletterForm({ tone = "light", source = "website" }: { tone?: 
   }
 
   return (
+    <div>
     <form
       onSubmit={onSubmit}
       className={`mt-10 mx-auto flex max-w-lg items-center gap-2 rounded-full border p-2 transition ${
@@ -85,11 +86,12 @@ export function NewsletterForm({ tone = "light", source = "website" }: { tone?: 
         {busy && <Loader2 className="h-4 w-4 animate-spin" />}
         Subscribe
       </button>
-      {error && (
-        <span className="sr-only" role="alert">
-          {error}
-        </span>
-      )}
     </form>
+      {error && (
+        <p role="alert" className={`mt-4 text-sm ${dark ? "text-gold" : "text-crimson"}`}>
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
