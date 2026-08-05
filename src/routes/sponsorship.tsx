@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { submitSponsorshipInquiry } from "@/lib/sponsorship.functions";
+
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 import {
@@ -84,6 +87,30 @@ function Cell({ v }: { v: boolean | string }) {
 
 function Sponsorship() {
   const [form, setForm] = useState({ name: "", company: "", email: "", tier: "Platinum Partner", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submitInquiry = useServerFn(submitSponsorshipInquiry);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (submitting || submitted) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      await submitInquiry({ data: { ...form, tier: form.tier as never } });
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Something went wrong. Please try again or email info@seagullband.org.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
 
   return (
     <PageShell>
@@ -303,8 +330,18 @@ function Sponsorship() {
             </div>
           </div>
 
+          {submitted ? (
+            <div className="rounded-sm border border-gold/40 bg-ivory/[0.06] backdrop-blur-sm p-10 text-center">
+              <div className="eyebrow !text-gold">Request received</div>
+              <h3 className="mt-4 font-display text-3xl text-ivory">Thank you, {form.name.split(" ")[0] || "partner"}.</h3>
+              <p className="mt-4 text-ivory/90 leading-relaxed">
+                A confirmation has been sent to {form.email}, and our partnerships team has been notified.
+                They will follow up with the full sponsorship proposal shortly.
+              </p>
+            </div>
+          ) : (
           <form
-            onSubmit={(e) => { e.preventDefault(); alert("Thank you, our partnerships team will be in touch with a sponsorship proposal."); }}
+            onSubmit={handleSubmit}
             className="grid gap-4 rounded-sm border border-gold/40 bg-ivory/[0.06] backdrop-blur-sm p-8"
           >
             <input required aria-label="Full name" placeholder="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" />
@@ -318,10 +355,13 @@ function Sponsorship() {
               <option className="text-charcoal">Custom partnership</option>
             </select>
             <textarea rows={4} aria-label="Your objectives" placeholder="Tell us about your objectives" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input" />
-            <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 bg-gold px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-ivory">
-              Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
+            {error && <p role="alert" className="text-sm text-gold">{error}</p>}
+            <button type="submit" disabled={submitting} className="mt-2 inline-flex items-center justify-center gap-2 bg-gold px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-ivory disabled:opacity-60 disabled:cursor-not-allowed">
+              {submitting ? "Sending your request..." : (<>Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" /></>)}
             </button>
           </form>
+          )}
+
         </div>
       </section>
     </PageShell>
