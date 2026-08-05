@@ -29,6 +29,7 @@ export function Footer() {
             <li><Link to="/beyond-december" className="hover:text-gold transition">Beyond December</Link></li>
             <li><Link to="/gallery" className="hover:text-gold transition">Gallery</Link></li>
             <li><Link to="/news" className="hover:text-gold transition">News</Link></li>
+            <li><Link to="/vote" className="hover:text-gold transition">Vote Seagull</Link></li>
           </ul>
         </div>
         <div className="md:col-span-2">
