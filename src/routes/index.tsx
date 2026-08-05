@@ -13,7 +13,7 @@ import {
   Play,
   Mail,
 } from "lucide-react";
-import { sortedPressNews, formatPressDate } from "@/content/pressNews";
+import { recentPressNews, formatPressDate, officialChannels } from "@/content/pressNews";
 
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
@@ -144,7 +144,7 @@ const pastThemes = [
       "Highlighting agriculture, industrial development, innovation, youth empowerment, and economic transformation in Cross River State.",
   },
 ];
-const newsPreview = sortedPressNews.slice(0, 3);
+const newsPreview = recentPressNews().slice(0, 3);
 
 
 const events = [
@@ -596,8 +596,8 @@ function Home() {
         <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:grid-cols-12 items-center">
           <div className="md:col-span-7">
             <div className="eyebrow !text-gold">Beyond December</div>
-            <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-[1.05] text-balance">
-              Carnival is one month away. Culture is every day.
+            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-6xl text-ivory leading-[1.08] md:leading-[1.05] text-balance">
+              Carnival is one month. Culture is everyday.
             </h2>
             <p className="mt-6 max-w-xl text-ivory/85 leading-relaxed">
               A cultural academy, an artisan studio, community outreach, and a diplomatic mission
