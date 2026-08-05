@@ -14,6 +14,62 @@ export type Database = {
   }
   public: {
     Tables: {
+      payments: {
+        Row: {
+          amount_ngn: number
+          amount_usd: number
+          created_at: string
+          email: string
+          id: string
+          provider: string
+          provider_reference: string | null
+          raw: Json | null
+          reference: string
+          registration_id: string | null
+          status: string
+          tier: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_ngn: number
+          amount_usd: number
+          created_at?: string
+          email: string
+          id?: string
+          provider: string
+          provider_reference?: string | null
+          raw?: Json | null
+          reference: string
+          registration_id?: string | null
+          status?: string
+          tier?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_ngn?: number
+          amount_usd?: number
+          created_at?: string
+          email?: string
+          id?: string
+          provider?: string
+          provider_reference?: string | null
+          raw?: Json | null
+          reference?: string
+          registration_id?: string | null
+          status?: string
+          tier?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       registrations: {
         Row: {
           address: string | null
@@ -31,6 +87,7 @@ export type Database = {
           id: string
           notes: string | null
           participation_role: string
+          payment_status: string
           phone: string
           status: string
           tier: string | null
@@ -52,6 +109,7 @@ export type Database = {
           id?: string
           notes?: string | null
           participation_role: string
+          payment_status?: string
           phone: string
           status?: string
           tier?: string | null
@@ -73,6 +131,7 @@ export type Database = {
           id?: string
           notes?: string | null
           participation_role?: string
+          payment_status?: string
           phone?: string
           status?: string
           tier?: string | null
