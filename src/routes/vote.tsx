@@ -52,21 +52,18 @@ function NotifyForm() {
       return;
     }
     setBusy(true);
-    const { error: dbError } = await supabase.from("vote_notify_signups").insert({
-      email: parsed.data.email,
-      full_name: parsed.data.full_name || null,
-    });
-    setBusy(false);
-    if (dbError) {
-      if (dbError.code === "23505") {
-        setDone(true);
-        return;
-      }
+    try {
+      await joinNotify({
+        data: { email: parsed.data.email, full_name: parsed.data.full_name || "" },
+      });
+      setDone(true);
+    } catch {
       setError("We could not add you to the list. Please try again.");
-      return;
+    } finally {
+      setBusy(false);
     }
-    setDone(true);
   }
+
 
   if (done) {
     return (
