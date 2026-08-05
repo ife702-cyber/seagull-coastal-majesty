@@ -3,7 +3,7 @@ import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { X, Play } from "lucide-react";
 import { img } from "@/assets/images";
-const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe, gFloat, gLineup, gAward, vParade, vStage } = img;
+const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe, gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume, gxGala, gxJoy, gxHarvest, gxLine, gxStage, gxMasks, gxGold } = img;
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
