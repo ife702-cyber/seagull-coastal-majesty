@@ -325,7 +325,7 @@ function Sponsorship() {
               Share a few details and our partnerships team will reach out within two business days with a bespoke proposal tailored to your objectives.
             </p>
             <div className="mt-10 space-y-4 text-sm text-ivory/90">
-              <div className="flex items-center gap-3"><Building2 className="h-4 w-4 text-gold" /> partnerships@seagullband.com</div>
+              <div className="flex items-center gap-3"><Building2 className="h-4 w-4 text-gold" /> info@seagullband.org</div>
               <div className="flex items-center gap-3"><Globe2 className="h-4 w-4 text-gold" /> Lagos · Calabar · London</div>
             </div>
           </div>
