@@ -23,6 +23,15 @@ import sen4 from "./sen4.jpg.asset.json";
 import news1 from "./news1.jpg.asset.json";
 import news2 from "./news2.jpg.asset.json";
 import news3 from "./news3.jpg.asset.json";
+import gxRoyal from "./gx-mb.jpg.asset.json";
+import gxPlume from "./gx-kmj.jpg.asset.json";
+import gxGala from "./gx-njk.jpg.asset.json";
+import gxJoy from "./gx-hhvhg.jpg.asset.json";
+import gxHarvest from "./gx-seaaaa.jpg.asset.json";
+import gxLine from "./gx-seaaa.jpg.asset.json";
+import gxStage from "./gx-seagull_7.jpg.asset.json";
+import gxMasks from "./gx-seagull_3.jpg.asset.json";
+import gxGold from "./gx-seagull2.jpg.asset.json";
 
 export const img = {
   hero: hero.url,
@@ -51,5 +60,14 @@ export const img = {
   news1: news1.url,
   news2: news2.url,
   news3: news3.url,
+  gxRoyal: gxRoyal.url,
+  gxPlume: gxPlume.url,
+  gxGala: gxGala.url,
+  gxJoy: gxJoy.url,
+  gxHarvest: gxHarvest.url,
+  gxLine: gxLine.url,
+  gxStage: gxStage.url,
+  gxMasks: gxMasks.url,
+  gxGold: gxGold.url,
 };
 
