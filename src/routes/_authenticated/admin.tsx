@@ -4,6 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/site/PageShell";
 import { supabase } from "@/integrations/supabase/client";
 import { Download, Loader2, LogOut, Search, Users } from "lucide-react";
+import { ContentManager } from "@/components/admin/ContentManager";
+import { SettingsManager } from "@/components/admin/SettingsManager";
+import { NotifyList } from "@/components/admin/NotifyList";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -277,7 +280,7 @@ function RegistrationsTab() {
             </div>
           )
         )}
-      </section>
-    </PageShell>
+    </>
+
   );
 }
