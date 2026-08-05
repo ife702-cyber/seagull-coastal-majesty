@@ -83,7 +83,7 @@ const endorsements = [
 
 function Cell({ v }: { v: boolean | string }) {
   if (v === true) return <Check className="h-5 w-5 text-carnival mx-auto" strokeWidth={2.5} />;
-  if (v === false) return <Minus className="h-5 w-5 text-charcoal/40 mx-auto" />;
+  if (v === false) return <Minus className="h-5 w-5 text-charcoal/75 mx-auto" />;
   return <span className="text-sm text-charcoal">{v}</span>;
 }
 

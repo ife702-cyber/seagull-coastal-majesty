@@ -149,7 +149,7 @@ function Contact() {
                 >
                   <t.icon className="h-4 w-4" />
                   <div className="mt-3 text-sm font-medium">{t.label}</div>
-                  <div className={`mt-1 text-[11px] leading-snug ${type === t.id ? "text-ivory/80" : "text-foreground/60"}`}>{t.body}</div>
+                  <div className={`mt-1 text-[11px] leading-snug ${type === t.id ? "text-ivory/80" : "text-foreground/75"}`}>{t.body}</div>
                 </button>
               ))}
             </div>

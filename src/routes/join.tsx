@@ -284,7 +284,7 @@ function Membership() {
 
       {/* Trust strip */}
       <div className="border-y border-border/60 bg-[color:var(--ivory-deep)]">
-        <div className="mx-auto max-w-7xl px-6 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs tracking-widest uppercase text-foreground/60">
+        <div className="mx-auto max-w-7xl px-6 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs tracking-widest uppercase text-foreground/75">
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Secure Paystack Checkout</span>
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Flutterwave Verified</span>
           <span className="inline-flex items-center gap-2"><Music2 className="h-4 w-4 text-carnival" /> 500+ Members Strong</span>
@@ -338,7 +338,7 @@ function Membership() {
                       </li>
                     ))}
                   </ul>
-                  <div className={`mt-6 text-xs tracking-widest uppercase ${active ? "text-carnival" : "text-foreground/50"}`}>
+                  <div className={`mt-6 text-xs tracking-widest uppercase ${active ? "text-carnival" : "text-foreground/75"}`}>
                     {active ? "Selected" : "Select"}
                   </div>
                 </div>
@@ -510,7 +510,7 @@ function Membership() {
                   {saving ? "Redirecting to checkout" : `Register and pay ${naira(selected.usd * rate)}`}
                 </button>
               </div>
-              <p className="md:col-span-2 text-[11px] text-ivory/60">
+              <p className="md:col-span-2 text-[11px] text-ivory/80">
                 You will be redirected to a secure {provider === "paystack" ? "Paystack" : "Flutterwave"} checkout. Seagull Band never sees your card details.
               </p>
 
@@ -532,7 +532,7 @@ function Membership() {
                     required to attend regular rehearsals but should report to the Mass Camp 48 hours before Carnival for a soft
                     rehearsal, orientation, and costume collection.
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-xs tracking-widest uppercase text-ivory/60">
+                  <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-xs tracking-widest uppercase text-ivory/80">
                     <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> Rehearsals open 45 days out</span>
                     <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> Mass Camp, 48 hours before</span>
                   </div>
@@ -551,7 +551,7 @@ function Membership() {
                 </span>
                 <div>
                   <div className="font-display text-3xl text-ivory">{selected.name}</div>
-                  <div className="text-xs tracking-widest uppercase text-ivory/60">{selected.tag}</div>
+                  <div className="text-xs tracking-widest uppercase text-ivory/80">{selected.tag}</div>
                 </div>
               </div>
 
@@ -562,7 +562,7 @@ function Membership() {
                   <div className="mt-1 text-xs text-ivory/70">{naira(selected.usd * rate)}</div>
                 </div>
               </div>
-              <div className="mt-2 text-xs text-ivory/60">
+              <div className="mt-2 text-xs text-ivory/80">
                 Naira equivalent at {naira(rate)} per $1{live ? ", updated live" : ", indicative rate"}.
               </div>
 

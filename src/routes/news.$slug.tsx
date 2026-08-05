@@ -155,7 +155,7 @@ function ArticlePage() {
                   >
                     {b.text}
                     {b.attribution && (
-                      <footer className="mt-4 text-[11px] uppercase tracking-[0.25em] text-foreground/55 font-sans">
+                      <footer className="mt-4 text-[11px] uppercase tracking-[0.25em] text-foreground/75 font-sans">
                         {b.attribution}
                       </footer>
                     )}
@@ -171,7 +171,7 @@ function ArticlePage() {
                     className="w-full rounded-sm object-cover"
                   />
                   {b.caption && (
-                    <figcaption className="mt-3 text-xs text-foreground/55">{b.caption}</figcaption>
+                    <figcaption className="mt-3 text-xs text-foreground/75">{b.caption}</figcaption>
                   )}
                 </figure>
               );

@@ -80,7 +80,7 @@ function GullNest() {
                 </div>
                 <h3 className="font-display text-xl text-crimson">{m.name}</h3>
                 <div className="mt-1 text-sm text-carnival">{m.role}</div>
-                <div className="mt-2 text-xs uppercase tracking-[0.2em] text-foreground/50">{m.years}</div>
+                <div className="mt-2 text-xs uppercase tracking-[0.2em] text-foreground/75">{m.years}</div>
               </article>
             ))}
           </div>
@@ -97,7 +97,7 @@ function GullNest() {
             <article key={s.name} className="relative rounded-sm border-l-2 border-carnival bg-[color:var(--ivory-deep)] p-8">
               <Star className="h-5 w-5 text-gold" />
               <p className="mt-4 font-display text-xl text-crimson leading-tight">"{s.body}"</p>
-              <div className="mt-6 text-xs uppercase tracking-[0.2em] text-foreground/60">{s.name}</div>
+              <div className="mt-6 text-xs uppercase tracking-[0.2em] text-foreground/75">{s.name}</div>
             </article>
           ))}
         </div>

@@ -33,7 +33,7 @@ export function CarnivalCountdown({ tone = "light" }: { tone?: "light" | "dark" 
 
   const onDark = tone === "dark";
   const num = onDark ? "text-ivory" : "text-crimson";
-  const lab = onDark ? "text-ivory/60" : "text-muted-foreground";
+  const lab = onDark ? "text-ivory/80" : "text-muted-foreground";
 
   const units = [
     { v: t.days, l: "Days" },
@@ -65,7 +65,7 @@ export function CarnivalCountdown({ tone = "light" }: { tone?: "light" | "dark" 
             <div className={`font-display text-4xl sm:text-5xl tabular-nums ${num}`}>
               {String(u.v).padStart(2, "0")}
             </div>
-            <div className={`eyebrow mt-2 ${onDark ? "!text-ivory/60" : ""}`}>{u.l}</div>
+            <div className={`eyebrow mt-2 ${onDark ? "!text-ivory/80" : ""}`}>{u.l}</div>
           </div>
         ))}
       </div>

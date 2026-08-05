@@ -70,7 +70,7 @@ function Shop() {
               <h3 className="mt-8 font-display text-2xl text-crimson">{product.name}</h3>
               <p className="mt-2 text-sm text-foreground/70 leading-relaxed">{product.description}</p>
               <div className="mt-6 pt-6 border-t border-border/50">
-                <span className="text-xs uppercase tracking-[0.2em] text-foreground/50">Notify me when available</span>
+                <span className="text-xs uppercase tracking-[0.2em] text-foreground/75">Notify me when available</span>
               </div>
             </article>
           ))}
@@ -92,7 +92,7 @@ function Shop() {
             </div>
             <form onSubmit={(e) => e.preventDefault()} className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/40" />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/75" />
                 <input
                   type="email"
                   placeholder="Your email address"

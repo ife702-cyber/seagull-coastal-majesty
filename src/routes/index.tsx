@@ -250,7 +250,7 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
           fact.value
         )}
       </div>
-      <div className="mt-3 text-[11px] md:text-xs tracking-[0.2em] uppercase text-foreground/60">
+      <div className="mt-3 text-[11px] md:text-xs tracking-[0.2em] uppercase text-foreground/75">
         {fact.label}
       </div>
     </div>
@@ -322,7 +322,7 @@ function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/50 text-[10px] tracking-[0.5em] uppercase">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/80 text-[10px] tracking-[0.5em] uppercase">
           Scroll
           <span className="mt-3 block h-8 w-px bg-ivory/30 animate-pulse" />
         </div>
@@ -497,7 +497,7 @@ function Home() {
                   <div className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1">
                     <Calendar className="h-3 w-3 shrink-0" />
                     {formatPressDate(n.date)}
-                    <span className="text-foreground/50">· {n.source}</span>
+                    <span className="text-foreground/75">· {n.source}</span>
                   </div>
                   <h3 className="mt-4 font-display text-[1.5rem] sm:text-2xl leading-snug text-crimson transition group-hover:text-carnival text-balance">
                     {n.headline}
@@ -754,7 +754,7 @@ function Home() {
             {[...sponsors, ...sponsors].map((s, i) => (
               <span
                 key={i}
-                className="font-display text-2xl md:text-3xl text-foreground/50 hover:text-crimson transition shrink-0"
+                className="font-display text-2xl md:text-3xl text-foreground/75 hover:text-crimson transition shrink-0"
               >
                 {s}
               </span>
