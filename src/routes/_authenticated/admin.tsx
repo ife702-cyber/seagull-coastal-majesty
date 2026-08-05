@@ -71,8 +71,71 @@ function toCsv(rows: Registration[]) {
   return `${head}\n${body}`;
 }
 
+const tabs = [
+  { id: "registrations", label: "Registrations" },
+  { id: "content", label: "Website content" },
+  { id: "settings", label: "Settings" },
+  { id: "notify", label: "Vote notify list" },
+] as const;
+
+type TabId = (typeof tabs)[number]["id"];
+
 function AdminPage() {
   const navigate = useNavigate();
+  const [tab, setTab] = useState<TabId>("registrations");
+
+  async function signOut() {
+    await supabase.auth.signOut();
+    navigate({ to: "/auth" });
+  }
+
+  return (
+    <PageShell>
+      <section className="mx-auto max-w-7xl px-6 pt-36 pb-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <span className="eyebrow">Administration</span>
+            <h1 className="mt-3 font-display text-5xl text-foreground">Seagull control room</h1>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Manage registrations and everything that changes on the website through the season.
+            </p>
+          </div>
+          <button
+            onClick={signOut}
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm text-foreground transition hover:bg-muted"
+          >
+            <LogOut className="h-4 w-4" /> Sign out
+          </button>
+        </div>
+
+        <div className="mt-10 flex flex-wrap gap-2 border-b border-border pb-px">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={`rounded-t-xl px-5 py-3 text-sm transition ${
+                tab === t.id
+                  ? "border-b-2 border-crimson text-crimson"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-12">
+          {tab === "registrations" && <RegistrationsTab />}
+          {tab === "content" && <ContentManager />}
+          {tab === "settings" && <SettingsManager />}
+          {tab === "notify" && <NotifyList />}
+        </div>
+      </section>
+    </PageShell>
+  );
+}
+
+function RegistrationsTab() {
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("all");
 
@@ -116,38 +179,24 @@ function AdminPage() {
     URL.revokeObjectURL(url);
   }
 
-  async function signOut() {
-    await supabase.auth.signOut();
-    navigate({ to: "/auth" });
-  }
-
   return (
-    <PageShell>
-      <section className="mx-auto max-w-7xl px-6 pt-36 pb-24">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <span className="eyebrow">Administration</span>
-            <h1 className="mt-3 font-display text-5xl text-foreground">Registrations</h1>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {isLoading ? "Loading records" : `${filtered.length} of ${rows.length} records`}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={exportCsv}
-              disabled={!filtered.length}
-              className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm text-ivory transition hover:bg-carnival disabled:opacity-50"
-            >
-              <Download className="h-4 w-4" /> Export CSV
-            </button>
-            <button
-              onClick={signOut}
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm text-foreground transition hover:bg-muted"
-            >
-              <LogOut className="h-4 w-4" /> Sign out
-            </button>
-          </div>
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h2 className="font-display text-3xl text-foreground">Registrations</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {isLoading ? "Loading records" : `${filtered.length} of ${rows.length} records`}
+          </p>
         </div>
+        <button
+          onClick={exportCsv}
+          disabled={!filtered.length}
+          className="inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm text-ivory transition hover:bg-carnival disabled:opacity-50"
+        >
+          <Download className="h-4 w-4" /> Export CSV
+        </button>
+      </div>
+
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <div className="relative flex-1 min-w-[240px]">
