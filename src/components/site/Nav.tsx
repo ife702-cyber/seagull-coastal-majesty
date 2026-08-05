@@ -11,6 +11,7 @@ const links = [
   { to: "/beyond-december", label: "Beyond December" },
   { to: "/gallery", label: "Gallery" },
   { to: "/join", label: "Join the Band" },
+  { to: "/vote", label: "Vote Seagull" },
   { to: "/sponsorship", label: "Sponsorship" },
   { to: "/shop", label: "Shop" },
   { to: "/news", label: "News" },
