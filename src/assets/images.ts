@@ -40,4 +40,8 @@ export const img = {
   gAward: gAward.url,
   vParade: vParade.url,
   vStage: vStage.url,
+  news1: news1.url,
+  news2: news2.url,
+  news3: news3.url,
 };
+
