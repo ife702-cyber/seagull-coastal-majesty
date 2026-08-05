@@ -84,6 +84,30 @@ function Cell({ v }: { v: boolean | string }) {
 
 function Sponsorship() {
   const [form, setForm] = useState({ name: "", company: "", email: "", tier: "Platinum Partner", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submitInquiry = useServerFn(submitSponsorshipInquiry);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (submitting || submitted) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      await submitInquiry({ data: { ...form, tier: form.tier as never } });
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Something went wrong. Please try again or email info@seagullband.org.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
 
   return (
     <PageShell>
