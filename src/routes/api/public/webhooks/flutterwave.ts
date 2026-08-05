@@ -60,6 +60,11 @@ export const Route = createFileRoute("/api/public/webhooks/flutterwave")({
             .eq("id", payment.registration_id);
         }
 
+        if (paid && payment.registration_id) {
+          const { sendRegistrationConfirmation } = await import("@/lib/engagement.server");
+          await sendRegistrationConfirmation(payment.registration_id, { reference });
+        }
+
         return new Response("ok");
       },
     },

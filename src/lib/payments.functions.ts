@@ -140,6 +140,10 @@ export const getPaymentStatus = createServerFn({ method: "POST" })
             .update({ payment_status: "paid", status: "confirmed" })
             .eq("id", payment.registration_id);
         }
+        if (status === "paid" && payment.registration_id) {
+          const { sendRegistrationConfirmation } = await import("@/lib/engagement.server");
+          await sendRegistrationConfirmation(payment.registration_id, { reference: data.reference });
+        }
       }
     }
 
