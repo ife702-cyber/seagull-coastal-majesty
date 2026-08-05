@@ -23,6 +23,9 @@ import sen4 from "./sen4.jpg.asset.json";
 import news1 from "./news1.jpg.asset.json";
 import news2 from "./news2.jpg.asset.json";
 import news3 from "./news3.jpg.asset.json";
+import sen5 from "./sen_5.jpg.asset.json";
+import sen8 from "./sen_8.jpg.asset.json";
+import sen9 from "./sen9.jpg.asset.json";
 import gxRoyal from "./gx-mb.jpg.asset.json";
 import gxPlume from "./gx-kmj.jpg.asset.json";
 import gxGala from "./gx-njk.jpg.asset.json";
@@ -60,6 +63,9 @@ export const img = {
   news1: news1.url,
   news2: news2.url,
   news3: news3.url,
+  sen5: sen5.url,
+  sen8: sen8.url,
+  sen9: sen9.url,
   gxRoyal: gxRoyal.url,
   gxPlume: gxPlume.url,
   gxGala: gxGala.url,
