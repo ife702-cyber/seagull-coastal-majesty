@@ -13,6 +13,7 @@ import { Route as SponsorshipRouteImport } from './routes/sponsorship'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as PerformancesRouteImport } from './routes/performances'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as HistoryRouteImport } from './routes/history'
@@ -30,6 +31,9 @@ import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as BeyondTouringExhibitionRouteImport } from './routes/beyond/touring-exhibition'
 import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 
 const SponsorshipRoute = SponsorshipRouteImport.update({
   id: '/sponsorship',
@@ -49,6 +53,11 @@ const ShopRoute = ShopRouteImport.update({
 const PerformancesRoute = PerformancesRouteImport.update({
   id: '/performances',
   path: '/performances',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LeadershipRoute = LeadershipRouteImport.update({
@@ -135,6 +144,24 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -148,15 +175,19 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/mcp': typeof McpRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
   '/news/': typeof NewsIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -170,15 +201,19 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/mcp': typeof McpRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
   '/news': typeof NewsIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -194,15 +229,19 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
+  '/mcp': typeof McpRoute
   '/performances': typeof PerformancesRoute
   '/shop': typeof ShopRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sponsorship': typeof SponsorshipRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
   '/news/': typeof NewsIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -218,15 +257,19 @@ export interface FileRouteTypes {
     | '/history'
     | '/join'
     | '/leadership'
+    | '/mcp'
     | '/performances'
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
     | '/news/'
+    | '/.mcp/invoke-tool/$tool'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -240,15 +283,19 @@ export interface FileRouteTypes {
     | '/history'
     | '/join'
     | '/leadership'
+    | '/mcp'
     | '/performances'
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/admin'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
     | '/news'
+    | '/.mcp/invoke-tool/$tool'
   id:
     | '__root__'
     | '/'
@@ -263,15 +310,19 @@ export interface FileRouteTypes {
     | '/history'
     | '/join'
     | '/leadership'
+    | '/mcp'
     | '/performances'
     | '/shop'
     | '/sitemap.xml'
     | '/sponsorship'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/_authenticated/admin'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
     | '/news/'
+    | '/.mcp/invoke-tool/$tool'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -287,14 +338,18 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   JoinRoute: typeof JoinRoute
   LeadershipRoute: typeof LeadershipRoute
+  McpRoute: typeof McpRoute
   PerformancesRoute: typeof PerformancesRoute
   ShopRoute: typeof ShopRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SponsorshipRoute: typeof SponsorshipRoute
+  Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondTouringExhibitionRoute: typeof BeyondTouringExhibitionRoute
   NewsSlugRoute: typeof NewsSlugRoute
   NewsIndexRoute: typeof NewsIndexRoute
+  Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -325,6 +380,13 @@ declare module '@tanstack/react-router' {
       path: '/performances'
       fullPath: '/performances'
       preLoaderRoute: typeof PerformancesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/leadership': {
@@ -446,6 +508,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -473,14 +556,19 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   JoinRoute: JoinRoute,
   LeadershipRoute: LeadershipRoute,
+  McpRoute: McpRoute,
   PerformancesRoute: PerformancesRoute,
   ShopRoute: ShopRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SponsorshipRoute: SponsorshipRoute,
+  Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondTouringExhibitionRoute: BeyondTouringExhibitionRoute,
   NewsSlugRoute: NewsSlugRoute,
   NewsIndexRoute: NewsIndexRoute,
+  Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

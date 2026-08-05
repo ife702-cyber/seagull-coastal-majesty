@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://cfezyqlxxccbcamxngmq.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "seagull-legacy",
+      "version": "0.1.0",
+      "title": "Seagull Legacy"
+    },
+    "tools": [
+      {
+        "name": "band_profile",
+        "title": "Seagull Band profile",
+        "description": "Return public facts about Seagull Band: founding year, leadership, membership size, home city and the official carnival themes by year.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_press_coverage",
+        "title": "List verified press coverage",
+        "description": "List the verified press articles about Seagull Band published on the site, with headline, summary, date, outlet and original link.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_registrations",
+        "title": "List band registrations",
+        "description": "List Seagull Band member registrations. Requires an administrator account; optionally filter by search text, participation role or status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "search": {
+              "type": "string",
+              "description": "Match against name, email or phone."
+            },
+            "participation_role": {
+              "type": "string",
+              "description": "Dancer, Designer, Volunteer, Diaspora Member or Supporter."
+            },
+            "status": {
+              "type": "string",
+              "description": "Registration status, for example 'pending'."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Maximum rows to return (default 25, max 200)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "registration_stats",
+        "title": "Registration statistics",
+        "description": "Summarise Seagull Band registrations: total count plus breakdowns by participation role, membership tier and status. Requires an administrator account.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
