@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useId } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { NewsletterForm } from "@/components/site/NewsletterForm";
+import { submitContactMessage } from "@/lib/engagement.functions";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Youtube, Newspaper, Handshake, HelpCircle } from "lucide-react";
 import { img } from "@/assets/images";
@@ -27,8 +30,38 @@ const enquiryTypes = [
 ] as const;
 
 function Contact() {
+  const sendMessage = useServerFn(submitContactMessage);
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [type, setType] = useState<(typeof enquiryTypes)[number]["id"]>("general");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (busy) return;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    setFormError(null);
+    setBusy(true);
+    try {
+      await sendMessage({
+        data: {
+          enquiry_type: type,
+          name: String(fd.get("name") ?? ""),
+          email: String(fd.get("email") ?? ""),
+          organisation: String(fd.get("org") ?? ""),
+          subject: String(fd.get("subject") ?? ""),
+          message: String(fd.get("message") ?? ""),
+        },
+      });
+      setSent(true);
+      form.reset();
+    } catch {
+      setFormError("We could not send your message. Please check your details and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <PageShell>
@@ -120,13 +153,13 @@ function Contact() {
             </div>
 
             <form
-              onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+              onSubmit={onSubmit}
               className="mt-6 bg-card border border-border/60 rounded-sm p-8 md:p-10 space-y-6"
               style={{ boxShadow: "var(--shadow-elegant)" }}
             >
               <div className="grid md:grid-cols-2 gap-6">
-                <Field label="Full name" name="name" />
-                <Field label="Email" name="email" type="email" />
+                <Field label="Full name" name="name" required />
+                <Field label="Email" name="email" type="email" required />
               </div>
               {type !== "general" && (
                 <Field label={type === "media" ? "Publication / Outlet" : "Company / Organisation"} name="org" />
@@ -134,15 +167,22 @@ function Contact() {
               <Field label="Subject" name="subject" />
               <div>
                 <label htmlFor="contact-message" className="eyebrow block mb-2">Message</label>
-                <textarea id="contact-message" name="message" aria-label="Message" rows={5} className="w-full bg-transparent border-b border-border focus:border-carnival outline-none py-3 text-foreground resize-none" />
+                <textarea id="contact-message" name="message" required aria-label="Message" rows={5} className="w-full bg-transparent border-b border-border focus:border-carnival outline-none py-3 text-foreground resize-none" />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-3 rounded-full bg-carnival px-8 py-4 text-sm font-medium text-ivory hover:bg-crimson transition"
+                disabled={busy}
+                className="inline-flex items-center gap-3 rounded-full bg-carnival px-8 py-4 text-sm font-medium text-ivory hover:bg-crimson transition disabled:opacity-60"
               >
-                {sent ? "Message sent, thank you" : `Send ${type} enquiry`}
+                {busy ? "Sending" : sent ? "Message sent, thank you" : `Send ${type} enquiry`}
                 <Send className="h-4 w-4" />
               </button>
+              {sent && (
+                <p className="text-sm text-carnival">
+                  Thank you. A confirmation email is on its way and our team will reply shortly.
+                </p>
+              )}
+              {formError && <p role="alert" className="text-sm text-crimson">{formError}</p>}
             </form>
           </div>
         </div>
@@ -158,17 +198,14 @@ function Contact() {
           <p className="mt-4 max-w-xl mx-auto text-ivory/80">
             Monthly updates from the studio, dry-run dates, and parade news.
           </p>
-          <form onSubmit={(e) => e.preventDefault()} className="mt-8 mx-auto flex max-w-md flex-col sm:flex-row gap-3">
-            <input type="email" aria-label="Email address" placeholder="Your email" className="flex-1 rounded-full border border-gold/40 bg-ivory/10 backdrop-blur px-6 py-3 text-sm text-ivory placeholder:text-ivory/60 outline-none focus:border-gold" />
-            <button className="rounded-full bg-gold px-8 py-3 text-sm font-medium text-crimson hover:bg-ivory transition">Subscribe</button>
-          </form>
+          <NewsletterForm tone="dark" source="contact" />
         </div>
       </section>
     </PageShell>
   );
 }
 
-function Field({ label, name, type = "text" }: { label: string; name: string; type?: string }) {
+function Field({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) {
   const id = useId();
   return (
     <div>
@@ -177,6 +214,7 @@ function Field({ label, name, type = "text" }: { label: string; name: string; ty
         id={id}
         name={name}
         type={type}
+        required={required}
         className="w-full bg-transparent border-b border-border focus:border-carnival outline-none py-3 text-foreground"
       />
     </div>
