@@ -14,6 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          applicant_email_status: string
+          created_at: string
+          email: string
+          email_error: string | null
+          enquiry_type: string
+          id: string
+          message: string
+          name: string
+          notify_email_status: string
+          organisation: string | null
+          subject: string | null
+        }
+        Insert: {
+          applicant_email_status?: string
+          created_at?: string
+          email: string
+          email_error?: string | null
+          enquiry_type?: string
+          id?: string
+          message: string
+          name: string
+          notify_email_status?: string
+          organisation?: string | null
+          subject?: string | null
+        }
+        Update: {
+          applicant_email_status?: string
+          created_at?: string
+          email?: string
+          email_error?: string | null
+          enquiry_type?: string
+          id?: string
+          message?: string
+          name?: string
+          notify_email_status?: string
+          organisation?: string | null
+          subject?: string | null
+        }
+        Relationships: []
+      }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          source: string
+          welcome_email_status: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          source?: string
+          welcome_email_status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          source?: string
+          welcome_email_status?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount_ngn: number
@@ -74,6 +140,7 @@ export type Database = {
         Row: {
           address: string | null
           city: string | null
+          confirmation_email_status: string
           costume_size: string | null
           country: string | null
           created_at: string
@@ -96,6 +163,7 @@ export type Database = {
         Insert: {
           address?: string | null
           city?: string | null
+          confirmation_email_status?: string
           costume_size?: string | null
           country?: string | null
           created_at?: string
@@ -118,6 +186,7 @@ export type Database = {
         Update: {
           address?: string | null
           city?: string | null
+          confirmation_email_status?: string
           costume_size?: string | null
           country?: string | null
           created_at?: string
@@ -273,18 +342,21 @@ export type Database = {
       }
       vote_notify_signups: {
         Row: {
+          confirmation_email_status: string
           created_at: string
           email: string
           full_name: string | null
           id: string
         }
         Insert: {
+          confirmation_email_status?: string
           created_at?: string
           email: string
           full_name?: string | null
           id?: string
         }
         Update: {
+          confirmation_email_status?: string
           created_at?: string
           email?: string
           full_name?: string | null
