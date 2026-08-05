@@ -34,7 +34,7 @@ export const pressNews: PressItem[] = [
     date: "2026-06-06",
     source: "THISDAY",
     url: "https://www.thisdaylive.com/2026/06/06/calabar-carnival-sets-stage-for-another-cultural-extravaganza/",
-    image: img.parade,
+    image: img.news1,
   },
   {
     headline:
@@ -44,7 +44,7 @@ export const pressNews: PressItem[] = [
     date: "2026-06-01",
     source: "The Leader Nigeria",
     url: "https://theleaderng.com/gov-otu-unveils-rethinking-our-collective-destiny-as-2026-carnival-calabar-theme/",
-    image: img.g3,
+    image: img.news2,
   },
   {
     headline: "Florence Ita-Giwa at 80: Celebrating an Amazon",
@@ -63,7 +63,7 @@ export const pressNews: PressItem[] = [
     date: "2026-06-01",
     source: "ATQ News",
     url: "https://atqnews.com/africa-21st-carnival-calabar-2026-gets-theme-as-governor-otu-hosts-eu-portugal-envoys-tourism-stakeholders-in-lagos/",
-    image: img.g1,
+    image: img.news3,
   },
 ];
 
