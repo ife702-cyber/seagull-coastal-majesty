@@ -19,6 +19,13 @@ import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { CountUp, useInView } from "@/components/site/CountUp";
+import { CarnivalCountdown } from "@/components/site/Countdown";
+import {
+  ThisWeekSection,
+  FeaturedRotator,
+  SpotlightsSection,
+  SeagullExperience,
+} from "@/components/site/LivingSections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -280,6 +287,17 @@ function Home() {
         </div>
       </section>
 
+      {/* ============ LIVE COUNTDOWN ============ */}
+      <section className="border-b border-border/50 bg-[color:var(--ivory-deep)]">
+        <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
+          <CarnivalCountdown />
+        </div>
+      </section>
+
+      {/* ============ THIS WEEK AT SEAGULL ============ */}
+      <ThisWeekSection />
+
+
       {/* ============ WHY SEA GULL / ABOUT ============ */}
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="grid gap-10 md:grid-cols-12 items-end">
@@ -453,6 +471,10 @@ function Home() {
         )}
       </section>
 
+      {/* ============ FEATURED, ROTATING ============ */}
+      <FeaturedRotator />
+
+
       {/* ============ UPCOMING EVENTS ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
@@ -591,6 +613,13 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* ============ SPOTLIGHTS ============ */}
+      <SpotlightsSection />
+
+      {/* ============ THE SEAGULL EXPERIENCE ============ */}
+      <SeagullExperience />
+
 
       {/* ============ GALLERY PREVIEW ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
