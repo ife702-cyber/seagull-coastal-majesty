@@ -36,7 +36,7 @@ function BeyondDecember() {
     <PageShell>
       <PageHeader
         eyebrow="Year-round work"
-        title="Carnival is one month away. Culture is every day."
+        title="Culture doesn't wait for December. Neither do we."
         intro="Beyond December, Seagull Band is a living cultural institution, teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."
         image={img.about}
       />
