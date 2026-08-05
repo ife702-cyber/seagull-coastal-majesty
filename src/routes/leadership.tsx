@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 const leader = img.leader;
-const portraits = [img.sen1, img.sen2, img.sen3, img.sen4];
+const portraits = [img.sen1, img.sen2, img.sen3, img.sen4, img.sen5, img.sen8, img.sen9];
 import { Quote } from "lucide-react";
 
 export const Route = createFileRoute("/leadership")({
