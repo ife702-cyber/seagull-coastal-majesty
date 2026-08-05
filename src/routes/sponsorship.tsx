@@ -180,23 +180,59 @@ function Sponsorship() {
           </table>
         </div>
 
-        {/* Mobile stacked */}
-        <div className="mt-10 grid gap-6 md:hidden">
+        {/* Mobile: full-width brochure cards with a vertical benefit checklist */}
+        <div className="mt-10 flex flex-col gap-8 md:hidden">
           {packages.map((p, idx) => (
-            <div key={p.name} className={`rounded-sm border p-6 ${p.featured ? "bg-crimson text-ivory border-crimson" : "bg-white border-border/70"}`}>
-              <div className={`eyebrow ${p.featured ? "!text-gold" : ""}`}>{p.featured ? "Most Requested" : "Tier"}</div>
-              <div className={`mt-2 font-display text-2xl ${p.featured ? "text-ivory" : p.color}`}>{p.name}</div>
-              <ul className="mt-6 space-y-3">
+            <article
+              key={p.name}
+              className={`w-full rounded-sm border px-6 py-8 text-left ${
+                p.featured ? "bg-crimson text-ivory border-crimson" : "bg-white border-border/70"
+              }`}
+            >
+              <div className={`eyebrow ${p.featured ? "!text-gold" : ""}`}>
+                {p.featured ? "Most Requested" : "Sponsorship Tier"}
+              </div>
+              <h3 className={`mt-3 font-display text-3xl leading-tight ${p.featured ? "text-ivory" : p.color}`}>
+                {p.name}
+              </h3>
+              <div className={`mt-6 h-px w-full ${p.featured ? "bg-gold/40" : "bg-border/70"}`} />
+              <ul className="mt-6 flex flex-col gap-5">
                 {matrix.map((row) => (
-                  <li key={row.feature} className="flex items-start gap-3 text-sm">
-                    <span className="mt-1 shrink-0">
-                      <Cell v={row.values[idx]} />
-                    </span>
-                    <span className={p.featured ? "text-ivory" : "text-charcoal"}>{row.feature}</span>
+                  <li key={row.feature} className="flex items-start gap-3">
+                    <Check
+                      className={`mt-1 h-4 w-4 shrink-0 ${p.featured ? "text-gold" : "text-carnival"}`}
+                      strokeWidth={2.5}
+                    />
+                    <div className="min-w-0">
+                      <div
+                        className={`text-[0.95rem] font-medium leading-snug ${
+                          p.featured ? "text-ivory" : "text-charcoal"
+                        }`}
+                      >
+                        {row.feature}
+                      </div>
+                      <div
+                        className={`mt-1 text-sm leading-relaxed ${
+                          p.featured ? "text-ivory/80" : "text-charcoal/70"
+                        }`}
+                      >
+                        {typeof row.values[idx] === "string" ? row.values[idx] : "Included"}
+                      </div>
+                    </div>
                   </li>
                 ))}
               </ul>
-            </div>
+              <a
+                href="#inquiry"
+                className={`mt-8 inline-flex w-full items-center justify-center gap-2 px-6 py-4 text-xs uppercase tracking-[0.2em] font-medium transition ${
+                  p.featured
+                    ? "bg-gold text-crimson hover:bg-ivory"
+                    : "bg-crimson text-ivory hover:bg-gold hover:text-crimson"
+                }`}
+              >
+                Request this package <ArrowRight className="h-4 w-4" />
+              </a>
+            </article>
           ))}
         </div>
 
