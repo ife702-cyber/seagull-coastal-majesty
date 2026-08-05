@@ -208,6 +208,48 @@ export type Database = {
         }
         Relationships: []
       }
+      sponsorship_inquiries: {
+        Row: {
+          applicant_email_status: string
+          company: string
+          created_at: string
+          email: string
+          email_error: string | null
+          id: string
+          message: string | null
+          name: string
+          notify_email_status: string
+          tier: string
+          updated_at: string
+        }
+        Insert: {
+          applicant_email_status?: string
+          company: string
+          created_at?: string
+          email: string
+          email_error?: string | null
+          id?: string
+          message?: string | null
+          name: string
+          notify_email_status?: string
+          tier: string
+          updated_at?: string
+        }
+        Update: {
+          applicant_email_status?: string
+          company?: string
+          created_at?: string
+          email?: string
+          email_error?: string | null
+          id?: string
+          message?: string | null
+          name?: string
+          notify_email_status?: string
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
