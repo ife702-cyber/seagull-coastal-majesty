@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 const leader = img.leader;
+const portraits = [img.sen1, img.sen2, img.sen3, img.sen4];
 import { Quote } from "lucide-react";
 
 export const Route = createFileRoute("/leadership")({
@@ -62,6 +63,34 @@ function Leadership() {
           </div>
         </div>
       </section>
+
+      <section className="bg-ivory-deep" style={{ background: "var(--gradient-ivory)" }}>
+        <div className="mx-auto max-w-7xl px-6 pb-24 md:pb-32">
+          <div className="eyebrow">Portraits</div>
+          <h2 className="mt-3 font-display text-3xl md:text-5xl text-crimson">
+            A life in <em className="not-italic text-carnival">colour.</em>
+          </h2>
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            {[
+              { src: portraits[0], alt: "Senator Florence Ita-Giwa in a purple fringed gown" },
+              { src: portraits[1], alt: "Senator Florence Ita-Giwa in a red floral gown" },
+              { src: portraits[2], alt: "Senator Florence Ita-Giwa in red at an Echoes of Calabar event" },
+              { src: portraits[3], alt: "Senator Florence Ita-Giwa in a turquoise embroidered gown" },
+            ].map((p) => (
+              <figure key={p.src} className="group overflow-hidden rounded-sm" style={{ boxShadow: "var(--shadow-elegant)" }}>
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="w-full aspect-[3/4] object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
 
       <section className="bg-crimson text-ivory">
         <div className="mx-auto max-w-4xl px-6 py-28 md:py-36 text-center">
