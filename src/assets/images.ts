@@ -16,6 +16,10 @@ import gLineup from "./gallery-lineup.jpg.asset.json";
 import gAward from "./gallery-award.jpg.asset.json";
 import vParade from "./gallery-parade.mp4.asset.json";
 import vStage from "./gallery-stage.mp4.asset.json";
+import sen1 from "./sen1.jpg.asset.json";
+import sen2 from "./sen2.jpg.asset.json";
+import sen3 from "./sen3.jpg.asset.json";
+import sen4 from "./sen4.jpg.asset.json";
 import news1 from "./news1.jpg.asset.json";
 import news2 from "./news2.jpg.asset.json";
 import news3 from "./news3.jpg.asset.json";
@@ -26,6 +30,10 @@ export const img = {
   about: about.url,
   parade: parade.url,
   leader: leader.url,
+  sen1: sen1.url,
+  sen2: sen2.url,
+  sen3: sen3.url,
+  sen4: sen4.url,
   history: history.url,
   awards: awards.url,
   stage: stage.url,
