@@ -18,6 +18,7 @@ import { recentPressNews, formatPressDate, officialChannels } from "@/content/pr
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { CountUp, useInView } from "@/components/site/CountUp";
 import { CarnivalCountdown } from "@/components/site/Countdown";
 import {
