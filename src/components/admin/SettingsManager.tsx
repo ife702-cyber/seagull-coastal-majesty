@@ -71,7 +71,7 @@ export function SettingsManager() {
     mutationFn: async (key: string) => {
       const { error } = await supabase
         .from("site_settings")
-        .upsert({ key, value: local[key] }, { onConflict: "key" });
+        .upsert({ key, value: local[key] as never }, { onConflict: "key" });
       if (error) throw error;
     },
     onSuccess: (_r, key) => {
