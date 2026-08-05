@@ -605,21 +605,12 @@ function Membership() {
             <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Members on their season.</h2>
           </div>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <figure key={t.name} className="group relative overflow-hidden rounded-sm border border-border/60 bg-ivory">
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <img src={t.image} alt={t.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-crimson/85 via-crimson/10 to-transparent" />
-                  <Quote className="absolute top-5 right-5 h-8 w-8 text-gold/80" />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                    <blockquote className="font-display text-lg leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
-                    <div className="mt-4 text-[11px] tracking-widest uppercase text-gold">{t.name}</div>
-                    <div className="text-xs text-ivory/75">{t.role}</div>
-                  </figcaption>
-                </div>
-              </figure>
-            ))}
+          <div className="mt-12 rounded-sm border border-border bg-card px-6 py-16 text-center">
+            <Quote className="mx-auto h-8 w-8 text-gold" />
+            <p className="mt-6 font-display text-3xl md:text-4xl text-crimson">Coming soon</p>
+            <p className="mt-4 mx-auto max-w-md text-foreground/80 leading-relaxed">
+              Member stories from the 2026 season will be published here shortly.
+            </p>
           </div>
         </div>
       </section>
