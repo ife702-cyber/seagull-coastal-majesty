@@ -193,6 +193,10 @@ function Membership() {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [provider, setProvider] = useState<"paystack" | "flutterwave">("paystack");
+  const [payment, setPayment] = useState<{ status: string; amountNgn: number; tier: string | null } | null>(null);
+  const startCheckout = useServerFn(startMembershipCheckout);
+  const checkStatus = useServerFn(getPaymentStatus);
 
   const set = <K extends keyof RegistrationInput>(key: K, value: RegistrationInput[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -203,6 +207,29 @@ function Membership() {
       tier: plan === "souvenir" ? "Souvenir Membership" : "Standard Membership",
     }));
   }, [plan]);
+
+  // Returning from a provider checkout: verify and show the outcome.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const reference = params.get("reference") || params.get("tx_ref");
+    if (!reference) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await checkStatus({ data: { reference } });
+        if (!cancelled) {
+          setPayment(res);
+          setDone(true);
+          document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } catch {
+        /* ignore */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [checkStatus]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -225,34 +252,25 @@ function Membership() {
     const notes = [section ? `Preferred section: ${section}` : "", d.notes || ""]
       .filter(Boolean)
       .join(" | ");
-    const { error } = await supabase.from("registrations").insert({
-      full_name: d.full_name,
-      email: d.email,
-      phone: d.phone,
-      gender: d.gender,
-      date_of_birth: d.date_of_birth,
-      address: d.address || null,
-      city: d.city || null,
-      country: d.country || null,
-      participation_role: d.participation_role,
-      tier: d.tier ?? null,
-      costume_size: d.costume_size ?? null,
-      emergency_contact_name: d.emergency_contact_name,
-      emergency_contact_phone: d.emergency_contact_phone,
-      emergency_contact_relationship: d.emergency_contact_relationship || null,
-      notes: notes || null,
-    });
-    setSaving(false);
-    if (error) {
-      setServerError("We couldn't save your registration. Please try again in a moment.");
-      return;
+    try {
+      const res = await startCheckout({
+        data: {
+          provider,
+          amount_usd: selected.usd as 100 | 50,
+          registration: { ...d, notes },
+        },
+      });
+      window.location.href = res.checkoutUrl;
+    } catch (err) {
+      setSaving(false);
+      setServerError(
+        err instanceof Error && err.message
+          ? err.message
+          : "We couldn't start your payment. Please try again in a moment.",
+      );
     }
-    setDone(true);
-    setForm(emptyForm);
-    setSection("");
-    setAgreed(false);
-    document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
 
 
   return (
