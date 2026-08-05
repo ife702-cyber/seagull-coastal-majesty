@@ -230,30 +230,32 @@ function Home() {
         />
 
         {/* content, left-aligned, editorial, generous whitespace */}
-        <div className="relative z-10 flex h-full items-center px-8 md:px-16 lg:px-24">
-          <div className="reveal flex flex-col items-start max-w-3xl">
+        <div className="relative z-10 flex h-full items-center px-6 sm:px-8 md:px-16 lg:px-24">
+          <div className="reveal flex w-full flex-col items-start max-w-3xl">
             {/* Headline */}
-            <h1 className="font-display text-[clamp(2.75rem,7vw,7rem)] leading-[0.95] text-ivory text-balance max-w-[16ch]">
+            <h1 className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-[1.02] md:leading-[0.95] text-ivory text-balance max-w-[16ch]">
               A Carnival, Staged as a <em className="not-italic text-gold-shimmer">Story.</em>
             </h1>
 
-            {/* Supporting sentence, max 2 lines */}
-            <p className="mt-12 md:mt-16 max-w-lg text-base md:text-lg text-ivory/80 leading-relaxed text-balance">
-              Two decades on the parade, staged with the craft of a design house.
+            {/* Supporting sentence */}
+            <p className="mt-8 sm:mt-12 md:mt-16 max-w-xl text-[0.95rem] sm:text-base md:text-lg text-ivory/85 leading-[1.75] md:leading-relaxed">
+              Seagull Band is one of the leading cultural bands in Carnival Calabar, bringing
+              together performers, artisans, creatives, and community members to celebrate the
+              heritage, creativity, and spirit of Cross River State on a global stage.
             </p>
 
             {/* CTAs */}
-            <div className="mt-16 md:mt-20 flex flex-wrap items-center gap-4">
+            <div className="mt-10 sm:mt-14 md:mt-20 flex w-full flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 to="/join"
-                className="group inline-flex items-center gap-3 rounded-full bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold"
               >
                 Join the Band
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/about"
-                className="group inline-flex items-center gap-3 rounded-full border border-ivory/50 px-9 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-ivory/10"
+                className="group inline-flex items-center justify-center gap-3 rounded-full border border-ivory/50 px-9 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-ivory/10"
               >
                 Explore Our Story
               </Link>
