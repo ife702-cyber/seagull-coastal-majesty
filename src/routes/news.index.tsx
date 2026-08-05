@@ -26,7 +26,7 @@ export const Route = createFileRoute("/news/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://seagull-coastal-majesty.lovable.app/news" }],
+    links: [{ rel: "canonical", href: "https://seagullband.org/news" }],
   }),
   component: NewsArchive,
 });
