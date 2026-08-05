@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { submitSponsorshipInquiry } from "@/lib/sponsorship.functions";
+
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 import {
