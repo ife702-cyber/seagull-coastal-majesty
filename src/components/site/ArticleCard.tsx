@@ -24,7 +24,7 @@ export function ArticleCard({ a, priority = false }: { a: Article; priority?: bo
       </div>
       <div className="mt-5 eyebrow flex items-center gap-2">
         <Calendar className="h-3 w-3" /> {formatDate(a)}
-        {a.publication && <span className="text-foreground/45">· {a.publication}</span>}
+        {a.publication && <span className="text-foreground/75">· {a.publication}</span>}
       </div>
       <h3 className="mt-3 font-display text-2xl text-crimson leading-snug transition group-hover:text-carnival">
         {a.title}

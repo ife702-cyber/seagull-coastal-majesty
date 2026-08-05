@@ -71,7 +71,7 @@ export function NewsletterForm({ tone = "light", source = "website" }: { tone?: 
         aria-label="Email address"
         placeholder="your@email.com"
         className={`min-w-0 flex-1 bg-transparent px-2 py-3 text-sm outline-none ${
-          dark ? "text-ivory placeholder:text-ivory/40" : "placeholder:text-foreground/40"
+          dark ? "text-ivory placeholder:text-ivory/80" : "placeholder:text-foreground/75"
         }`}
       />
       <button

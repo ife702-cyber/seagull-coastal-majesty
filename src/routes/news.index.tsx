@@ -72,7 +72,7 @@ function NewsArchive() {
       <section className="border-b border-border/60 bg-[color:var(--ivory-deep)]">
         <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-sm">
-            <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/40" />
+            <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/75" />
             <input
               type="search"
               value={query}
@@ -123,7 +123,7 @@ function NewsArchive() {
         </div>
 
         {filtered.length === 0 ? (
-          <p className="py-20 text-center text-foreground/60">
+          <p className="py-20 text-center text-foreground/75">
             No stories match that search. Try a different term, year or category.
           </p>
         ) : (
@@ -145,7 +145,7 @@ function NewsArchive() {
           </div>
         )}
 
-        <p className="mt-20 text-center text-xs text-foreground/50 max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-20 text-center text-xs text-foreground/75 max-w-2xl mx-auto leading-relaxed">
           Press coverage links to the original publisher. Seagull Band does not host or reproduce
           third-party articles.
         </p>

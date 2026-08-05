@@ -121,7 +121,7 @@ function Gallery() {
             </div>
           </a>
         </div>
-        <p className="mt-8 text-center text-sm text-foreground/60">
+        <p className="mt-8 text-center text-sm text-foreground/75">
           Video courtesy of Ebele Enemchukwu via YouTube.
         </p>
       </section>

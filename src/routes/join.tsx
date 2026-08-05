@@ -124,26 +124,8 @@ const faqs = [
   },
 ];
 
-const testimonials = [
-  {
-    quote: "Walking with Seagull was the most electric week of my life. The costume, the crowd, the discipline of the rehearsals, everything felt world-class.",
-    name: "Amaka Obi",
-    role: "Member, 2024 and 2025",
-    image: img.g2,
-  },
-  {
-    quote: "I flew in from London and Seagull handled everything. I only had to show up and shine on Mary Slessor Avenue.",
-    name: "Kelechi Umeh",
-    role: "Member, 2025",
-    image: img.g3,
-  },
-  {
-    quote: "The Mass Camp orientation made it easy. Collected my costume, learned the routine, and was ready for the road.",
-    name: "Bassey Effiom",
-    role: "Member, 2025",
-    image: img.g4,
-  },
-];
+
+
 
 const FALLBACK_RATE = 1550;
 
@@ -302,7 +284,7 @@ function Membership() {
 
       {/* Trust strip */}
       <div className="border-y border-border/60 bg-[color:var(--ivory-deep)]">
-        <div className="mx-auto max-w-7xl px-6 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs tracking-widest uppercase text-foreground/60">
+        <div className="mx-auto max-w-7xl px-6 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs tracking-widest uppercase text-foreground/75">
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Secure Paystack Checkout</span>
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Flutterwave Verified</span>
           <span className="inline-flex items-center gap-2"><Music2 className="h-4 w-4 text-carnival" /> 500+ Members Strong</span>
@@ -356,7 +338,7 @@ function Membership() {
                       </li>
                     ))}
                   </ul>
-                  <div className={`mt-6 text-xs tracking-widest uppercase ${active ? "text-carnival" : "text-foreground/50"}`}>
+                  <div className={`mt-6 text-xs tracking-widest uppercase ${active ? "text-carnival" : "text-foreground/75"}`}>
                     {active ? "Selected" : "Select"}
                   </div>
                 </div>
@@ -528,7 +510,7 @@ function Membership() {
                   {saving ? "Redirecting to checkout" : `Register and pay ${naira(selected.usd * rate)}`}
                 </button>
               </div>
-              <p className="md:col-span-2 text-[11px] text-ivory/60">
+              <p className="md:col-span-2 text-[11px] text-ivory/80">
                 You will be redirected to a secure {provider === "paystack" ? "Paystack" : "Flutterwave"} checkout. Seagull Band never sees your card details.
               </p>
 
@@ -550,7 +532,7 @@ function Membership() {
                     required to attend regular rehearsals but should report to the Mass Camp 48 hours before Carnival for a soft
                     rehearsal, orientation, and costume collection.
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-xs tracking-widest uppercase text-ivory/60">
+                  <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-xs tracking-widest uppercase text-ivory/80">
                     <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> Rehearsals open 45 days out</span>
                     <span className="inline-flex items-center gap-2"><Calendar className="h-4 w-4 text-gold" /> Mass Camp, 48 hours before</span>
                   </div>
@@ -569,7 +551,7 @@ function Membership() {
                 </span>
                 <div>
                   <div className="font-display text-3xl text-ivory">{selected.name}</div>
-                  <div className="text-xs tracking-widest uppercase text-ivory/60">{selected.tag}</div>
+                  <div className="text-xs tracking-widest uppercase text-ivory/80">{selected.tag}</div>
                 </div>
               </div>
 
@@ -580,7 +562,7 @@ function Membership() {
                   <div className="mt-1 text-xs text-ivory/70">{naira(selected.usd * rate)}</div>
                 </div>
               </div>
-              <div className="mt-2 text-xs text-ivory/60">
+              <div className="mt-2 text-xs text-ivory/80">
                 Naira equivalent at {naira(rate)} per $1{live ? ", updated live" : ", indicative rate"}.
               </div>
 
@@ -605,21 +587,12 @@ function Membership() {
             <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Members on their season.</h2>
           </div>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <figure key={t.name} className="group relative overflow-hidden rounded-sm border border-border/60 bg-ivory">
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <img src={t.image} alt={t.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-crimson/85 via-crimson/10 to-transparent" />
-                  <Quote className="absolute top-5 right-5 h-8 w-8 text-gold/80" />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-6 text-ivory">
-                    <blockquote className="font-display text-lg leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
-                    <div className="mt-4 text-[11px] tracking-widest uppercase text-gold">{t.name}</div>
-                    <div className="text-xs text-ivory/75">{t.role}</div>
-                  </figcaption>
-                </div>
-              </figure>
-            ))}
+          <div className="mt-12 rounded-sm border border-border bg-card px-6 py-16 text-center">
+            <Quote className="mx-auto h-8 w-8 text-gold" />
+            <p className="mt-6 font-display text-3xl md:text-4xl text-crimson">Coming soon</p>
+            <p className="mt-4 mx-auto max-w-md text-foreground/80 leading-relaxed">
+              Member stories from the 2026 season will be published here shortly.
+            </p>
           </div>
         </div>
       </section>

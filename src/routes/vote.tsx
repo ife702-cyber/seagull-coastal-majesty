@@ -88,7 +88,7 @@ function NotifyForm() {
     <form onSubmit={onSubmit} className="mt-10 w-full max-w-xl">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="notify-name" className="eyebrow mb-2 block !text-ivory/60">
+          <label htmlFor="notify-name" className="eyebrow mb-2 block !text-ivory/80">
             Name (optional)
           </label>
           <input
@@ -96,12 +96,12 @@ function NotifyForm() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             maxLength={120}
-            className="w-full border-b border-ivory/30 bg-transparent py-3 text-ivory outline-none placeholder:text-ivory/40 focus:border-gold"
+            className="w-full border-b border-ivory/30 bg-transparent py-3 text-ivory outline-none placeholder:text-ivory/80 focus:border-gold"
             placeholder="Your name"
           />
         </div>
         <div>
-          <label htmlFor="notify-email" className="eyebrow mb-2 block !text-ivory/60">
+          <label htmlFor="notify-email" className="eyebrow mb-2 block !text-ivory/80">
             Email
           </label>
           <input
@@ -111,7 +111,7 @@ function NotifyForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             maxLength={200}
-            className="w-full border-b border-ivory/30 bg-transparent py-3 text-ivory outline-none placeholder:text-ivory/40 focus:border-gold"
+            className="w-full border-b border-ivory/30 bg-transparent py-3 text-ivory outline-none placeholder:text-ivory/80 focus:border-gold"
             placeholder="you@example.com"
           />
         </div>
@@ -127,7 +127,7 @@ function NotifyForm() {
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <BellRing className="h-4 w-4" />}
         Notify me when voting opens
       </button>
-      <p className="mt-4 text-xs text-ivory/50">
+      <p className="mt-4 text-xs text-ivory/80">
         We will only use your email to tell you about Seagull Band voting.
       </p>
     </form>
