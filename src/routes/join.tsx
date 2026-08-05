@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 import { Check, Sparkles, Shirt, ChevronDown, Quote, ShieldCheck, Music2, Calendar, Clock, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { startMembershipCheckout, getPaymentStatus } from "@/lib/payments.functions";
+
 import { MembershipJourney } from "@/components/site/MembershipJourney";
 import {
   registrationSchema,
@@ -193,6 +195,10 @@ function Membership() {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [provider, setProvider] = useState<"paystack" | "flutterwave">("paystack");
+  const [payment, setPayment] = useState<{ status: string; amountNgn: number; tier: string | null } | null>(null);
+  const startCheckout = useServerFn(startMembershipCheckout);
+  const checkStatus = useServerFn(getPaymentStatus);
 
   const set = <K extends keyof RegistrationInput>(key: K, value: RegistrationInput[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -203,6 +209,29 @@ function Membership() {
       tier: plan === "souvenir" ? "Souvenir Membership" : "Standard Membership",
     }));
   }, [plan]);
+
+  // Returning from a provider checkout: verify and show the outcome.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const reference = params.get("reference") || params.get("tx_ref");
+    if (!reference) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await checkStatus({ data: { reference } });
+        if (!cancelled) {
+          setPayment(res);
+          setDone(true);
+          document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } catch {
+        /* ignore */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [checkStatus]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -225,34 +254,25 @@ function Membership() {
     const notes = [section ? `Preferred section: ${section}` : "", d.notes || ""]
       .filter(Boolean)
       .join(" | ");
-    const { error } = await supabase.from("registrations").insert({
-      full_name: d.full_name,
-      email: d.email,
-      phone: d.phone,
-      gender: d.gender,
-      date_of_birth: d.date_of_birth,
-      address: d.address || null,
-      city: d.city || null,
-      country: d.country || null,
-      participation_role: d.participation_role,
-      tier: d.tier ?? null,
-      costume_size: d.costume_size ?? null,
-      emergency_contact_name: d.emergency_contact_name,
-      emergency_contact_phone: d.emergency_contact_phone,
-      emergency_contact_relationship: d.emergency_contact_relationship || null,
-      notes: notes || null,
-    });
-    setSaving(false);
-    if (error) {
-      setServerError("We couldn't save your registration. Please try again in a moment.");
-      return;
+    try {
+      const res = await startCheckout({
+        data: {
+          provider,
+          amount_usd: selected.usd as 100 | 50,
+          registration: { ...d, notes },
+        },
+      });
+      window.location.href = res.checkoutUrl;
+    } catch (err) {
+      setSaving(false);
+      setServerError(
+        err instanceof Error && err.message
+          ? err.message
+          : "We couldn't start your payment. Please try again in a moment.",
+      );
     }
-    setDone(true);
-    setForm(emptyForm);
-    setSection("");
-    setAgreed(false);
-    document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
 
 
   return (
@@ -345,13 +365,23 @@ function Membership() {
                 <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold text-crimson">
                   <Check className="h-6 w-6" />
                 </div>
-                <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory">Registration received</h3>
+                <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory">
+                  {payment?.status === "paid"
+                    ? "Payment confirmed"
+                    : payment && payment.status !== "unknown"
+                      ? "Payment pending"
+                      : "Registration received"}
+                </h3>
                 <p className="mt-4 text-ivory/80 max-w-lg mx-auto">
-                  Thank you for registering with Seagull Band. Our membership desk will contact you with next
-                  steps, rehearsal dates and costume details.
+                  {payment?.status === "paid"
+                    ? `Thank you. Your ${payment.tier ?? "membership"} payment of ${naira(payment.amountNgn)} has been received. Our membership desk will contact you with rehearsal dates and costume details.`
+                    : payment && payment.status !== "unknown"
+                      ? "We have your registration, but we have not received a confirmed payment yet. If you were charged, it will confirm shortly and our membership desk will follow up."
+                      : "Thank you for registering with Seagull Band. Our membership desk will contact you with next steps, rehearsal dates and costume details."}
                 </p>
+
                 <button
-                  onClick={() => setDone(false)}
+                  onClick={() => { setDone(false); setPayment(null); }}
                   className="mt-8 inline-flex items-center gap-2 border border-ivory/40 px-6 py-3 text-sm tracking-widest uppercase text-ivory hover:bg-gold hover:text-crimson hover:border-gold transition"
                 >
                   Register another person
@@ -446,19 +476,46 @@ function Membership() {
 
               {serverError && <p className="md:col-span-2 text-sm text-gold">{serverError}</p>}
 
-              <div className="md:col-span-2 mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="md:col-span-2 mt-4">
+                <div className="eyebrow !text-gold">Pay with</div>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {(["paystack", "flutterwave"] as const).map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setProvider(p)}
+                      aria-pressed={provider === p}
+                      className={`rounded-sm border px-5 py-4 text-left text-sm transition ${
+                        provider === p
+                          ? "border-gold bg-ivory/[0.12] text-ivory"
+                          : "border-ivory/25 text-ivory/70 hover:border-gold/60"
+                      }`}
+                    >
+                      <span className="block tracking-widest uppercase text-xs text-gold">
+                        {p === "paystack" ? "Paystack" : "Flutterwave"}
+                      </span>
+                      <span className="mt-1 block text-ivory/70 text-xs">
+                        {p === "paystack" ? "Card, bank transfer, USSD" : "Card, bank, mobile money"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="md:col-span-2 mt-2 grid gap-3 sm:grid-cols-2">
                 <button
                   type="submit"
                   disabled={saving}
                   className="group inline-flex items-center justify-center gap-3 bg-gold text-crimson px-6 py-4 text-sm tracking-widest uppercase font-medium hover:bg-ivory transition disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {saving ? "Submitting" : "Submit registration"}
+                  {saving ? "Redirecting to checkout" : `Register and pay ${naira(selected.usd * rate)}`}
                 </button>
               </div>
               <p className="md:col-span-2 text-[11px] text-ivory/60">
-                Payment details are shared by our membership desk after your registration is received.
+                You will be redirected to a secure {provider === "paystack" ? "Paystack" : "Flutterwave"} checkout. Seagull Band never sees your card details.
               </p>
+
             </form>
             )}
 
