@@ -3,7 +3,8 @@ import { useState } from "react";
 import { z } from "zod";
 import { BellRing, CheckCircle2, Info, Loader2, Vote } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { joinVoteNotifyList } from "@/lib/engagement.functions";
 import { useSiteSetting, type VoteSettings } from "@/lib/site-content";
 import { img } from "@/assets/images";
 
@@ -37,6 +38,7 @@ const notifySchema = z.object({
 });
 
 function NotifyForm() {
+  const joinNotify = useServerFn(joinVoteNotifyList);
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -72,7 +74,8 @@ function NotifyForm() {
         <div>
           <p className="font-display text-xl text-ivory">You are on the list.</p>
           <p className="mt-1 text-sm text-ivory/70">
-            We will email you the moment official voting opens for Seagull Band.
+            Check your inbox for a confirmation. We will email you the moment official voting opens
+            for Seagull Band.
           </p>
         </div>
       </div>
