@@ -4,6 +4,7 @@ import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 import { Check, Sparkles, Shirt, ChevronDown, Quote, ShieldCheck, Music2, Calendar, Clock, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { MembershipJourney } from "@/components/site/MembershipJourney";
 import {
   registrationSchema,
   genders,
@@ -272,8 +273,11 @@ function Membership() {
         </div>
       </div>
 
+      <MembershipJourney />
+
       {/* Membership options */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+      <section id="memberships" className="mx-auto max-w-7xl px-6 py-20 md:py-28">
+
         <div className="max-w-2xl">
           <div className="eyebrow">Membership options</div>
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Choose your membership.</h2>
