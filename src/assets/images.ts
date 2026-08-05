@@ -16,9 +16,13 @@ import gLineup from "./gallery-lineup.jpg.asset.json";
 import gAward from "./gallery-award.jpg.asset.json";
 import vParade from "./gallery-parade.mp4.asset.json";
 import vStage from "./gallery-stage.mp4.asset.json";
+import news1 from "./news1.jpg.asset.json";
+import news2 from "./news2.jpg.asset.json";
+import news3 from "./news3.jpg.asset.json";
 
 export const img = {
   hero: hero.url,
+
   about: about.url,
   parade: parade.url,
   leader: leader.url,
