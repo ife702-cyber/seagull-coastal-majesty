@@ -365,11 +365,21 @@ function Membership() {
                 <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold text-crimson">
                   <Check className="h-6 w-6" />
                 </div>
-                <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory">Registration received</h3>
+                <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory">
+                  {payment?.status === "paid"
+                    ? "Payment confirmed"
+                    : payment && payment.status !== "unknown"
+                      ? "Payment pending"
+                      : "Registration received"}
+                </h3>
                 <p className="mt-4 text-ivory/80 max-w-lg mx-auto">
-                  Thank you for registering with Seagull Band. Our membership desk will contact you with next
-                  steps, rehearsal dates and costume details.
+                  {payment?.status === "paid"
+                    ? `Thank you. Your ${payment.tier ?? "membership"} payment of ${naira(payment.amountNgn)} has been received. Our membership desk will contact you with rehearsal dates and costume details.`
+                    : payment && payment.status !== "unknown"
+                      ? "We have your registration, but we have not received a confirmed payment yet. If you were charged, it will confirm shortly and our membership desk will follow up."
+                      : "Thank you for registering with Seagull Band. Our membership desk will contact you with next steps, rehearsal dates and costume details."}
                 </p>
+
                 <button
                   onClick={() => setDone(false)}
                   className="mt-8 inline-flex items-center gap-2 border border-ivory/40 px-6 py-3 text-sm tracking-widest uppercase text-ivory hover:bg-gold hover:text-crimson hover:border-gold transition"
