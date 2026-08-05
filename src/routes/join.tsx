@@ -446,19 +446,46 @@ function Membership() {
 
               {serverError && <p className="md:col-span-2 text-sm text-gold">{serverError}</p>}
 
-              <div className="md:col-span-2 mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="md:col-span-2 mt-4">
+                <div className="eyebrow !text-gold">Pay with</div>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {(["paystack", "flutterwave"] as const).map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => setProvider(p)}
+                      aria-pressed={provider === p}
+                      className={`rounded-sm border px-5 py-4 text-left text-sm transition ${
+                        provider === p
+                          ? "border-gold bg-ivory/[0.12] text-ivory"
+                          : "border-ivory/25 text-ivory/70 hover:border-gold/60"
+                      }`}
+                    >
+                      <span className="block tracking-widest uppercase text-xs text-gold">
+                        {p === "paystack" ? "Paystack" : "Flutterwave"}
+                      </span>
+                      <span className="mt-1 block text-ivory/70 text-xs">
+                        {p === "paystack" ? "Card, bank transfer, USSD" : "Card, bank, mobile money"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="md:col-span-2 mt-2 grid gap-3 sm:grid-cols-2">
                 <button
                   type="submit"
                   disabled={saving}
                   className="group inline-flex items-center justify-center gap-3 bg-gold text-crimson px-6 py-4 text-sm tracking-widest uppercase font-medium hover:bg-ivory transition disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {saving ? "Submitting" : "Submit registration"}
+                  {saving ? "Redirecting to checkout" : `Register and pay ${naira(selected.usd * rate)}`}
                 </button>
               </div>
               <p className="md:col-span-2 text-[11px] text-ivory/60">
-                Payment details are shared by our membership desk after your registration is received.
+                You will be redirected to a secure {provider === "paystack" ? "Paystack" : "Flutterwave"} checkout. Seagull Band never sees your card details.
               </p>
+
             </form>
             )}
 
