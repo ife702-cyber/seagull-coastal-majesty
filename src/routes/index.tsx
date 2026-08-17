@@ -350,41 +350,9 @@ function Home() {
       <ThisWeekSection />
 
 
-      {/* ============ WHY SEA GULL / ABOUT ============ */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <div className="grid gap-10 md:grid-cols-12 items-end">
-          <div className="md:col-span-6">
-            <div className="eyebrow">About Seagull</div>
-            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-              For over 20 years, we've led Africa's biggest street party.
-            </h2>
-          </div>
-          <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-            Seagull Band is a founding force of the Calabar Carnival, 500 performers strong, two
-            decades of craft, and a living cultural institution that carries the coastal spirit of
-            Cross River State to millions each year. A founding band, a school for craft, and a
-            global cultural ambassador.
-          </p>
-        </div>
-
-
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {whyPillars.map((p) => (
-            <article
-              key={p.title}
-              className="group relative rounded-sm border border-border bg-card p-8 hover:border-carnival hover:shadow-[0_20px_60px_-30px_rgba(139,30,45,0.35)] transition"
-            >
-              <p.icon className="h-6 w-6 text-carnival" />
-              <h3 className="mt-6 font-display text-2xl text-crimson leading-tight">{p.title}</h3>
-              <div className="mt-4 h-px w-10 bg-gold transition-all duration-500 group-hover:w-20" />
-              <p className="mt-4 text-sm text-foreground/75 leading-relaxed">{p.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* ============ CINEMATIC BREAK ============ */}
-      <section className="relative h-[60vh] min-h-[440px] overflow-hidden">
+      <section className="relative h-[75vh] min-h-[520px] md:h-[60vh] md:min-h-[440px] overflow-hidden">
+
         <img
           src={img.parade}
           alt="Seagull Band on the Calabar parade"
