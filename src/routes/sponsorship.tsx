@@ -4,7 +4,9 @@ import { useState } from "react";
 import { submitSponsorshipInquiry } from "@/lib/sponsorship.functions";
 
 import { PageShell, PageHeader } from "@/components/site/PageShell";
+import { ProposalDialog } from "@/components/site/ProposalDialog";
 import { img } from "@/assets/images";
+
 import {
   Users,
   Globe2,
