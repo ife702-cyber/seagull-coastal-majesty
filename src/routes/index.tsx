@@ -5,11 +5,8 @@ import {
   Users,
   Calendar,
   Sparkles,
-  Award,
-  HeartHandshake,
   Globe2,
   MapPin,
-  Trophy,
   Play,
   Mail,
 } from "lucide-react";
