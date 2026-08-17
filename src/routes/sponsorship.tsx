@@ -374,6 +374,9 @@ function Sponsorship() {
 
         </div>
       </section>
+
+      <ProposalDialog open={proposalsOpen} onOpenChange={setProposalsOpen} />
     </PageShell>
+
   );
 }
