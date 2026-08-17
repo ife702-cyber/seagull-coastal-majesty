@@ -139,43 +139,6 @@ const quickFacts = [
   { value: "20+", label: "Years of Carnival Excellence", icon: Sparkles },
 ];
 
-const pastThemes = [
-  {
-    year: "2026",
-    title: "Rethinking Our Collective Destiny",
-    tone: "current",
-    description:
-      "A forward-looking theme focused on shaping the future of Carnival Calabar through culture, innovation, unity, and sustainable tourism.",
-  },
-  {
-    year: "2025",
-    title: "Traces of Time",
-    tone: "past",
-    description:
-      "Celebrating the 20th Anniversary of Carnival Calabar by honoring two decades of history, cultural excellence, creativity, and growth.",
-  },
-  {
-    year: "2024",
-    title: "Our Shared Prosperity",
-    tone: "past",
-    description:
-      "Emphasizing collective growth, economic development, tourism, and the shared success of the people of Cross River State.",
-  },
-  {
-    year: "2023",
-    title: "Season of Sweetness",
-    tone: "past",
-    description:
-      "Celebrating hope, peace, hospitality, resilience, and the joy of experiencing Carnival Calabar together.",
-  },
-  {
-    year: "2022",
-    title: "Agro-Industrialisation",
-    tone: "past",
-    description:
-      "Highlighting agriculture, industrial development, innovation, youth empowerment, and economic transformation in Cross River State.",
-  },
-];
 
 
 const events = [
