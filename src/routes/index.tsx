@@ -13,7 +13,6 @@ import {
   Play,
   Mail,
 } from "lucide-react";
-import { recentPressNews, formatPressDate, officialChannels } from "@/content/pressNews";
 
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
@@ -143,29 +142,6 @@ const quickFacts = [
   { value: "20+", label: "Years of Carnival Excellence", icon: Sparkles },
 ];
 
-const whyPillars = [
-  {
-    icon: Trophy,
-    title: "Founding Carnival Band",
-    body: "Present at the beginning of Carnival Calabar and central to its rise into Africa's Biggest Street Party.",
-  },
-  {
-    icon: Award,
-    title: "Award-Winning Performances",
-    body: "Repeatedly recognised for creative direction, costume craft, choreography and parade presence.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Community Impact",
-    body: "Year-round programmes in education, artisan livelihoods, and youth mentorship across Cross River State.",
-  },
-  {
-    icon: Globe2,
-    title: "Global Cultural Vision",
-    body: "Delegations, exhibitions and appearances that carry the coastal spirit of Calabar to the world stage.",
-  },
-];
-
 const pastThemes = [
   {
     year: "2026",
@@ -203,7 +179,6 @@ const pastThemes = [
       "Highlighting agriculture, industrial development, innovation, youth empowerment, and economic transformation in Cross River State.",
   },
 ];
-const newsPreview = recentPressNews().slice(0, 3);
 
 
 const events = [
