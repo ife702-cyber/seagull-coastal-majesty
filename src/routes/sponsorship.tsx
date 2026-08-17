@@ -4,7 +4,9 @@ import { useState } from "react";
 import { submitSponsorshipInquiry } from "@/lib/sponsorship.functions";
 
 import { PageShell, PageHeader } from "@/components/site/PageShell";
+import { ProposalDialog } from "@/components/site/ProposalDialog";
 import { img } from "@/assets/images";
+
 import {
   Users,
   Globe2,
@@ -90,6 +92,8 @@ function Cell({ v }: { v: boolean | string }) {
 function Sponsorship() {
   const [form, setForm] = useState({ name: "", company: "", email: "", tier: "Platinum Partner", message: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [proposalsOpen, setProposalsOpen] = useState(false);
+
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submitInquiry = useServerFn(submitSponsorshipInquiry);
@@ -251,8 +255,9 @@ function Sponsorship() {
                   </li>
                 ))}
               </ul>
-              <a
-                href="#inquiry"
+              <button
+                type="button"
+                onClick={() => setProposalsOpen(true)}
                 className={`mt-8 inline-flex w-full items-center justify-center gap-2 px-6 py-4 text-xs uppercase tracking-[0.2em] font-medium transition ${
                   p.featured
                     ? "bg-gold text-crimson hover:bg-ivory"
@@ -260,18 +265,21 @@ function Sponsorship() {
                 }`}
               >
                 Request this package <ArrowRight className="h-4 w-4" />
-              </a>
+              </button>
+
             </article>
           ))}
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <a
-            href="#inquiry"
+          <button
+            type="button"
+            onClick={() => setProposalsOpen(true)}
             className="inline-flex items-center gap-2 bg-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-ivory transition hover:bg-gold hover:text-crimson"
           >
             Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
-          </a>
+          </button>
+
           <a
             href="#inquiry"
             className="inline-flex items-center gap-2 border border-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-crimson hover:text-ivory"
@@ -366,6 +374,9 @@ function Sponsorship() {
 
         </div>
       </section>
+
+      <ProposalDialog open={proposalsOpen} onOpenChange={setProposalsOpen} />
     </PageShell>
+
   );
 }
