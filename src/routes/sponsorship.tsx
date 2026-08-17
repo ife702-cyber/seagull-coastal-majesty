@@ -92,6 +92,8 @@ function Cell({ v }: { v: boolean | string }) {
 function Sponsorship() {
   const [form, setForm] = useState({ name: "", company: "", email: "", tier: "Platinum Partner", message: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [proposalsOpen, setProposalsOpen] = useState(false);
+
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const submitInquiry = useServerFn(submitSponsorshipInquiry);
