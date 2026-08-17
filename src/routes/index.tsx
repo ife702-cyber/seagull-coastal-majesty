@@ -5,15 +5,11 @@ import {
   Users,
   Calendar,
   Sparkles,
-  Award,
-  HeartHandshake,
   Globe2,
   MapPin,
-  Trophy,
   Play,
   Mail,
 } from "lucide-react";
-import { recentPressNews, formatPressDate, officialChannels } from "@/content/pressNews";
 
 import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
@@ -143,29 +139,6 @@ const quickFacts = [
   { value: "20+", label: "Years of Carnival Excellence", icon: Sparkles },
 ];
 
-const whyPillars = [
-  {
-    icon: Trophy,
-    title: "Founding Carnival Band",
-    body: "Present at the beginning of Carnival Calabar and central to its rise into Africa's Biggest Street Party.",
-  },
-  {
-    icon: Award,
-    title: "Award-Winning Performances",
-    body: "Repeatedly recognised for creative direction, costume craft, choreography and parade presence.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Community Impact",
-    body: "Year-round programmes in education, artisan livelihoods, and youth mentorship across Cross River State.",
-  },
-  {
-    icon: Globe2,
-    title: "Global Cultural Vision",
-    body: "Delegations, exhibitions and appearances that carry the coastal spirit of Calabar to the world stage.",
-  },
-];
-
 const pastThemes = [
   {
     year: "2026",
@@ -203,7 +176,6 @@ const pastThemes = [
       "Highlighting agriculture, industrial development, innovation, youth empowerment, and economic transformation in Cross River State.",
   },
 ];
-const newsPreview = recentPressNews().slice(0, 3);
 
 
 const events = [
@@ -350,41 +322,9 @@ function Home() {
       <ThisWeekSection />
 
 
-      {/* ============ WHY SEA GULL / ABOUT ============ */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <div className="grid gap-10 md:grid-cols-12 items-end">
-          <div className="md:col-span-6">
-            <div className="eyebrow">About Seagull</div>
-            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-              For over 20 years, we've led Africa's biggest street party.
-            </h2>
-          </div>
-          <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-            Seagull Band is a founding force of the Calabar Carnival, 500 performers strong, two
-            decades of craft, and a living cultural institution that carries the coastal spirit of
-            Cross River State to millions each year. A founding band, a school for craft, and a
-            global cultural ambassador.
-          </p>
-        </div>
-
-
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {whyPillars.map((p) => (
-            <article
-              key={p.title}
-              className="group relative rounded-sm border border-border bg-card p-8 hover:border-carnival hover:shadow-[0_20px_60px_-30px_rgba(139,30,45,0.35)] transition"
-            >
-              <p.icon className="h-6 w-6 text-carnival" />
-              <h3 className="mt-6 font-display text-2xl text-crimson leading-tight">{p.title}</h3>
-              <div className="mt-4 h-px w-10 bg-gold transition-all duration-500 group-hover:w-20" />
-              <p className="mt-4 text-sm text-foreground/75 leading-relaxed">{p.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* ============ CINEMATIC BREAK ============ */}
-      <section className="relative h-[60vh] min-h-[440px] overflow-hidden">
+      <section className="relative h-[75vh] min-h-[520px] md:h-[60vh] md:min-h-[440px] overflow-hidden">
+
         <img
           src={img.parade}
           alt="Seagull Band on the Calabar parade"
@@ -434,94 +374,6 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ LATEST NEWS ============ */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-32">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <div className="eyebrow">Latest News</div>
-            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-6xl text-crimson leading-[1.08] md:leading-[1.05] text-balance max-w-3xl">
-              Seagull Band in the press.
-            </h2>
-            <p className="mt-5 max-w-2xl text-[0.95rem] sm:text-base text-foreground/75 leading-[1.75]">
-              Recent, verified coverage of the band and Carnival Calabar from credible newsrooms.
-              Every headline links to the original article.
-            </p>
-          </div>
-          <Link
-            to="/news"
-            className="shrink-0 text-sm font-medium text-carnival hover:text-crimson inline-flex items-center gap-2"
-          >
-            All news &amp; archive <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        {newsPreview.length === 0 ? (
-          <div className="mt-12 rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] px-6 py-12 text-left sm:px-10 sm:py-16 sm:text-center">
-            <p className="font-display text-2xl md:text-3xl text-crimson text-balance">
-              Latest verified Seagull Band news coming soon
-            </p>
-            <p className="mt-4 text-sm leading-[1.75] text-foreground/70">
-              Until the next verified article is published, follow the band's official channels for
-              the most recent updates.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              {officialChannels.map((c) => (
-                <a
-                  key={c.name}
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-crimson px-7 py-3 text-xs uppercase tracking-[0.2em] text-crimson transition hover:bg-crimson hover:text-ivory"
-                >
-                  {c.name} <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="mt-10 grid gap-6 sm:gap-8 md:mt-14 md:grid-cols-3">
-            {newsPreview.map((n) => (
-              <article
-                key={n.url}
-                className="group flex flex-col overflow-hidden rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] transition duration-500 hover:-translate-y-1 hover:border-carnival/50"
-              >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-black/5 sm:aspect-[3/2]">
-                  <img
-                    src={n.image}
-                    alt={n.headline}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <Calendar className="h-3 w-3 shrink-0" />
-                    {formatPressDate(n.date)}
-                    <span className="text-foreground/75">· {n.source}</span>
-                  </div>
-                  <h3 className="mt-4 font-display text-[1.5rem] sm:text-2xl leading-snug text-crimson transition group-hover:text-carnival text-balance">
-                    {n.headline}
-                  </h3>
-                  <p className="mt-4 text-[0.95rem] leading-[1.75] text-foreground/80">
-                    {n.summary}
-                  </p>
-                  <a
-                    href={n.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-7 inline-flex items-center gap-2 self-start border-b border-carnival/40 pb-1 text-xs uppercase tracking-[0.2em] text-carnival transition hover:border-carnival focus:outline-none focus-visible:ring-2 focus-visible:ring-carnival/50"
-                  >
-                    Read more <ArrowRight className="h-3.5 w-3.5" />
-                    <span className="sr-only">
-                      {n.headline}, opens on {n.source} in a new tab
-                    </span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
 
       {/* ============ FEATURED, ROTATING ============ */}
       <FeaturedRotator />
@@ -627,10 +479,11 @@ function Home() {
               src={img.leader}
               alt="Senator Florence Ita-Giwa, leader of Seagull Band"
               loading="lazy"
-              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[center_20%] rounded-sm"
+              className="relative w-full mx-auto aspect-[4/5] sm:aspect-[3/5] sm:max-w-md object-cover object-[center_20%] rounded-sm"
               style={{ boxShadow: "var(--shadow-elegant)" }}
             />
           </div>
+
           <div className="md:col-span-7">
             <div className="eyebrow">Leadership</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
@@ -693,51 +546,54 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ BEYOND DECEMBER PREVIEW ============ */}
+      {/* ============ CONTACT MINI ============ */}
       <section className="relative overflow-hidden bg-crimson text-ivory">
         <img
           src={img.stage}
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-crimson via-crimson/95 to-crimson/60" />
-        <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:grid-cols-12 items-center">
-          <div className="md:col-span-7">
-            <div className="eyebrow !text-gold">Beyond December</div>
-            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-6xl text-ivory leading-[1.08] md:leading-[1.05] text-balance">
-              Carnival is one month. Culture is everyday.
+        <div className="absolute inset-0 bg-gradient-to-r from-crimson via-crimson/95 to-crimson/70" />
+        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid gap-10 md:grid-cols-12 items-center">
+          <div className="md:col-span-6">
+            <div className="eyebrow !text-gold">Contact Us</div>
+            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-5xl text-ivory leading-[1.08] text-balance">
+              Let's talk carnival.
             </h2>
-            <p className="mt-6 max-w-xl text-ivory/85 leading-relaxed">
-              A cultural academy, an artisan studio, community outreach, and a diplomatic mission
-              that carries the coastal story of Cross River State to the world stage.
+            <p className="mt-5 max-w-xl text-ivory/85 leading-relaxed">
+              Enquiries about joining the band, sponsorship, media or bookings? Our team is happy
+              to hear from you.
             </p>
             <Link
-              to="/beyond-december"
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition"
+              to="/contact"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition"
             >
-              Explore the programmes <ArrowRight className="h-4 w-4" />
+              Get in touch <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="md:col-span-5">
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { k: "500+", v: "Artisans & performers" },
-                { k: "90+", v: "Academy students" },
-                { k: "2M+", v: "Parade audience" },
-                { k: "20 yrs", v: "Of cultural legacy" },
-              ].map((s) => (
-                <div key={s.v} className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
-                  <div className="font-display text-4xl text-gold">{s.k}</div>
-                  <div className="mt-2 text-[11px] tracking-[0.28em] uppercase text-ivory/75">
-                    {s.v}
-                  </div>
-                </div>
-              ))}
+          <div className="md:col-span-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
+              <Mail className="h-5 w-5 text-gold" />
+              <div className="mt-4 text-[11px] tracking-[0.28em] uppercase text-ivory/75">Email</div>
+              <a
+                href="mailto:info@seagullband.org"
+                className="mt-2 block break-words text-ivory hover:text-gold transition"
+              >
+                info@seagullband.org
+              </a>
+            </div>
+            <div className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
+              <MapPin className="h-5 w-5 text-gold" />
+              <div className="mt-4 text-[11px] tracking-[0.28em] uppercase text-ivory/75">Visit</div>
+              <p className="mt-2 text-ivory/90 leading-relaxed">
+                Big Qua Shopping Mall, Calabar, Cross River State, Nigeria
+              </p>
             </div>
           </div>
         </div>
       </section>
+
 
       {/* ============ SPONSORS CAROUSEL ============ */}
       <section className="border-y border-border/60 bg-ivory">
