@@ -255,8 +255,9 @@ function Sponsorship() {
                   </li>
                 ))}
               </ul>
-              <a
-                href="#inquiry"
+              <button
+                type="button"
+                onClick={() => setProposalsOpen(true)}
                 className={`mt-8 inline-flex w-full items-center justify-center gap-2 px-6 py-4 text-xs uppercase tracking-[0.2em] font-medium transition ${
                   p.featured
                     ? "bg-gold text-crimson hover:bg-ivory"
@@ -264,7 +265,8 @@ function Sponsorship() {
                 }`}
               >
                 Request this package <ArrowRight className="h-4 w-4" />
-              </a>
+              </button>
+
             </article>
           ))}
         </div>
