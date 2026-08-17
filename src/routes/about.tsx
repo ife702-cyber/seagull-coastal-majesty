@@ -138,7 +138,7 @@ function About() {
                   >
                     {t.year}
                   </div>
-                  <div className={`mt-4 h-px w-12 ${featured ? "bg-gold" : "bg-carnival`} />
+                  <div className={`mt-4 h-px w-12 ${featured ? "bg-gold" : "bg-carnival"}`} />
                   <h3
                     className={`mt-4 font-display text-xl leading-snug ${
                       featured ? "text-ivory" : "text-foreground"
