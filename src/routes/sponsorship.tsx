@@ -272,12 +272,14 @@ function Sponsorship() {
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <a
-            href="#inquiry"
+          <button
+            type="button"
+            onClick={() => setProposalsOpen(true)}
             className="inline-flex items-center gap-2 bg-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-ivory transition hover:bg-gold hover:text-crimson"
           >
             Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
-          </a>
+          </button>
+
           <a
             href="#inquiry"
             className="inline-flex items-center gap-2 border border-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-crimson transition hover:bg-crimson hover:text-ivory"
