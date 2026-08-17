@@ -627,10 +627,11 @@ function Home() {
               src={img.leader}
               alt="Senator Florence Ita-Giwa, leader of Seagull Band"
               loading="lazy"
-              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[center_20%] rounded-sm"
+              className="relative w-full mx-auto aspect-[4/5] sm:aspect-[3/5] sm:max-w-md object-cover object-[center_20%] rounded-sm"
               style={{ boxShadow: "var(--shadow-elegant)" }}
             />
           </div>
+
           <div className="md:col-span-7">
             <div className="eyebrow">Leadership</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
