@@ -69,6 +69,96 @@ function About() {
           </div>
         </div>
       </section>
+
+      {/* ============ PAST THEMES ============ */}
+      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+        <div className="max-w-3xl">
+          <div className="eyebrow">Past Themes</div>
+          <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+            A new story, told every year.
+          </h2>
+        </div>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              year: "2026",
+              title: "Rethinking Our Collective Destiny",
+              tone: "current",
+              description:
+                "A forward-looking theme focused on shaping the future of Carnival Calabar through culture, innovation, unity, and sustainable tourism.",
+            },
+            {
+              year: "2025",
+              title: "Traces of Time",
+              tone: "past",
+              description:
+                "Celebrating the 20th Anniversary of Carnival Calabar by honoring two decades of history, cultural excellence, creativity, and growth.",
+            },
+            {
+              year: "2024",
+              title: "Our Shared Prosperity",
+              tone: "past",
+              description:
+                "Emphasizing collective growth, economic development, tourism, and the shared success of the people of Cross River State.",
+            },
+            {
+              year: "2023",
+              title: "Season of Sweetness",
+              tone: "past",
+              description:
+                "Celebrating hope, peace, hospitality, resilience, and the joy of experiencing Carnival Calabar together.",
+            },
+            {
+              year: "2022",
+              title: "Agro-Industrialisation",
+              tone: "past",
+              description:
+                "Highlighting agriculture, industrial development, innovation, youth empowerment, and economic transformation in Cross River State.",
+            },
+          ].map((t) => {
+            const featured = t.tone === "current";
+            return (
+              <article
+                key={t.year}
+                className={`relative rounded-sm border p-8 md:p-10 min-h-[260px] flex flex-col justify-between transition ${
+                  featured
+                    ? "bg-crimson text-ivory border-crimson"
+                    : "bg-ivory text-foreground border-border/70 hover:border-gold"
+                }`}
+              >
+                <div className={`eyebrow ${featured ? "!text-gold" : ""}`}>
+                  {featured ? "Current" : "Past"}
+                </div>
+                <div>
+                  <div
+                    className={`font-display text-6xl leading-none ${
+                      featured ? "text-ivory" : "text-crimson"
+                    }`}
+                  >
+                    {t.year}
+                  </div>
+                  <div className={`mt-4 h-px w-12 ${featured ? "bg-gold" : "bg-carnival`} />
+                  <h3
+                    className={`mt-4 font-display text-xl leading-snug ${
+                      featured ? "text-ivory" : "text-foreground"
+                    }`}
+                  >
+                    {t.title}
+                  </h3>
+                  <p
+                    className={`mt-4 text-sm leading-relaxed ${
+                      featured ? "text-ivory/80" : "text-foreground/70"
+                    }`}
+                  >
+                    {t.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
     </PageShell>
   );
 }
