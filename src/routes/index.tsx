@@ -693,51 +693,54 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ BEYOND DECEMBER PREVIEW ============ */}
+      {/* ============ CONTACT MINI ============ */}
       <section className="relative overflow-hidden bg-crimson text-ivory">
         <img
           src={img.stage}
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-crimson via-crimson/95 to-crimson/60" />
-        <div className="relative mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:grid-cols-12 items-center">
-          <div className="md:col-span-7">
-            <div className="eyebrow !text-gold">Beyond December</div>
-            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-6xl text-ivory leading-[1.08] md:leading-[1.05] text-balance">
-              Carnival is one month. Culture is everyday.
+        <div className="absolute inset-0 bg-gradient-to-r from-crimson via-crimson/95 to-crimson/70" />
+        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid gap-10 md:grid-cols-12 items-center">
+          <div className="md:col-span-6">
+            <div className="eyebrow !text-gold">Contact Us</div>
+            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-5xl text-ivory leading-[1.08] text-balance">
+              Let's talk carnival.
             </h2>
-            <p className="mt-6 max-w-xl text-ivory/85 leading-relaxed">
-              A cultural academy, an artisan studio, community outreach, and a diplomatic mission
-              that carries the coastal story of Cross River State to the world stage.
+            <p className="mt-5 max-w-xl text-ivory/85 leading-relaxed">
+              Enquiries about joining the band, sponsorship, media or bookings? Our team is happy
+              to hear from you.
             </p>
             <Link
-              to="/beyond-december"
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition"
+              to="/contact"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition"
             >
-              Explore the programmes <ArrowRight className="h-4 w-4" />
+              Get in touch <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="md:col-span-5">
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { k: "500+", v: "Artisans & performers" },
-                { k: "90+", v: "Academy students" },
-                { k: "2M+", v: "Parade audience" },
-                { k: "20 yrs", v: "Of cultural legacy" },
-              ].map((s) => (
-                <div key={s.v} className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
-                  <div className="font-display text-4xl text-gold">{s.k}</div>
-                  <div className="mt-2 text-[11px] tracking-[0.28em] uppercase text-ivory/75">
-                    {s.v}
-                  </div>
-                </div>
-              ))}
+          <div className="md:col-span-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
+              <Mail className="h-5 w-5 text-gold" />
+              <div className="mt-4 text-[11px] tracking-[0.28em] uppercase text-ivory/75">Email</div>
+              <a
+                href="mailto:info@seagullband.org"
+                className="mt-2 block break-words text-ivory hover:text-gold transition"
+              >
+                info@seagullband.org
+              </a>
+            </div>
+            <div className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
+              <MapPin className="h-5 w-5 text-gold" />
+              <div className="mt-4 text-[11px] tracking-[0.28em] uppercase text-ivory/75">Visit</div>
+              <p className="mt-2 text-ivory/90 leading-relaxed">
+                Big Qua Shopping Mall, Calabar, Cross River State, Nigeria
+              </p>
             </div>
           </div>
         </div>
       </section>
+
 
       {/* ============ SPONSORS CAROUSEL ============ */}
       <section className="border-y border-border/60 bg-ivory">
