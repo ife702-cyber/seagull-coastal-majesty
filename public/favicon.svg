@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Seagull Band">
-  <rect width="64" height="64" rx="14" fill="#FAF8F5"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 27 C 18 15, 27 15, 32 25 C 37 15, 46 15, 54 27" stroke="#8B1E2D" stroke-width="5"/>
-    <path d="M12 44 C 20 38, 27 49, 32 44 C 37 39, 44 49, 52 43" stroke="#B08542" stroke-width="4"/>
-  </g>
-</svg>
