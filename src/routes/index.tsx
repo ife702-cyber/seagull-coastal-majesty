@@ -433,7 +433,7 @@ function Home() {
 
       {/* ============ GALLERY PREVIEW ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 text-center">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 py-20 md:py-32 text-center">
           <div className="eyebrow">Gallery</div>
           <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
             Moments from the parade.
