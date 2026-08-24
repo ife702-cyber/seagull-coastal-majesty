@@ -21,7 +21,6 @@ import {
   ThisWeekSection,
   FeaturedRotator,
   SpotlightsSection,
-  SeagullExperience,
 } from "@/components/site/LivingSections";
 
 export const Route = createFileRoute("/")({
