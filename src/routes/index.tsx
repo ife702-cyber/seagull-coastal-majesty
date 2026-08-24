@@ -442,24 +442,29 @@ function Home() {
             A curated visual archive of costumes, processions, and the people who bring the Seagull story to life each December.
           </p>
 
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          <div className="mt-10 md:mt-12 grid grid-cols-2 gap-2.5 sm:gap-4 lg:gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { src: img.gxRoyal, alt: "Seagull Band costume in the Calabar Carnival parade" },
               { src: img.gxGala, alt: "Seagull Band performers on the carnival route" },
               { src: img.gxLine, alt: "Seagull Band troupe lined up in costume" },
               { src: img.gxGold, alt: "Seagull Band performer in gold carnival costume" },
             ].map((g) => (
-              <div key={g.src} className="group overflow-hidden rounded-2xl aspect-[3/4]">
+              <div
+                key={g.src}
+                className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-foreground/5 aspect-[4/5] sm:aspect-[3/4]"
+              >
                 <img
                   src={g.src}
                   alt={g.alt}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]"
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]"
                 />
               </div>
             ))}
           </div>
+
 
           <Link
             to="/gallery"
