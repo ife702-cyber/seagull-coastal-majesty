@@ -447,7 +447,7 @@ function Home() {
               { src: img.gxRoyal, alt: "Seagull Band costume in the Calabar Carnival parade" },
               { src: img.gxGala, alt: "Seagull Band performers on the carnival route" },
               { src: img.gxLine, alt: "Seagull Band troupe lined up in costume" },
-              { src: img.gxStage, alt: "Seagull Band performance on the carnival stage" },
+              { src: img.gxGold, alt: "Seagull Band performer in gold carnival costume" },
             ].map((g) => (
               <div key={g.src} className="group overflow-hidden rounded-2xl aspect-[3/4]">
                 <img
