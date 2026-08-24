@@ -432,10 +432,6 @@ function Home() {
       {/* ============ SPOTLIGHTS ============ */}
       <SpotlightsSection />
 
-      {/* ============ THE SEAGULL EXPERIENCE ============ */}
-      <SeagullExperience />
-
-
       {/* ============ GALLERY PREVIEW ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 text-center">
@@ -446,6 +442,26 @@ function Home() {
           <p className="mt-6 max-w-2xl mx-auto text-foreground/70 leading-relaxed">
             A curated visual archive of costumes, processions, and the people who bring the Seagull story to life each December.
           </p>
+
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            {[
+              { src: img.gxRoyal, alt: "Seagull Band costume in the Calabar Carnival parade" },
+              { src: img.gxGala, alt: "Seagull Band performers on the carnival route" },
+              { src: img.gxLine, alt: "Seagull Band troupe lined up in costume" },
+              { src: img.gxStage, alt: "Seagull Band performance on the carnival stage" },
+            ].map((g) => (
+              <div key={g.src} className="group overflow-hidden rounded-2xl aspect-[3/4]">
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]"
+                />
+              </div>
+            ))}
+          </div>
+
           <Link
             to="/gallery"
             className="mt-10 inline-flex items-center gap-3 rounded-full bg-crimson px-9 py-4 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition"
@@ -455,6 +471,7 @@ function Home() {
           </Link>
         </div>
       </section>
+
 
       {/* ============ CONTACT MINI ============ */}
       <section className="relative overflow-hidden bg-crimson text-ivory">
