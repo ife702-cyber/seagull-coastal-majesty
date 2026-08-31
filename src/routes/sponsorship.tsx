@@ -277,7 +277,7 @@ function Sponsorship() {
             onClick={() => setProposalsOpen(true)}
             className="inline-flex items-center gap-2 bg-crimson px-8 py-4 text-sm tracking-widest uppercase font-medium text-ivory transition hover:bg-gold hover:text-crimson"
           >
-            Request a Sponsorship Proposal <ArrowRight className="h-4 w-4" />
+            View Sponsorship Proposal <ArrowRight className="h-4 w-4" />
           </button>
 
           <a
