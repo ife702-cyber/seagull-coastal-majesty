@@ -27,7 +27,7 @@ export function ProposalDialog({
             Sponsorship Proposal
           </DialogTitle>
           <DialogDescription className="mt-2 text-sm sm:text-base text-muted-foreground">
-            International Partnership & Financial Sponsorship Proposal for the 2026/2027 carnival cycle.
+            Partnership and sponsorship overview for the 2026/2027 carnival cycle.
           </DialogDescription>
         </DialogHeader>
 
@@ -42,7 +42,7 @@ export function ProposalDialog({
                 International Partnership & Financial Sponsorship Proposal
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Executive summary, audience data, partnership tiers, activation opportunities and next steps for international sponsors.
+                Audience data, partnership tiers, activations and next steps.
               </p>
             </div>
           </div>
