@@ -39,7 +39,7 @@ export function ProposalDialog({
             <div className="min-w-0">
               <div className="eyebrow">2026/2027 Cycle</div>
               <h3 className="mt-2 font-display text-xl sm:text-2xl leading-snug text-foreground">
-                International Partnership & Financial Sponsorship Proposal
+                Partnership & Financial Sponsorship Proposal
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Audience data, partnership tiers, activations and next steps.
