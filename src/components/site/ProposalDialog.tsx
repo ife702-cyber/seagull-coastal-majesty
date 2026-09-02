@@ -2,14 +2,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { FileText, ExternalLink, Download } from "lucide-react";
 import proposal from "@/assets/sponsorship-proposal.pdf.asset.json";
 
-function absolute(url: string) {
-  if (typeof window === "undefined") return url;
-  return window.location.origin + url;
-}
-
-function viewerUrl(url: string) {
-  return `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(absolute(url))}`;
-}
 
 export function ProposalDialog({
   open,
@@ -48,7 +40,7 @@ export function ProposalDialog({
           </div>
           <div className="mt-5 flex flex-col sm:flex-row gap-3">
             <a
-              href={viewerUrl(proposal.url)}
+              href={proposal.url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex flex-1 items-center justify-center gap-2 bg-crimson px-6 py-3 text-xs uppercase tracking-[0.2em] font-medium text-ivory transition hover:bg-gold hover:text-crimson"
