@@ -1,10 +1,11 @@
 import { Instagram, Facebook, ArrowUpRight } from "lucide-react";
 import { socialLinks } from "@/lib/social";
+import { TikTokIcon } from "./TikTokIcon";
 
 /**
  * Premium "Connect With Us" section featuring the band's official
- * Instagram and Facebook accounts. No embedded feed: Meta requires a
- * business account plus Graph API credentials for live posts.
+ * Instagram, Facebook and TikTok accounts. No embedded feed: Meta and
+ * TikTok require business credentials for live posts.
  */
 export function SocialConnect({ className = "" }: { className?: string }) {
   const cards = [
@@ -20,7 +21,14 @@ export function SocialConnect({ className = "" }: { className?: string }) {
       cta: "Follow Us on Facebook",
       blurb: "Announcements, full albums and community updates.",
     },
+    {
+      ...socialLinks.tiktok,
+      icon: TikTokIcon,
+      cta: "Follow Us on TikTok",
+      blurb: "Short-form video from the road, the studio and backstage.",
+    },
   ];
+
 
   return (
     <section className={`border-y border-border/60 bg-[color:var(--ivory-deep)] ${className}`}>
