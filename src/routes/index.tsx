@@ -15,6 +15,7 @@ import { img } from "@/assets/images";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
+import { SocialConnect } from "@/components/site/SocialConnect";
 import { CountUp, useInView } from "@/components/site/CountUp";
 import { CarnivalCountdown } from "@/components/site/Countdown";
 import {
@@ -525,6 +526,9 @@ function Home() {
         </div>
       </section>
 
+
+      {/* ============ SOCIAL ============ */}
+      <SocialConnect />
 
       {/* ============ SPONSORS CAROUSEL ============ */}
       <section className="border-y border-border/60 bg-ivory">

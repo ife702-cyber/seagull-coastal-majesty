@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Youtube } from "lucide-react";
+import { Instagram, Facebook } from "lucide-react";
+import { socialLinks } from "@/lib/social";
 import { SeagullLogo } from "./Logo";
 
 export function Footer() {
@@ -16,9 +17,8 @@ export function Footer() {
             Seagull Band: a proud pillar of Carnival Calabar, Africa's Biggest Street Party.
           </p>
           <div className="mt-6 flex gap-3">
-            <a href="#" aria-label="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Instagram className="h-4 w-4" /></a>
-            <a href="#" aria-label="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Facebook className="h-4 w-4" /></a>
-            <a href="#" aria-label="YouTube" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Youtube className="h-4 w-4" /></a>
+            <a href={socialLinks.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Sea Gull Band on Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Instagram className="h-4 w-4" /></a>
+            <a href={socialLinks.facebook.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Sea Gull Band on Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Facebook className="h-4 w-4" /></a>
           </div>
         </div>
         <div className="md:col-span-2">
