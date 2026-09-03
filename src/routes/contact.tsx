@@ -4,7 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { submitContactMessage } from "@/lib/engagement.functions";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
-import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Youtube, Newspaper, Handshake, HelpCircle } from "lucide-react";
+import { socialLinks } from "@/lib/social";
+import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Newspaper, Handshake, HelpCircle } from "lucide-react";
 import { img } from "@/assets/images";
 
 export const Route = createFileRoute("/contact")({
@@ -121,12 +122,11 @@ function Contact() {
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               {[
-                { icon: Instagram, href: "#", label: "Instagram" },
-                { icon: Facebook, href: "#", label: "Facebook" },
-                { icon: Youtube, href: "#", label: "YouTube" },
+                { icon: Instagram, href: socialLinks.instagram.url, label: "Instagram" },
+                { icon: Facebook, href: socialLinks.facebook.url, label: "Facebook" },
                 { icon: MessageCircle, href: "https://wa.me/2348030000000", label: "WhatsApp" },
               ].map((s) => (
-                <a key={s.label} href={s.href} aria-label={s.label} className="grid h-11 w-11 place-items-center rounded-full border border-border text-foreground hover:bg-crimson hover:text-ivory hover:border-crimson transition">
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-11 w-11 place-items-center rounded-full border border-border text-foreground hover:bg-crimson hover:text-ivory hover:border-crimson transition">
                   <s.icon className="h-4 w-4" />
                 </a>
               ))}
