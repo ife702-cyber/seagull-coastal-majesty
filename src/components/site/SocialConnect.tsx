@@ -45,7 +45,7 @@ export function SocialConnect({ className = "" }: { className?: string }) {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {cards.map((s) => (
             <a
               key={s.label}
