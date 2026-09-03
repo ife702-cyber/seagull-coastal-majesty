@@ -10,4 +10,9 @@ export const socialLinks = {
     handle: "Sea Gull Band",
     url: "https://www.facebook.com/share/1EvgH3FstK/?mibextid=wwXIfr",
   },
+  tiktok: {
+    label: "TikTok",
+    handle: "@seagullband.calab",
+    url: "https://www.tiktok.com/@seagullband.calab",
+  },
 } as const;

@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook } from "lucide-react";
 import { socialLinks } from "@/lib/social";
 import { SeagullLogo } from "./Logo";
+import { TikTokIcon } from "./TikTokIcon";
+
 
 export function Footer() {
   return (
@@ -19,6 +21,8 @@ export function Footer() {
           <div className="mt-6 flex gap-3">
             <a href={socialLinks.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Sea Gull Band on Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Instagram className="h-4 w-4" /></a>
             <a href={socialLinks.facebook.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Sea Gull Band on Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><Facebook className="h-4 w-4" /></a>
+            <a href={socialLinks.tiktok.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Sea Gull Band on TikTok" className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 hover:bg-gold hover:text-crimson transition"><TikTokIcon className="h-4 w-4" /></a>
+
           </div>
         </div>
         <div className="md:col-span-2">

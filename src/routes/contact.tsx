@@ -7,6 +7,8 @@ import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { socialLinks } from "@/lib/social";
 import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Newspaper, Handshake, HelpCircle } from "lucide-react";
 import { img } from "@/assets/images";
+import { TikTokIcon } from "@/components/site/TikTokIcon";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -124,6 +126,8 @@ function Contact() {
               {[
                 { icon: Instagram, href: socialLinks.instagram.url, label: "Instagram" },
                 { icon: Facebook, href: socialLinks.facebook.url, label: "Facebook" },
+                { icon: TikTokIcon, href: socialLinks.tiktok.url, label: "TikTok" },
+
                 { icon: MessageCircle, href: "https://wa.me/2348030000000", label: "WhatsApp" },
               ].map((s) => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid h-11 w-11 place-items-center rounded-full border border-border text-foreground hover:bg-crimson hover:text-ivory hover:border-crimson transition">
