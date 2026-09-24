@@ -20,7 +20,6 @@ import { CountUp, useInView } from "@/components/site/CountUp";
 import { CarnivalCountdown } from "@/components/site/Countdown";
 import {
   ThisWeekSection,
-  FeaturedRotator,
   SpotlightsSection,
 } from "@/components/site/LivingSections";
 
@@ -100,7 +99,7 @@ export const Route = createFileRoute("/")({
 });
 
 // ---- HERO looping media (cinematic crossfade slideshow acts as background video) ----
-const heroFrames = [img.hero, img.parade, img.g1, img.g3, img.g4, img.about];
+const heroFrames = [img.parade, img.g4];
 
 function HeroMedia() {
   const [i, setI] = useState(0);
@@ -338,8 +337,6 @@ function Home() {
       </section>
 
 
-      {/* ============ FEATURED, ROTATING ============ */}
-      <FeaturedRotator />
 
 
       {/* ============ UPCOMING EVENTS ============ */}
@@ -383,18 +380,7 @@ function Home() {
       {/* ============ LEADERSHIP ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:gap-16 md:grid-cols-12 items-center">
-          <div className="md:col-span-5 relative">
-            <div className="absolute -inset-6 bg-gradient-to-br from-gold/25 via-transparent to-carnival/15 blur-2xl" />
-            <img
-              src={img.leader}
-              alt="Senator Florence Ita-Giwa, leader of Seagull Band"
-              loading="lazy"
-              className="relative w-full mx-auto aspect-[4/5] sm:aspect-[3/5] sm:max-w-md object-cover object-[center_20%] rounded-sm"
-              style={{ boxShadow: "var(--shadow-elegant)" }}
-            />
-          </div>
-
-          <div className="md:col-span-7">
+          <div className="md:col-span-8">
             <div className="eyebrow">Leadership</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
               Senator <em className="not-italic text-carnival">Florence Ita-Giwa.</em>
@@ -443,28 +429,6 @@ function Home() {
             A curated visual archive of costumes, processions, and the people who bring the Seagull story to life each December.
           </p>
 
-          <div className="mt-10 md:mt-12 grid grid-cols-2 gap-2.5 sm:gap-4 lg:gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { src: img.gxRoyal, alt: "Seagull Band costume in the Calabar Carnival parade" },
-              { src: img.gxGala, alt: "Seagull Band performers on the carnival route" },
-              { src: img.gxLine, alt: "Seagull Band troupe lined up in costume" },
-              { src: img.gxGold, alt: "Seagull Band performer in gold carnival costume" },
-            ].map((g) => (
-              <div
-                key={g.src}
-                className="group relative overflow-hidden rounded-xl sm:rounded-2xl bg-foreground/5 aspect-[4/5] sm:aspect-[3/4]"
-              >
-                <img
-                  src={g.src}
-                  alt={g.alt}
-                  loading="lazy"
-                  decoding="async"
-                  sizes="(min-width: 1024px) 25vw, 50vw"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]"
-                />
-              </div>
-            ))}
-          </div>
 
 
           <Link
@@ -480,12 +444,6 @@ function Home() {
 
       {/* ============ CONTACT MINI ============ */}
       <section className="relative overflow-hidden bg-crimson text-ivory">
-        <img
-          src={img.stage}
-          alt=""
-          aria-hidden
-          className="absolute inset-0 h-full w-full object-cover opacity-20"
-        />
         <div className="absolute inset-0 bg-gradient-to-r from-crimson via-crimson/95 to-crimson/70" />
         <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid gap-10 md:grid-cols-12 items-center">
           <div className="md:col-span-6">
