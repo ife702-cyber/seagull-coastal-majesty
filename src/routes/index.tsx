@@ -98,28 +98,17 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// ---- HERO looping media (cinematic crossfade slideshow acts as background video) ----
-const heroFrames = [img.parade, img.g4];
-
+// ---- HERO still image ----
 function HeroMedia() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setI((n) => (n + 1) % heroFrames.length), 4200);
-    return () => clearInterval(t);
-  }, []);
   return (
     <div className="absolute inset-0 overflow-hidden bg-black">
-      {heroFrames.map((src, idx) => (
-        <img
-          key={src}
-          src={src}
-          alt=""
-          aria-hidden
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1800ms] ease-in-out ${
-            i === idx ? "opacity-100 ken-burns" : "opacity-0"
-          }`}
-        />
-      ))}
+      <img
+        src={img.parade}
+        alt=""
+        aria-hidden
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
     </div>
   );
 }
