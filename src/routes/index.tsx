@@ -248,10 +248,10 @@ function Home() {
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/about"
+                to="/vote"
                 className="group inline-flex items-center justify-center gap-3 rounded-full border border-ivory/50 px-9 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-ivory/10"
               >
-                Explore Our Story
+                Vote for Seagull
               </Link>
             </div>
           </div>
