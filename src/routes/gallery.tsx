@@ -1,9 +1,11 @@
+// ============= Full file contents =============
+
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { X, Play } from "lucide-react";
 import { img } from "@/assets/images";
-const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe, gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume, gxGala, gxJoy, gxHarvest, gxLine, gxStage, gxMasks, gxGold, parade2026One, parade2026Two, parade2026Three, parade2026Four, parade2026Five, parade2026Six, parade2026Seven, parade2026Eight, parade2026Nine } = img;
+const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe, gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume, gxGala, gxJoy, gxHarvest, gxLine, gxStage, gxMasks, gxGold, parade2026One, parade2026Two, parade2026Three, parade2026Four, parade2026Five, parade2026Six, parade2026Seven, parade2026Eight, parade2026Nine, carnival2023One, carnival2023Two, carnival2023Three, carnival2023Four, carnival2023Five, carnival2023Six, carnival2023Seven } = img;
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -31,42 +33,86 @@ type Item = {
   span: string;
 };
 
-const items: Item[] = [
-  { type: "image", src: parade2026Three, alt: "Seagull Band procession in crimson and gold carnival costumes", caption: "Crimson, gold and ceremony on the Carnival Calabar parade route.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
-  { type: "image", src: parade2026Two, alt: "Three Seagull Band participants walking in red carnival costumes", caption: "A procession portrait in Seagull Band's signature crimson and gold.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
-  { type: "image", src: parade2026Eight, alt: "Women performing in orange blue and red carnival costumes", caption: "Colour, rhythm and movement come together on the parade route.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
-  { type: "image", src: parade2026One, alt: "Seagull Band performers dancing in crimson costumes", caption: "A lively exchange between performers during the procession.", credit: "Photo: Seagull Band Archives", span: "" },
-  { type: "image", src: parade2026Nine, alt: "Wide view of Seagull Band performers leading a carnival float", caption: "The band advances before its ceremonial float and the gathered crowd.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
-  { type: "image", src: parade2026Four, alt: "Seagull Band performers greeting each other during the parade", caption: "A warm greeting at the heart of the procession.", credit: "Photo: Seagull Band Archives", span: "" },
-  { type: "image", src: parade2026Five, alt: "Five Seagull Band performers gathered in red and gold costumes", caption: "Band members gather in full regalia beside the float.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
-  { type: "image", src: parade2026Six, alt: "Female Seagull Band performer dancing with arms extended", caption: "A joyful dance framed by crimson feathers and gold.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
-  { type: "image", src: parade2026Seven, alt: "Seagull Band performer dancing in a layered crimson costume", caption: "Movement and pageantry in a richly layered carnival costume.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
-  { type: "image", src: hero, alt: "Performers at sunset", caption: "Coastal Majesty opening procession at golden hour.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-  { type: "video", src: vParade, poster: gFloat, alt: "Seagull Band parade float in motion", caption: "The illuminated Seagull float rolls down the parade route on carnival night.", credit: "Video: Seagull Band Media Team, 2025", span: "row-span-2 col-span-2" },
-  { type: "image", src: gFloat, alt: "Illuminated Seagull float on parade night", caption: "The signature Seagull float, 'Indelible Imprints', lit against the Calabar night.", credit: "Photo: Seagull Band Media Team, 2025", span: "" },
-  { type: "image", src: g1, alt: "Dancer mid-performance", caption: "A lead dancer captured mid-step during the Coastal Majesty presentation.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-  { type: "image", src: g2, alt: "Costume detail", caption: "Beadwork and feather detail from the Coastal Majesty costume line.", credit: "Photo: Seagull Band Design Studio, 2025", span: "" },
-  { type: "image", src: gLineup, alt: "Seagull Band leadership and guests on stage", caption: "Senator Florence Ita-Giwa with dignitaries at the Carnival Calabar gala.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "col-span-2" },
-  { type: "image", src: about, alt: "Portrait in headdress", caption: "Portrait of a Seagull performer in full ceremonial headdress.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-  { type: "image", src: parade, alt: "Parade at dusk", caption: "The Seagull contingent moves along the parade route as the sun sets.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
-  { type: "video", src: vStage, poster: gAward, alt: "Awards ceremony highlights", caption: "Highlights from the awards night honouring Seagull Band's 2025 season.", credit: "Video: Seagull Band Media Team, 2025", span: "row-span-2" },
-  { type: "image", src: gAward, alt: "Senator Florence Ita-Giwa receiving recognition on stage", caption: "Senator Florence Ita-Giwa receives a plaque of recognition on the Carnival stage.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "" },
-  { type: "image", src: g3, alt: "Group of performers", caption: "Members of Seagull Band gathered before taking the parade route.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
-  { type: "image", src: g4, alt: "Solo performer", caption: "A solo performer strikes a pose in full carnival regalia.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-  { type: "image", src: history, alt: "Archival photograph", caption: "From the archives: an early Seagull Band presentation.", credit: "Photo: Seagull Band Historical Archive", span: "" },
-  { type: "image", src: awardsImg, alt: "Award trophy", caption: "One of many Band of the Year honours won by Seagull Band.", credit: "Photo: Seagull Band Archives", span: "" },
-  { type: "image", src: gPeacock, alt: "Young performer in peacock costume", caption: "A young performer in a peacock-inspired costume with drum motifs.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-  { type: "image", src: gTroupe, alt: "Troupe portrait in feathers and sequins", caption: "Members of Seagull Band pose in feathered and sequined costumes.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
-  { type: "image", src: gxRoyal, alt: "Band leaders in red rose gown and gold cape on the parade route", caption: "The band's leading couple opens the route in a rose gown and gold cape.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
-  { type: "image", src: gxPlume, alt: "Dancer in full red plume headdress and boots", caption: "Full plume regalia, crimson from crown to boot.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
-  { type: "image", src: gxJoy, alt: "Smiling performer in winged red feather costume", caption: "Joy on the route, winged feathers catching the afternoon light.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
-  { type: "image", src: gxLine, alt: "Line of dancers in matching red feather costumes", caption: "The front line moves as one in matching crimson plumes.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
-  { type: "image", src: gxGala, alt: "Senator Florence Ita-Giwa in headdress seated with band members", caption: "Senator Florence Ita-Giwa in ceremonial headdress at a band gathering.", credit: "Photo: Seagull Band Archives", span: "" },
-  { type: "image", src: gxMasks, alt: "Oversized carnival head sculptures beside performers", caption: "Oversized head sculptures wait to join the procession.", credit: "Photo: Seagull Band Media Team", span: "row-span-2" },
-  { type: "image", src: gxHarvest, alt: "Harvest float with plantain, yam and produce", caption: "A harvest float carrying plantain, yam and produce of the delta.", credit: "Photo: Seagull Band Archives", span: "" },
-  { type: "image", src: gxStage, alt: "Dancers performing on stage in white and red plumes", caption: "An indoor stage set in white and red plumes.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
-  { type: "image", src: gxGold, alt: "Members in gold and crimson costumes posing together", caption: "Gold and crimson, a portrait taken before the route.", credit: "Photo: Seagull Band Archives", span: "" },
+type Section = {
+  eyebrow: string;
+  title: string;
+  items: Item[];
+};
+
+const sections: Section[] = [
+  {
+    eyebrow: "2026",
+    title: "The 2026 Procession.",
+    items: [
+      { type: "image", src: parade2026Three, alt: "Seagull Band procession in crimson and gold carnival costumes", caption: "Crimson, gold and ceremony on the Carnival Calabar parade route.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
+      { type: "image", src: parade2026Two, alt: "Three Seagull Band participants walking in red carnival costumes", caption: "A procession portrait in Seagull Band's signature crimson and gold.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+      { type: "image", src: parade2026Eight, alt: "Women performing in orange blue and red carnival costumes", caption: "Colour, rhythm and movement come together on the parade route.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+      { type: "image", src: parade2026One, alt: "Seagull Band performers dancing in crimson costumes", caption: "A lively exchange between performers during the procession.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: parade2026Four, alt: "Seagull Band performers greeting each other during the parade", caption: "A warm greeting at the heart of the procession.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: parade2026Six, alt: "Female Seagull Band performer dancing with arms extended", caption: "A joyful dance framed by crimson feathers and gold.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: parade2026Seven, alt: "Seagull Band performer dancing in a layered crimson costume", caption: "Movement and pageantry in a richly layered carnival costume.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: parade2026Nine, alt: "Wide view of Seagull Band performers leading a carnival float", caption: "The band advances before its ceremonial float and the gathered crowd.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
+      { type: "image", src: parade2026Five, alt: "Five Seagull Band performers gathered in red and gold costumes", caption: "Band members gather in full regalia beside the float.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
+    ],
+  },
+  {
+    eyebrow: "After Dark",
+    title: "Night & Stage.",
+    items: [
+      { type: "video", src: vParade, poster: gFloat, alt: "Seagull Band parade float in motion", caption: "The illuminated Seagull float rolls down the parade route on carnival night.", credit: "Video: Seagull Band Media Team, 2025", span: "col-span-2 row-span-2" },
+      { type: "image", src: gxStage, alt: "Dancers performing on stage in white and red plumes", caption: "An indoor stage set in white and red plumes.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: gFloat, alt: "Illuminated Seagull float on parade night", caption: "The signature Seagull float, 'Indelible Imprints', lit against the Calabar night.", credit: "Photo: Seagull Band Media Team, 2025", span: "" },
+      { type: "video", src: vStage, poster: gAward, alt: "Awards ceremony highlights", caption: "Highlights from the awards night honouring Seagull Band's 2025 season.", credit: "Video: Seagull Band Media Team, 2025", span: "col-span-2" },
+    ],
+  },
+  {
+    eyebrow: "2023",
+    title: "Parade of the Bands 2023.",
+    items: [
+      { type: "image", src: carnival2023One, alt: "Young performer smiling in a towering crimson plume headdress", caption: "A young performer in a towering crimson plume headdress, beaded and bright.", credit: "Photo: Seagull Band Archives, 2023", span: "col-span-2 row-span-2" },
+      { type: "image", src: carnival2023Two, alt: "Performer with golden flame wings on the night stage", caption: "Wings of gold and flame light up the Parade of the Bands stage at night.", credit: "Photo: Seagull Band Archives, 2023", span: "row-span-2" },
+      { type: "image", src: carnival2023Three, alt: "Three dancers in blue dresses and red feather headdresses at night", caption: "Three dancers in blue and crimson feathers under the stadium lights.", credit: "Photo: Seagull Band Archives, 2023", span: "row-span-2" },
+      { type: "image", src: carnival2023Four, alt: "Dancers in sequinned crimson dresses on the parade route", caption: "Young dancers in sequinned crimson move together along the route.", credit: "Photo: Seagull Band Archives, 2023", span: "" },
+      { type: "image", src: carnival2023Five, alt: "Dancers in traditional green and crimson dresses", caption: "Traditional green and crimson dress in the 2023 Parade of the Bands.", credit: "Photo: Seagull Band Archives, 2023", span: "" },
+      { type: "image", src: carnival2023Six, alt: "Children dancing in matching printed costumes", caption: "The youngest revellers dance through the streets in matching prints.", credit: "Photo: Seagull Band Archives, 2023", span: "" },
+      { type: "image", src: carnival2023Seven, alt: "Young performers in violet and gold marching the route", caption: "Young performers in violet and gold march the 2023 route.", credit: "Photo: Seagull Band Archives, 2023", span: "" },
+    ],
+  },
+  {
+    eyebrow: "Up Close",
+    title: "Regalia & Portraits.",
+    items: [
+      { type: "image", src: about, alt: "Portrait in headdress", caption: "Portrait of a Seagull performer in full ceremonial headdress.", credit: "Photo: Seagull Band Archives, 2025", span: "col-span-2 row-span-2" },
+      { type: "image", src: g4, alt: "Solo performer", caption: "A solo performer strikes a pose in full carnival regalia.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+      { type: "image", src: gPeacock, alt: "Young performer in peacock costume", caption: "A young performer in a peacock-inspired costume with drum motifs.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+      { type: "image", src: g2, alt: "Costume detail", caption: "Beadwork and feather detail from the Coastal Majesty costume line.", credit: "Photo: Seagull Band Design Studio, 2025", span: "" },
+      { type: "image", src: gxGold, alt: "Members in gold and crimson costumes posing together", caption: "Gold and crimson, a portrait taken before the route.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: gxJoy, alt: "Smiling performer in winged red feather costume", caption: "Joy on the route, winged feathers catching the afternoon light.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: gxGala, alt: "Senator Florence Ita-Giwa in headdress seated with band members", caption: "Senator Florence Ita-Giwa in ceremonial headdress at a band gathering.", credit: "Photo: Seagull Band Archives", span: "" },
+      { type: "image", src: gxPlume, alt: "Dancer in full red plume headdress and boots", caption: "Full plume regalia, crimson from crown to boot.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
+      { type: "image", src: g1, alt: "Dancer mid-performance", caption: "A lead dancer captured mid-step during the Coastal Majesty presentation.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+      { type: "image", src: gxMasks, alt: "Oversized carnival head sculptures beside performers", caption: "Oversized head sculptures wait to join the procession.", credit: "Photo: Seagull Band Media Team", span: "row-span-2" },
+    ],
+  },
+  {
+    eyebrow: "The Archive",
+    title: "Seasons Past.",
+    items: [
+      { type: "image", src: gxRoyal, alt: "Band leaders in red rose gown and gold cape on the parade route", caption: "The band's leading couple opens the route in a rose gown and gold cape.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
+      { type: "image", src: gxLine, alt: "Line of dancers in matching red feather costumes", caption: "The front line moves as one in matching crimson plumes.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+      { type: "image", src: hero, alt: "Performers at sunset", caption: "Coastal Majesty opening procession at golden hour.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
+      { type: "image", src: g3, alt: "Group of performers", caption: "Members of Seagull Band gathered before taking the parade route.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
+      { type: "image", src: parade, alt: "Parade at dusk", caption: "The Seagull contingent moves along the parade route as the sun sets.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
+      { type: "image", src: gTroupe, alt: "Troupe portrait in feathers and sequins", caption: "Members of Seagull Band pose in feathered and sequined costumes.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
+      { type: "image", src: gAward, alt: "Senator Florence Ita-Giwa receiving recognition on stage", caption: "Senator Florence Ita-Giwa receives a plaque of recognition on the Carnival stage.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "" },
+      { type: "image", src: gLineup, alt: "Seagull Band leadership and guests on stage", caption: "Senator Florence Ita-Giwa with dignitaries at the Carnival Calabar gala.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "col-span-2" },
+      { type: "image", src: history, alt: "Archival photograph", caption: "From the archives: an early Seagull Band presentation.", credit: "Photo: Seagull Band Historical Archive", span: "" },
+      { type: "image", src: awardsImg, alt: "Award trophy", caption: "One of many Band of the Year honours won by Seagull Band.", credit: "Photo: Seagull Band Archives", span: "" },
+    ],
+  },
 ];
+
+const allItems: Item[] = sections.flatMap((s) => s.items);
 
 function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
@@ -137,47 +183,56 @@ function Gallery() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-20 md:pb-28">
-        <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] md:auto-rows-[220px] gap-3 md:gap-4">
-          {items.map((it, i) => (
-            <button
-              key={i}
-              onClick={() => setOpen(i)}
-              aria-label={`Open ${it.type === "video" ? "video" : "photo"}: ${it.caption}`}
-              className={`group relative overflow-hidden rounded-sm ${it.span}`}
-            >
-              {it.type === "video" ? (
-                <video
-                  src={it.src}
-                  poster={it.poster}
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
-              ) : (
-                <img
-                  src={it.src}
-                  alt={it.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                />
-              )}
-              <div className="absolute inset-0 bg-crimson/0 group-hover:bg-crimson/30 transition duration-500" />
-              {it.type === "video" && (
-                <div className="absolute top-3 left-3 rounded-full bg-ivory/90 px-2 py-0.5 text-[10px] font-medium tracking-wide text-crimson">
-                  VIDEO
-                </div>
-              )}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-3 opacity-0 group-hover:opacity-100 transition">
-                <div className="text-ivory text-xs leading-snug">{it.caption}</div>
-                <div className="mt-1 text-ivory/70 text-[10px] uppercase tracking-[0.15em]">{it.credit}</div>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
+      {sections.map((section) => (
+        <section key={section.title} className="mx-auto max-w-7xl px-6 pb-20 md:pb-28">
+          <div className="mb-8 md:mb-10">
+            <div className="eyebrow">{section.eyebrow}</div>
+            <h2 className="mt-2 font-display text-3xl md:text-4xl text-crimson leading-tight">{section.title}</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 auto-rows-[180px] md:auto-rows-[220px] gap-3 md:gap-4">
+            {section.items.map((it) => {
+              const i = allItems.indexOf(it);
+              return (
+                <button
+                  key={i}
+                  onClick={() => setOpen(i)}
+                  aria-label={`Open ${it.type === "video" ? "video" : "photo"}: ${it.caption}`}
+                  className={`group relative overflow-hidden rounded-sm ${it.span}`}
+                >
+                  {it.type === "video" ? (
+                    <video
+                      src={it.src}
+                      poster={it.poster}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                    />
+                  ) : (
+                    <img
+                      src={it.src}
+                      alt={it.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-crimson/0 group-hover:bg-crimson/30 transition duration-500" />
+                  {it.type === "video" && (
+                    <div className="absolute top-3 left-3 rounded-full bg-ivory/90 px-2 py-0.5 text-[10px] font-medium tracking-wide text-crimson">
+                      VIDEO
+                    </div>
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-3 opacity-0 group-hover:opacity-100 transition">
+                    <div className="text-ivory text-xs leading-snug">{it.caption}</div>
+                    <div className="mt-1 text-ivory/70 text-[10px] uppercase tracking-[0.15em]">{it.credit}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
 
       {open !== null && (
         <div
