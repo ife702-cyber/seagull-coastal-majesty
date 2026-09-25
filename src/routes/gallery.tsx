@@ -3,7 +3,7 @@ import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { X, Play } from "lucide-react";
 import { img } from "@/assets/images";
-const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe, gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume, gxGala, gxJoy, gxHarvest, gxLine, gxStage, gxMasks, gxGold } = img;
+const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe, gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume, gxGala, gxJoy, gxHarvest, gxLine, gxStage, gxMasks, gxGold, parade2026One, parade2026Two, parade2026Three, parade2026Four, parade2026Five, parade2026Six, parade2026Seven, parade2026Eight, parade2026Nine } = img;
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -13,6 +13,8 @@ export const Route = createFileRoute("/gallery")({
       { name: "description", content: "Portraits, details and moments from Seagull Band's performances at Carnival Calabar." },
       { property: "og:title", content: "Gallery: Seagull Band" },
       { property: "og:description", content: "A visual archive of Coastal Majesty." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://seagullband.org/gallery" }],
   }),
@@ -30,6 +32,15 @@ type Item = {
 };
 
 const items: Item[] = [
+  { type: "image", src: parade2026Three, alt: "Seagull Band procession in crimson and gold carnival costumes", caption: "Crimson, gold and ceremony on the Carnival Calabar parade route.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
+  { type: "image", src: parade2026Two, alt: "Three Seagull Band participants walking in red carnival costumes", caption: "A procession portrait in Seagull Band's signature crimson and gold.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+  { type: "image", src: parade2026Eight, alt: "Women performing in orange blue and red carnival costumes", caption: "Colour, rhythm and movement come together on the parade route.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+  { type: "image", src: parade2026One, alt: "Seagull Band performers dancing in crimson costumes", caption: "A lively exchange between performers during the procession.", credit: "Photo: Seagull Band Archives", span: "" },
+  { type: "image", src: parade2026Nine, alt: "Wide view of Seagull Band performers leading a carnival float", caption: "The band advances before its ceremonial float and the gathered crowd.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
+  { type: "image", src: parade2026Four, alt: "Seagull Band performers greeting each other during the parade", caption: "A warm greeting at the heart of the procession.", credit: "Photo: Seagull Band Archives", span: "" },
+  { type: "image", src: parade2026Five, alt: "Five Seagull Band performers gathered in red and gold costumes", caption: "Band members gather in full regalia beside the float.", credit: "Photo: Seagull Band Archives", span: "col-span-2" },
+  { type: "image", src: parade2026Six, alt: "Female Seagull Band performer dancing with arms extended", caption: "A joyful dance framed by crimson feathers and gold.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
+  { type: "image", src: parade2026Seven, alt: "Seagull Band performer dancing in a layered crimson costume", caption: "Movement and pageantry in a richly layered carnival costume.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
   { type: "image", src: hero, alt: "Performers at sunset", caption: "Coastal Majesty opening procession at golden hour.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
   { type: "video", src: vParade, poster: gFloat, alt: "Seagull Band parade float in motion", caption: "The illuminated Seagull float rolls down the parade route on carnival night.", credit: "Video: Seagull Band Media Team, 2025", span: "row-span-2 col-span-2" },
   { type: "image", src: gFloat, alt: "Illuminated Seagull float on parade night", caption: "The signature Seagull float, 'Indelible Imprints', lit against the Calabar night.", credit: "Photo: Seagull Band Media Team, 2025", span: "" },
