@@ -35,6 +35,15 @@ import gxLine from "./gx-seaaa.jpg.asset.json";
 import gxStage from "./gx-seagull_7.jpg.asset.json";
 import gxMasks from "./gx-seagull_3.jpg.asset.json";
 import gxGold from "./gx-seagull2.jpg.asset.json";
+import parade2026One from "./carnival-2026-parade-01.jpg";
+import parade2026Two from "./carnival-2026-parade-02.jpg";
+import parade2026Three from "./carnival-2026-parade-03.jpg";
+import parade2026Four from "./carnival-2026-parade-04.jpg";
+import parade2026Five from "./carnival-2026-parade-05.jpg";
+import parade2026Six from "./carnival-2026-parade-06.jpg";
+import parade2026Seven from "./carnival-2026-parade-07.jpg";
+import parade2026Eight from "./carnival-2026-parade-08.jpg";
+import parade2026Nine from "./carnival-2026-parade-09.jpg";
 
 export const img = {
   hero: hero.url,
@@ -75,5 +84,14 @@ export const img = {
   gxStage: gxStage.url,
   gxMasks: gxMasks.url,
   gxGold: gxGold.url,
+  parade2026One,
+  parade2026Two,
+  parade2026Three,
+  parade2026Four,
+  parade2026Five,
+  parade2026Six,
+  parade2026Seven,
+  parade2026Eight,
+  parade2026Nine,
 };
 
