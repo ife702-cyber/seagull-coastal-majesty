@@ -77,7 +77,7 @@ function Gallery() {
         eyebrow="Gallery"
         title="Frames of Coastal Majesty."
         intro="A curated visual archive, portraits, textures, and streets alive with light and movement."
-        image={g4}
+        image={parade2026Nine}
       />
 
       {/* Featured video */}
