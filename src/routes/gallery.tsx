@@ -246,10 +246,10 @@ function Gallery() {
           >
             <X className="h-5 w-5" />
           </button>
-          {items[open].type === "video" ? (
+          {allItems[open].type === "video" ? (
             <video
-              src={items[open].src}
-              poster={items[open].poster}
+              src={allItems[open].src}
+              poster={allItems[open].poster}
               controls
               autoPlay
               className="max-h-[80vh] max-w-full rounded-sm shadow-2xl"
@@ -257,8 +257,8 @@ function Gallery() {
             />
           ) : (
             <img
-              src={items[open].src}
-              alt={items[open].alt}
+              src={allItems[open].src}
+              alt={allItems[open].alt}
               className="max-h-[80vh] max-w-full object-contain rounded-sm shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
@@ -267,9 +267,9 @@ function Gallery() {
             className="mt-5 max-w-2xl text-center text-ivory"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="text-sm md:text-base leading-relaxed">{items[open].caption}</p>
+            <p className="text-sm md:text-base leading-relaxed">{allItems[open].caption}</p>
             <p className="mt-2 text-[10px] md:text-xs uppercase tracking-[0.2em] text-ivory/70">
-              {items[open].credit}
+              {allItems[open].credit}
             </p>
           </figcaption>
         </div>
