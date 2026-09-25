@@ -277,8 +277,8 @@ function Home() {
       <section className="relative h-[75vh] min-h-[520px] md:h-[60vh] md:min-h-[440px] overflow-hidden">
 
         <img
-          src={img.parade}
-          alt="Seagull Band on the Calabar parade"
+          src={img.parade2026Three}
+          alt="Seagull Band procession in crimson and gold carnival costumes"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover ken-burns"
         />
