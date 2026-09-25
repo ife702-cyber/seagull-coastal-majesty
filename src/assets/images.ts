@@ -44,6 +44,13 @@ import parade2026Six from "./carnival-2026-parade-06.jpg";
 import parade2026Seven from "./carnival-2026-parade-07.jpg";
 import parade2026Eight from "./carnival-2026-parade-08.jpg";
 import parade2026Nine from "./carnival-2026-parade-09.jpg";
+import carnival2023One from "./carnival-2023-01.jpg";
+import carnival2023Two from "./carnival-2023-02.jpg";
+import carnival2023Three from "./carnival-2023-03.jpg";
+import carnival2023Four from "./carnival-2023-04.jpg";
+import carnival2023Five from "./carnival-2023-05.jpg";
+import carnival2023Six from "./carnival-2023-06.jpg";
+import carnival2023Seven from "./carnival-2023-07.jpg";
 
 export const img = {
   hero: hero.url,
@@ -93,5 +100,12 @@ export const img = {
   parade2026Seven,
   parade2026Eight,
   parade2026Nine,
+  carnival2023One,
+  carnival2023Two,
+  carnival2023Three,
+  carnival2023Four,
+  carnival2023Five,
+  carnival2023Six,
+  carnival2023Seven,
 };
 
