@@ -30,8 +30,8 @@ import kingQueenCandid from "./biporal-king-queen-candid.mp4.asset.json";
 import kingQueenCandidPoster from "./biporal-king-queen-candid-poster.jpg.asset.json";
 import queenBackstage from "./biporal-queen-backstage.mp4.asset.json";
 import queenBackstagePoster from "./biporal-queen-backstage-poster.jpg.asset.json";
-import processionClose from "./biporal-procession-close.mp4.asset.json";
 import processionClosePoster from "./biporal-procession-close-poster.jpg.asset.json";
+import processionCloseMuted from "./media/biporal-procession-close-muted.mp4";
 import queenGuest from "./biporal-queen-guest.jpeg.asset.json";
 
 export const biporalMedia = {
