@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { X, Play } from "lucide-react";
 import { img } from "@/assets/images";
+import { biporalMedia } from "@/assets/biporal";
 const { hero, about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock, gTroupe, gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume, gxGala, gxJoy, gxHarvest, gxLine, gxStage, gxMasks, gxGold, parade2026One, parade2026Two, parade2026Three, parade2026Four, parade2026Five, parade2026Six, parade2026Seven, parade2026Eight, parade2026Nine, carnival2023One, carnival2023Two, carnival2023Three, carnival2023Four, carnival2023Five, carnival2023Six, carnival2023Seven } = img;
 
 export const Route = createFileRoute("/gallery")({
@@ -40,6 +41,21 @@ type Section = {
 };
 
 const sections: Section[] = [
+  {
+    eyebrow: "October 2026 · Banana Island, Lagos",
+    title: "BIPORAL — BANANA ISLAND",
+    items: [
+      { type: "video", src: biporalMedia.performance, poster: biporalMedia.featuredPoster, alt: "Sea Gull Band performing at BIPORAL", caption: "Performance: Sea Gull brings Carnival Calabar to Banana Island.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "col-span-2 row-span-2" },
+      { type: "video", src: biporalMedia.featured, poster: biporalMedia.featuredPoster, alt: "BIPORAL featured performance film", caption: "Performance: the full featured edit from Sea Gull Band's night at BIPORAL.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "row-span-2" },
+      { type: "image", src: biporalMedia.hero, alt: "Sea Gull Band King and Queen at BIPORAL", caption: "People: the King and Queen in ceremonial crimson and gold.", credit: "Photo: Sea Gull Band Media Team, October 2026", span: "row-span-2" },
+      { type: "video", src: biporalMedia.backstageVideo, poster: biporalMedia.backstage, alt: "Performers preparing backstage at BIPORAL", caption: "Behind the Scenes: the transformation before Sea Gull takes the stage.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "row-span-2" },
+      { type: "image", src: biporalMedia.performer, alt: "Sea Gull performer in gold and crimson at BIPORAL", caption: "People: a performer carries the colour of Calabar into the night.", credit: "Photo: Sea Gull Band Media Team, October 2026", span: "" },
+      { type: "image", src: biporalMedia.backstage, alt: "Sea Gull performer backstage in Banana Island", caption: "Behind the Scenes: quiet focus before the performance.", credit: "Photo: Sea Gull Band Media Team, October 2026", span: "" },
+      { type: "video", src: biporalMedia.queen, poster: biporalMedia.performer, alt: "Sea Gull Queen performance at BIPORAL", caption: "Performance: movement, colour and ceremony in Banana Island.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "" },
+      { type: "video", src: biporalMedia.king, poster: biporalMedia.hero, alt: "Sea Gull King at BIPORAL", caption: "People: the King prepares for the next movement.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "" },
+      { type: "video", src: biporalMedia.night, poster: biporalMedia.hero, alt: "BIPORAL night performance highlight", caption: "The Night: a final burst of Carnival energy in Lagos.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "col-span-2" },
+    ],
+  },
   {
     eyebrow: "2026",
     title: "The 2026 Procession.",
@@ -183,8 +199,8 @@ function Gallery() {
         </p>
       </section>
 
-      {sections.map((section) => (
-        <section key={section.title} className="mx-auto max-w-7xl px-6 pb-20 md:pb-28">
+      {sections.map((section, sectionIndex) => (
+        <section id={sectionIndex === 0 ? "biporal" : undefined} key={section.title} className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-20 md:pb-28">
           <div className="mb-8 md:mb-10">
             <div className="eyebrow">{section.eyebrow}</div>
             <h2 className="mt-2 font-display text-3xl md:text-4xl text-crimson leading-tight">{section.title}</h2>
@@ -200,13 +216,11 @@ function Gallery() {
                   className={`group relative overflow-hidden rounded-sm ${it.span}`}
                 >
                   {it.type === "video" ? (
-                    <video
-                      src={it.src}
-                      poster={it.poster}
-                      muted
-                      loop
-                      playsInline
-                      autoPlay
+                    <img
+                      src={it.poster}
+                      alt={it.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
                   ) : (

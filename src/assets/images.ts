@@ -51,6 +51,7 @@ import carnival2023Four from "./carnival-2023-04.jpg";
 import carnival2023Five from "./carnival-2023-05.jpg";
 import carnival2023Six from "./carnival-2023-06.jpg";
 import carnival2023Seven from "./carnival-2023-07.jpg";
+import { biporalMedia } from "./biporal";
 
 export const img = {
   hero: hero.url,
@@ -107,5 +108,6 @@ export const img = {
   carnival2023Five,
   carnival2023Six,
   carnival2023Seven,
+  biporalHero: biporalMedia.hero,
 };
 

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep event editorial media centralized in dedicated asset modules so homepage, story, news, and gallery references stay consistent.

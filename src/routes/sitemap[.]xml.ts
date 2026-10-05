@@ -18,6 +18,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/sponsorship", priority: "0.8" },
           { path: "/shop", priority: "0.7" },
           { path: "/news", priority: "0.8" },
+          { path: "/stories/biporal-banana-island", priority: "0.9" },
           { path: "/contact", priority: "0.7" },
           { path: "/history", priority: "0.6" },
           { path: "/leadership", priority: "0.6" },
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/beyond/touring-exhibition", priority: "0.8" },
         ];
         for (const a of storyArticles) {
-          if (isPublished(a)) entries.push({ path: `/news/${a.slug}`, priority: "0.7" });
+          if (isPublished(a) && !a.storyPath) entries.push({ path: `/news/${a.slug}`, priority: "0.7" });
         }
         const urls = entries.map(
           (e) =>
