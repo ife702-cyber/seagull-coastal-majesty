@@ -370,7 +370,16 @@ function Home() {
 
       {/* ============ LEADERSHIP ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:gap-16 md:grid-cols-12 items-center">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <figure className="flex justify-center">
+            <img
+              src={img.sen2Two}
+              alt="Senator Florence Ita-Giwa"
+              loading="lazy"
+              className="w-full max-w-md aspect-[4/5] object-cover rounded-[2rem] ring-1 ring-border/40 shadow-lg"
+            />
+          </figure>
+          <div className="mt-14 md:mt-16 grid gap-12 md:gap-16 md:grid-cols-12 items-center">
           <div className="md:col-span-8">
             <div className="eyebrow">Leadership</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
