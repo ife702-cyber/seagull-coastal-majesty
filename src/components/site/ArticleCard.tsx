@@ -47,6 +47,14 @@ export function ArticleCard({ a, priority = false }: { a: Article; priority?: bo
     );
   }
 
+  if (a.storyPath) {
+    return (
+      <Link to={a.storyPath} className={className}>
+        {inner}
+      </Link>
+    );
+  }
+
   return (
     <Link to="/news/$slug" params={{ slug: a.slug }} className={className}>
       {inner}

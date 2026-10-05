@@ -16,6 +16,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { SocialConnect } from "@/components/site/SocialConnect";
+import { BiporalFeature } from "@/components/site/BiporalFeature";
 import { CountUp, useInView } from "@/components/site/CountUp";
 import { CarnivalCountdown } from "@/components/site/Countdown";
 import {
@@ -271,6 +272,9 @@ function Home() {
 
       {/* ============ THIS WEEK AT SEAGULL ============ */}
       <ThisWeekSection />
+
+      {/* ============ WHAT WE'VE BEEN UP TO ============ */}
+      <BiporalFeature />
 
 
       {/* ============ CINEMATIC BREAK ============ */}

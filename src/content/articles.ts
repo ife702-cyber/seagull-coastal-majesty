@@ -31,6 +31,8 @@ export type Article = {
   publication?: string;
   /** When present the item links out to the original publisher instead of an article page. */
   externalUrl?: string;
+  /** Optional dedicated editorial route outside the standard news article template. */
+  storyPath?: "/stories/biporal-banana-island";
   /** Omit or leave empty to render the Coming Soon page for this story. */
   body?: Block[];
 };
@@ -41,6 +43,19 @@ export type Article = {
  * in the sitemap, and gets its own article page automatically.
  */
 export const articles: Article[] = [
+  {
+    slug: "biporal-banana-island",
+    title: "BIPORAL × SEA GULL BAND",
+    category: "Performance",
+    date: "2026-10-05",
+    excerpt:
+      "When the Carnival Came to Banana Island. Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar to Lagos.",
+    image: img.biporalHero,
+    imageAlt: "Sea Gull Band King and Queen at the BIPORAL event in Banana Island, Lagos",
+    publication: "Sea Gull Band Stories",
+    storyPath: "/stories/biporal-banana-island",
+    body: [{ type: "p", text: "A little piece of Calabar came to Banana Island." }],
+  },
   {
     slug: "seagull-unveils-the-2026-procession",
     title: "Seagull unveils the 2026 procession",
@@ -158,7 +173,7 @@ export function getArticle(slug: string) {
 }
 
 export function articleHref(a: Article) {
-  return a.externalUrl ?? `/news/${a.slug}`;
+  return a.externalUrl ?? a.storyPath ?? `/news/${a.slug}`;
 }
 
 export function isPublished(a: Article) {
