@@ -33,6 +33,7 @@ function ExternalOrInternal({
 export function ThisWeekSection() {
   const { data: updates } = useSiteContent("weekly_update");
   const { data: quote } = useSiteSetting<QuoteSettings>("quote_of_the_week");
+  const [filmOpen, setFilmOpen] = useState(false);
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
