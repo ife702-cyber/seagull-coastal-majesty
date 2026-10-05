@@ -14,7 +14,7 @@ const {
   carnival2023Six, carnival2023Seven,
 } = img;
 
-export const Route = createFileRoute("/gallery")({
+export const Route = createFileRoute("/gallery/")({
   head: () => ({
     meta: [
       { title: "Gallery: Sea Gull Band" },
