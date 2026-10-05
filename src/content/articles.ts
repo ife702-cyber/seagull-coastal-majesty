@@ -57,47 +57,6 @@ export const articles: Article[] = [
     body: [{ type: "p", text: "A little piece of Calabar came to Banana Island." }],
   },
   {
-    slug: "seagull-unveils-the-2026-procession",
-    title: "Seagull unveils the 2026 procession",
-    category: "Announcement",
-    date: "2026-11-10",
-    excerpt:
-      "The band opens its 2026 season with Rethinking Our Collective Destiny, a procession built around movement, memory and the coastline that shaped it.",
-    image: img.hero,
-    imageAlt: "Seagull Band performers in full costume at golden hour",
-    publication: "Seagull Band Newsroom",
-    body: [
-      {
-        type: "p",
-        text: "Seagull Band has unveiled the shape of its 2026 procession, staged around the season theme Rethinking Our Collective Destiny. The presentation continues the band's practice of treating the parade route as a narrative stage rather than a sequence of costumes.",
-      },
-      {
-        type: "p",
-        text: "Work began months before the December parade. Section leads, designers and choreographers meet through a rehearsal cycle that runs for forty five days, refining the transitions that carry one movement of the story into the next.",
-      },
-      {
-        type: "quote",
-        text: "A carnival is not a costume. It is a story that walks.",
-        attribution: "Seagull Band Design Studio",
-      },
-      { type: "h", text: "A procession in movements" },
-      {
-        type: "p",
-        text: "The frontline opens the story, followed by mid sections that widen the theme into community, migration and return. The float anchors the final movement, lit for the night crowd along Mary Slessor Avenue.",
-      },
-      {
-        type: "image",
-        src: img.parade,
-        alt: "The Seagull contingent moving along the parade route at dusk",
-        caption: "The contingent moves along the parade route as the light drops.",
-      },
-      {
-        type: "p",
-        text: "Full section details, costume reveals and rehearsal dates will be published here through the season. Members can follow registration and rehearsal information on the Join the Band page.",
-      },
-    ],
-  },
-  {
     slug: "inside-the-feather-room",
     title: "Inside the feather room: crafting the frontline",
     category: "Studio",

@@ -14,6 +14,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/carnival-experience", priority: "0.9" },
           { path: "/beyond-december", priority: "0.9" },
           { path: "/gallery", priority: "0.8" },
+          { path: "/gallery/biporal-banana-island", priority: "0.9" },
           { path: "/join", priority: "0.8" },
           { path: "/sponsorship", priority: "0.8" },
           { path: "/shop", priority: "0.7" },

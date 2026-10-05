@@ -32,6 +32,8 @@ import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } fr
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
 import { Route as BeyondTouringExhibitionRouteImport } from './routes/beyond/touring-exhibition'
+import { Route as GalleryIndexRouteImport } from './routes/gallery.index'
+import { Route as GalleryBiporalBananaIslandRouteImport } from './routes/gallery.biporal-banana-island'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as StoriesBiporalBananaIslandRouteImport } from './routes/stories.biporal-banana-island'
@@ -159,6 +161,17 @@ const BeyondTouringExhibitionRoute = BeyondTouringExhibitionRouteImport.update({
   path: '/beyond/touring-exhibition',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryIndexRoute = GalleryIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GalleryRoute,
+} as any)
+const GalleryBiporalBananaIslandRoute =
+  GalleryBiporalBananaIslandRouteImport.update({
+    id: '/biporal-banana-island',
+    path: '/biporal-banana-island',
+    getParentRoute: () => GalleryRoute,
+  } as any)
 const NewsIndexRoute = NewsIndexRouteImport.update({
   id: '/news/',
   path: '/news/',
@@ -223,7 +236,7 @@ export interface FileRoutesByFullPath {
   '/beyond-december': typeof BeyondDecemberRoute
   '/carnival-experience': typeof CarnivalExperienceRoute
   '/contact': typeof ContactRoute
-  '/gallery': typeof GalleryRoute
+  '/gallery': typeof GalleryRouteWithChildren
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
@@ -238,8 +251,10 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/gallery/biporal-banana-island': typeof GalleryBiporalBananaIslandRoute
   '/news/$slug': typeof NewsSlugRoute
   '/stories/biporal-banana-island': typeof StoriesBiporalBananaIslandRoute
+  '/gallery/': typeof GalleryIndexRoute
   '/news/': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -257,7 +272,6 @@ export interface FileRoutesByTo {
   '/beyond-december': typeof BeyondDecemberRoute
   '/carnival-experience': typeof CarnivalExperienceRoute
   '/contact': typeof ContactRoute
-  '/gallery': typeof GalleryRoute
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
@@ -272,8 +286,10 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/gallery/biporal-banana-island': typeof GalleryBiporalBananaIslandRoute
   '/news/$slug': typeof NewsSlugRoute
   '/stories/biporal-banana-island': typeof StoriesBiporalBananaIslandRoute
+  '/gallery': typeof GalleryIndexRoute
   '/news': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -293,7 +309,7 @@ export interface FileRoutesById {
   '/beyond-december': typeof BeyondDecemberRoute
   '/carnival-experience': typeof CarnivalExperienceRoute
   '/contact': typeof ContactRoute
-  '/gallery': typeof GalleryRoute
+  '/gallery': typeof GalleryRouteWithChildren
   '/history': typeof HistoryRoute
   '/join': typeof JoinRoute
   '/leadership': typeof LeadershipRoute
@@ -308,8 +324,10 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
+  '/gallery/biporal-banana-island': typeof GalleryBiporalBananaIslandRoute
   '/news/$slug': typeof NewsSlugRoute
   '/stories/biporal-banana-island': typeof StoriesBiporalBananaIslandRoute
+  '/gallery/': typeof GalleryIndexRoute
   '/news/': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -344,8 +362,10 @@ export interface FileRouteTypes {
     | '/admin'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/gallery/biporal-banana-island'
     | '/news/$slug'
     | '/stories/biporal-banana-island'
+    | '/gallery/'
     | '/news/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -363,7 +383,6 @@ export interface FileRouteTypes {
     | '/beyond-december'
     | '/carnival-experience'
     | '/contact'
-    | '/gallery'
     | '/history'
     | '/join'
     | '/leadership'
@@ -378,8 +397,10 @@ export interface FileRouteTypes {
     | '/admin'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/gallery/biporal-banana-island'
     | '/news/$slug'
     | '/stories/biporal-banana-island'
+    | '/gallery'
     | '/news'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -413,8 +434,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
+    | '/gallery/biporal-banana-island'
     | '/news/$slug'
     | '/stories/biporal-banana-island'
+    | '/gallery/'
     | '/news/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -434,7 +457,7 @@ export interface RootRouteChildren {
   BeyondDecemberRoute: typeof BeyondDecemberRoute
   CarnivalExperienceRoute: typeof CarnivalExperienceRoute
   ContactRoute: typeof ContactRoute
-  GalleryRoute: typeof GalleryRoute
+  GalleryRoute: typeof GalleryRouteWithChildren
   HistoryRoute: typeof HistoryRoute
   JoinRoute: typeof JoinRoute
   LeadershipRoute: typeof LeadershipRoute
@@ -623,6 +646,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeyondTouringExhibitionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery/': {
+      id: '/gallery/'
+      path: '/'
+      fullPath: '/gallery/'
+      preLoaderRoute: typeof GalleryIndexRouteImport
+      parentRoute: typeof GalleryRoute
+    }
+    '/gallery/biporal-banana-island': {
+      id: '/gallery/biporal-banana-island'
+      path: '/biporal-banana-island'
+      fullPath: '/gallery/biporal-banana-island'
+      preLoaderRoute: typeof GalleryBiporalBananaIslandRouteImport
+      parentRoute: typeof GalleryRoute
+    }
     '/news/': {
       id: '/news/'
       path: '/news'
@@ -707,6 +744,19 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface GalleryRouteChildren {
+  GalleryBiporalBananaIslandRoute: typeof GalleryBiporalBananaIslandRoute
+  GalleryIndexRoute: typeof GalleryIndexRoute
+}
+
+const GalleryRouteChildren: GalleryRouteChildren = {
+  GalleryBiporalBananaIslandRoute: GalleryBiporalBananaIslandRoute,
+  GalleryIndexRoute: GalleryIndexRoute,
+}
+
+const GalleryRouteWithChildren =
+  GalleryRoute._addFileChildren(GalleryRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -716,7 +766,7 @@ const rootRouteChildren: RootRouteChildren = {
   BeyondDecemberRoute: BeyondDecemberRoute,
   CarnivalExperienceRoute: CarnivalExperienceRoute,
   ContactRoute: ContactRoute,
-  GalleryRoute: GalleryRoute,
+  GalleryRoute: GalleryRouteWithChildren,
   HistoryRoute: HistoryRoute,
   JoinRoute: JoinRoute,
   LeadershipRoute: LeadershipRoute,
