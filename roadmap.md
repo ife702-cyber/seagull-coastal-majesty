@@ -1,5 +1,8 @@
 # Gallery update roadmap
 
+- [x] Add the latest BIPORAL photographs and native-format videos to the shared media collection.
+- [x] Enrich the BIPORAL story and gallery with a more varied editorial media rhythm.
+- [x] Verify native video proportions, desktop/mobile layouts, playback, and navigation.
 - [x] Remove public-facing 2026 Procession references without deleting reusable media assets.
 - [x] Add a featured BIPORAL collection card to the main Gallery.
 - [x] Create `/gallery/biporal-banana-island` with editorial photo and video sections.
