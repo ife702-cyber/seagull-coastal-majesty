@@ -46,7 +46,7 @@ export function ThisWeekSection() {
             <div className="aspect-[4/3] sm:aspect-[5/4]">
               <img
                 src={biporalMedia.hero}
-                alt="Sea Gull Band King and Queen in ceremonial red and gold costumes at BIPORAL, Banana Island"
+                alt="Seagull Band King and Queen in ceremonial red and gold costumes at BIPORAL, Banana Island"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.025]"
@@ -74,7 +74,7 @@ export function ThisWeekSection() {
         <div className="lg:pl-4">
           <div className="eyebrow !text-carnival">Last Week · 3rd of October, 2026</div>
           <h3 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance">
-            BIPORAL × SEA GULL BAND
+            BIPORAL × SEAGULL BAND
           </h3>
           <p className="mt-3 font-display text-xl sm:text-2xl leading-snug text-foreground">
             When the Carnival Came to Banana Island
@@ -82,12 +82,12 @@ export function ThisWeekSection() {
           <p className="mt-2 text-sm text-muted-foreground">Banana Island, Lagos · 3rd of October, 2026</p>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
             <p>
-              Last week, Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar
+              Last week, Seagull Band brought the energy, colour and spectacle of Carnival Calabar
               to Banana Island for the BIPORAL event.
             </p>
             <p>
               The performance quickly became one of the standout moments of the evening, bringing
-              together music, movement, culture and the unmistakable Sea Gull spirit.
+              together music, movement, culture and the unmistakable Seagull spirit.
             </p>
           </div>
           <Link

@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Two decades of cultural excellence. Join the band, sponsor the movement, or explore Sea Gull's cultural journey.",
+          "Two decades of cultural excellence. Join the band, sponsor the movement, or explore Seagull's cultural journey.",
       },
       { property: "og:image", content: img.hero },
       { name: "twitter:image", content: img.hero },
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Seagull Band",
-          alternateName: "Sea Gull Band",
+          alternateName: "Seagull Band",
           url: "https://seagullband.org/",
           logo: "https://seagullband.org/favicon.png",
           foundingDate: "2004",
