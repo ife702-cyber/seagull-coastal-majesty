@@ -41,17 +41,34 @@ export function ThisWeekSection() {
       </h2>
 
       <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="relative overflow-hidden rounded-3xl ring-1 ring-border/40">
-          <div className="aspect-[4/3] sm:aspect-[5/4]">
-            <img
-              src={biporalMedia.hero}
-              alt="Sea Gull Band performing at the BIPORAL event in Banana Island, Lagos"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
+        <div>
+          <div className="group relative overflow-hidden rounded-3xl ring-1 ring-border/40">
+            <div className="aspect-[4/3] sm:aspect-[5/4]">
+              <img
+                src={biporalMedia.hero}
+                alt="Sea Gull Band King and Queen in ceremonial red and gold costumes at BIPORAL, Banana Island"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.025]"
+              />
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,16,24,0.35),transparent_45%)]" />
+            <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-ivory">
+              <Play className="h-4 w-4 fill-current" /> Film and story
+            </span>
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,16,24,0.25),transparent_40%)]" />
+          <div className="mt-3 grid grid-cols-3 gap-3" aria-hidden>
+            {biporalMedia.stage.slice(0, 3).map((image) => (
+              <img
+                key={image}
+                src={image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="aspect-square h-full w-full rounded-2xl object-cover ring-1 ring-border/30"
+              />
+            ))}
+          </div>
         </div>
 
         <div className="lg:pl-4">
@@ -59,7 +76,10 @@ export function ThisWeekSection() {
           <h3 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance">
             BIPORAL × SEA GULL BAND
           </h3>
-          <p className="mt-3 text-sm text-muted-foreground">Banana Island, Lagos · October 2026</p>
+          <p className="mt-3 font-display text-xl sm:text-2xl leading-snug text-foreground">
+            When the Carnival Came to Banana Island
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">Banana Island, Lagos · October 2026</p>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
             <p>
               Last week, Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar
