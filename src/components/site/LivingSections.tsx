@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Quote, Sparkles } from "lucide-react";
 import { useSiteContent, useSiteSetting, type QuoteSettings, type SiteContent } from "@/lib/site-content";
 import { img } from "@/assets/images";
+import { biporalMedia } from "@/assets/biporal";
 
 function ExternalOrInternal({
   href,
@@ -27,75 +28,106 @@ function ExternalOrInternal({
   );
 }
 
-/** This Week at Seagull: weekly updates plus the quote of the week. */
+/** Last Week at Seagull: the latest featured update, told as an editorial story. */
 export function ThisWeekSection() {
   const { data: updates } = useSiteContent("weekly_update");
   const { data: quote } = useSiteSetting<QuoteSettings>("quote_of_the_week");
 
-  if (!updates?.length && !quote?.quote) return null;
-
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-      <div className="eyebrow">This Week at Seagull</div>
+      <div className="eyebrow">Last Week at Seagull</div>
       <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance max-w-3xl">
-        What the band is working on right now.
+        What the band was up to.
       </h2>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-4">
-          {updates?.length ? (
-            updates.map((u) => (
-              <article
-                key={u.id}
-                className="rounded-2xl border border-border p-6 transition hover:border-carnival/50 sm:p-7"
-              >
-                <div className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1">
-                  {u.subtitle && <span className="!text-carnival">{u.subtitle}</span>}
-                  {u.published_at && (
-                    <>
-                      <span aria-hidden>·</span>
-                      <span>
-                        {new Date(u.published_at + "T00:00:00Z").toLocaleDateString("en-GB", {
-                          day: "numeric",
-                          month: "long",
-                          timeZone: "UTC",
-                        })}
-                      </span>
-                    </>
-                  )}
-                </div>
-                <h3 className="mt-3 font-display text-2xl text-foreground leading-snug text-balance">
-                  {u.title}
-                </h3>
-                {u.body && (
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{u.body}</p>
-                )}
-                {u.link_url && (
-                  <ExternalOrInternal
-                    href={u.link_url}
-                    label={u.link_label || "Read more"}
-                    className="mt-5 inline-flex items-center gap-2 text-sm text-crimson underline-offset-4 hover:underline"
-                  />
-                )}
-              </article>
-            ))
-          ) : (
-            <div className="rounded-2xl border border-border p-8 text-sm text-muted-foreground">
-              This week's updates are being prepared. Check back shortly.
-            </div>
-          )}
+      <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="relative overflow-hidden rounded-3xl ring-1 ring-border/40">
+          <div className="aspect-[4/3] sm:aspect-[5/4]">
+            <img
+              src={biporalMedia.hero}
+              alt="Sea Gull Band performing at the BIPORAL event in Banana Island, Lagos"
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,16,24,0.25),transparent_40%)]" />
         </div>
 
-        {quote?.quote && (
-          <figure className="flex flex-col justify-center rounded-2xl bg-crimson p-8 text-ivory">
-            <Quote className="h-6 w-6 text-gold" />
-            <blockquote className="mt-5 font-display text-2xl leading-snug text-balance">
-              {quote.quote}
-            </blockquote>
-            <figcaption className="eyebrow mt-6 !text-gold">{quote.attribution}</figcaption>
-          </figure>
-        )}
+        <div className="lg:pl-4">
+          <div className="eyebrow !text-carnival">Last Week · October 2026</div>
+          <h3 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl text-foreground leading-[1.08] text-balance">
+            BIPORAL × SEA GULL BAND
+          </h3>
+          <p className="mt-3 text-sm text-muted-foreground">Banana Island, Lagos · October 2026</p>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
+            <p>
+              Last week, Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar
+              to Banana Island for the BIPORAL event.
+            </p>
+            <p>
+              The performance quickly became one of the standout moments of the evening, bringing
+              together music, movement, culture and the unmistakable Sea Gull spirit.
+            </p>
+          </div>
+          <Link
+            to="/stories/biporal-banana-island"
+            className="mt-9 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-crimson underline-offset-4 hover:underline"
+          >
+            READ THE STORY <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
+
+      {updates?.length ? (
+        <div className="mt-14 grid gap-6 sm:grid-cols-2">
+          {updates.map((u) => (
+            <article
+              key={u.id}
+              className="rounded-2xl border border-border p-6 transition hover:border-carnival/50 sm:p-7"
+            >
+              <div className="eyebrow flex flex-wrap items-center gap-x-2 gap-y-1">
+                {u.subtitle && <span className="!text-carnival">{u.subtitle}</span>}
+                {u.published_at && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span>
+                      {new Date(u.published_at + "T00:00:00Z").toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "long",
+                        timeZone: "UTC",
+                      })}
+                    </span>
+                  </>
+                )}
+              </div>
+              <h3 className="mt-3 font-display text-2xl text-foreground leading-snug text-balance">
+                {u.title}
+              </h3>
+              {u.body && (
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{u.body}</p>
+              )}
+              {u.link_url && (
+                <ExternalOrInternal
+                  href={u.link_url}
+                  label={u.link_label || "Read more"}
+                  className="mt-5 inline-flex items-center gap-2 text-sm text-crimson underline-offset-4 hover:underline"
+                />
+              )}
+            </article>
+          ))}
+        </div>
+      ) : null}
+
+      {quote?.quote && (
+        <figure className="mt-14 flex flex-col justify-center rounded-3xl bg-crimson p-8 text-ivory sm:p-12">
+          <Quote className="h-6 w-6 text-gold" />
+          <blockquote className="mt-5 font-display text-2xl leading-snug text-balance sm:text-3xl">
+            {quote.quote}
+          </blockquote>
+          <figcaption className="eyebrow mt-6 !text-gold">{quote.attribution}</figcaption>
+        </figure>
+      )}
     </section>
   );
 }
