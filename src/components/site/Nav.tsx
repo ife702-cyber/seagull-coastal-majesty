@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { SeagullLogo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+import { SiteSearch } from "./SiteSearch";
 
 const links = [
   { to: "/", label: "Home" },
@@ -60,6 +61,7 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SiteSearch tone={scrolled ? "dark" : "light"} />
           <ThemeToggle tone={scrolled ? "dark" : "light"} />
           <button
             onClick={() => setOpen((v) => !v)}
