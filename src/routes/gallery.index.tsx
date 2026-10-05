@@ -129,7 +129,7 @@ function Gallery() {
             <div className="eyebrow !text-gold">Featured</div>
             <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.95] text-ivory sm:text-6xl lg:text-8xl">BIPORAL × SEA GULL BAND</h1>
             <p className="mt-5 font-display text-2xl text-ivory sm:text-3xl">When the Carnival Came to Banana Island</p>
-            <p className="mt-3 text-sm text-ivory/80">Banana Island, Lagos · October 2026</p>
+            <p className="mt-3 text-sm text-ivory/80">Banana Island, Lagos · 3rd of October, 2026</p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/80">Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar to Banana Island for the BIPORAL event.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><Link to="/gallery/biporal-banana-island">View event <ArrowRight /></Link></Button>

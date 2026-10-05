@@ -47,7 +47,7 @@ export const articles: Article[] = [
     slug: "biporal-banana-island",
     title: "BIPORAL × SEA GULL BAND",
     category: "Performance",
-    date: "2026-10-05",
+    date: "2026-10-03",
     excerpt:
       "When the Carnival Came to Banana Island. Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar to Lagos.",
     image: img.biporalHero,
