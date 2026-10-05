@@ -412,6 +412,7 @@ function Home() {
               Meet the leadership <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+          </div>
         </div>
       </section>
 
