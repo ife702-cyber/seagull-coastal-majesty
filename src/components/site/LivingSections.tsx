@@ -4,6 +4,7 @@ import { ArrowRight, Play, Quote, Sparkles } from "lucide-react";
 import { useSiteContent, useSiteSetting, type QuoteSettings, type SiteContent } from "@/lib/site-content";
 import { img } from "@/assets/images";
 import { biporalMedia } from "@/assets/biporal";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 function ExternalOrInternal({
   href,
