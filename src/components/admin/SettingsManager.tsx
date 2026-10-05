@@ -35,7 +35,7 @@ const groups: { key: string; label: string; help: string; fields: { name: string
   {
     key: "quote_of_the_week",
     label: "Quote of the week",
-    help: "Shown beside This Week at Seagull.",
+    help: "Shown beside Last Week at Seagull.",
     fields: [
       { name: "quote", label: "Quote", type: "textarea" },
       { name: "attribution", label: "Attribution" },

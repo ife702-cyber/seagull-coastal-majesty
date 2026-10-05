@@ -23,7 +23,7 @@ export type SiteContent = {
 
 /** Content types available in the admin dashboard. */
 export const contentTypes = [
-  { value: "weekly_update", label: "This Week at Seagull" },
+  { value: "weekly_update", label: "Last Week at Seagull" },
   { value: "event", label: "Upcoming Event" },
   { value: "behind_the_scenes", label: "Behind the Scenes" },
   { value: "member_spotlight", label: "Member Spotlight" },
