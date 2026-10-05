@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Quote, Sparkles } from "lucide-react";
 import { useSiteContent, useSiteSetting, type QuoteSettings, type SiteContent } from "@/lib/site-content";
 import { img } from "@/assets/images";
+import { biporalMedia } from "@/assets/biporal";
 
 function ExternalOrInternal({
   href,
