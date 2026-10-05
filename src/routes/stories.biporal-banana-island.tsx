@@ -100,33 +100,33 @@ function BiporalStory() {
         </header>
 
         <section className="bg-[color:var(--ivory-deep)]">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 md:py-28">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 md:py-32">
             <div className="mx-auto max-w-3xl text-center">
               <div className="eyebrow">The featured film</div>
-              <h2 className="mt-5 font-display text-4xl leading-[1.03] text-crimson sm:text-5xl">
+              <h2 className="mt-5 font-display text-4xl leading-[1.08] text-crimson sm:text-6xl">
                 A little piece of Calabar came to Banana Island.
               </h2>
-              <div className="gold-line mx-auto mt-7 w-20" />
-              <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-foreground/75">
+              <div className="gold-line mx-auto mt-8 w-12" />
+              <p className="mx-auto mt-8 max-w-xl text-base font-light leading-relaxed text-foreground/65 sm:text-lg">
                 What started as another performance quickly became one of the night&apos;s standout moments.
               </p>
             </div>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:items-start">
+            <div className="mt-16 grid gap-12 sm:grid-cols-3 sm:items-start md:mt-24">
               {biporalMedia.featureFilms.map((film, index) => (
                 <figure
                   key={film.src}
-                  className={`${index === 0 ? "sm:col-span-2 sm:mx-auto sm:w-3/5 lg:col-span-4 lg:w-full" : "lg:col-span-4"} ${index === 1 ? "lg:mt-16" : ""}`}
+                  className={`group ${index === 0 ? "sm:mt-16" : index === 1 ? "sm:-mt-8" : "sm:mt-32"}`}
                 >
                   <MediaVideo
                     src={film.src}
                     poster={film.poster}
                     label={`BIPORAL featured performance film ${index + 1}`}
                     orientation="portrait"
-                    className="w-full shadow-[var(--shadow-elegant)]"
+                    className={`w-full ring-1 ring-border/40 transition duration-500 group-hover:-translate-y-1 ${index === 1 ? "shadow-[var(--shadow-elegant)]" : "shadow-lg"}`}
                   />
-                  <figcaption className="mt-4 flex items-center justify-between border-t border-border/70 pt-3 text-[10px] uppercase tracking-[0.18em] text-foreground/60">
-                    <span>Film {String(index + 1).padStart(2, "0")}</span>
-                    <span>Banana Island</span>
+                  <figcaption className="mt-6 flex items-center justify-between border-b border-crimson/10 pb-4 text-[10px] uppercase tracking-[0.18em]">
+                    <span className="font-semibold text-crimson">Film {String(index + 1).padStart(2, "0")}</span>
+                    <span className="font-light text-foreground/45">Banana Island</span>
                   </figcaption>
                 </figure>
               ))}
