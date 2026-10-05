@@ -30,8 +30,8 @@ import kingQueenCandid from "./biporal-king-queen-candid.mp4.asset.json";
 import kingQueenCandidPoster from "./biporal-king-queen-candid-poster.jpg.asset.json";
 import queenBackstage from "./biporal-queen-backstage.mp4.asset.json";
 import queenBackstagePoster from "./biporal-queen-backstage-poster.jpg.asset.json";
-import processionClose from "./biporal-procession-close.mp4.asset.json";
 import processionClosePoster from "./biporal-procession-close-poster.jpg.asset.json";
+import processionCloseMuted from "./media/biporal-procession-close-muted.mp4";
 import queenGuest from "./biporal-queen-guest.jpeg.asset.json";
 
 export const biporalMedia = {
@@ -58,7 +58,7 @@ export const biporalMedia = {
     costumeDetail: { src: costumeDetail.url, poster: costumeDetailPoster.url, orientation: "landscape" },
     kingQueenCandid: { src: kingQueenCandid.url, poster: kingQueenCandidPoster.url, orientation: "portrait" },
     queenBackstage: { src: queenBackstage.url, poster: queenBackstagePoster.url, orientation: "portrait" },
-    processionClose: { src: processionClose.url, poster: processionClosePoster.url, orientation: "portrait" },
+    processionClose: { src: processionCloseMuted, poster: processionClosePoster.url, orientation: "portrait" },
     queenGuest: queenGuest.url,
   },
 } as const;
