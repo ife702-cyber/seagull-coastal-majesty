@@ -58,7 +58,7 @@ export const biporalMedia = {
     costumeDetail: { src: costumeDetail.url, poster: costumeDetailPoster.url, orientation: "landscape" },
     kingQueenCandid: { src: kingQueenCandid.url, poster: kingQueenCandidPoster.url, orientation: "portrait" },
     queenBackstage: { src: queenBackstage.url, poster: queenBackstagePoster.url, orientation: "portrait" },
-    processionClose: { src: processionClose.url, poster: processionClosePoster.url, orientation: "portrait" },
+    processionClose: { src: processionCloseMuted, poster: processionClosePoster.url, orientation: "portrait" },
     queenGuest: queenGuest.url,
   },
 } as const;
