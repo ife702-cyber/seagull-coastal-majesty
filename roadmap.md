@@ -1,7 +1,7 @@
 # Gallery update roadmap
 
-- [ ] Replace the BIPORAL featured film with the three newly supplied portrait videos, preserving their native format and improving presentation quality.
-- [ ] Verify the new three-film sequence on desktop and mobile.
+- [x] Replace the BIPORAL featured film with the three newly supplied portrait videos, preserving their native format and improving presentation quality.
+- [x] Verify the new three-film sequence on desktop and mobile.
 - [x] Add the latest BIPORAL photographs and native-format videos to the shared media collection.
 - [x] Enrich the BIPORAL story and gallery with a more varied editorial media rhythm.
 - [x] Verify native video proportions, desktop/mobile layouts, playback, and navigation.
