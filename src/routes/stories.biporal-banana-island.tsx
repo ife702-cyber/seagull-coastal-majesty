@@ -214,7 +214,7 @@ function BiporalStory() {
           </div>
         </section>
 
-        <section className="bg-crimson text-ivory">
+        <section className="bg-carnival-bright text-ivory">
           <div className="mx-auto max-w-5xl px-5 py-24 text-center sm:px-6 md:py-36">
             <div className="eyebrow !text-gold">BIPORAL · 3rd of October, 2026</div>
             <h2 className="mt-5 font-display text-5xl leading-[0.98] text-ivory sm:text-7xl">THE CARNIVAL NEVER REALLY STOPS.</h2>
