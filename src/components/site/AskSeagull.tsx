@@ -11,9 +11,9 @@ import { SeagullMark } from "@/components/site/Logo";
 const KEY = "seagull-assistant-conversation";
 const SUGGESTIONS = [
   "When was Seagull Band founded?",
-  "What were your recent carnival themes?",
+  "Who leads Seagull Band?",
   "Tell me about the BIPORAL performance",
-  "How can I join the band?",
+  "What were your recent carnival themes?",
 ];
 
 function newId() {
@@ -70,7 +70,7 @@ export function AskSeagull() {
             </span>
             <div className="flex-1">
               <p className="font-display text-xl leading-none">Ask Seagull</p>
-              <p className="mt-1 text-xs text-ivory/75">History, performances and awards</p>
+              <p className="mt-1 text-xs text-ivory/75">History, leadership and performances</p>
             </div>
             <button type="button" onClick={reset} aria-label="Start a new conversation" className="rounded-full p-2 hover:bg-ivory/10">
               <RotateCcw className="size-4" />
@@ -172,7 +172,7 @@ function ChatWindow({ conversationId, initial }: { conversationId: string; initi
             ref={inputRef}
             value={text}
             onChange={(e) => setText(e.currentTarget.value)}
-            placeholder="Ask about our history, themes, awards…"
+            placeholder="Ask about our history, leaders, performances…"
             autoFocus
           />
           <PromptInputFooter className="justify-end">

@@ -10,3 +10,6 @@
 <!-- LOVABLE:END -->
 
 - Keep event editorial media centralized in dedicated asset modules so homepage, story, news, and gallery references stay consistent.
+
+- The "Ask Seagull" visitor assistant builds its knowledge from the site's own page and content source files at request time, so answers stay in sync with published content without a separate knowledge store.
+- Assistant conversations are stored server-side only (no public read access); visitors are identified by a random conversation ID kept in their browser.
