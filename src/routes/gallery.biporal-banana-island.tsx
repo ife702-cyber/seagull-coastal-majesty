@@ -22,10 +22,10 @@ export const Route = createFileRoute("/gallery/biporal-banana-island")({
   component: BiporalGallery,
 });
 
-function Film({ src, poster, label, className = "", orientation }: { src: string; poster?: string; label: string; className?: string; orientation: "portrait" | "landscape" }) {
+function Film({ src, poster, label, className = "", orientation, muted = false }: { src: string; poster?: string; label: string; className?: string; orientation: "portrait" | "landscape"; muted?: boolean }) {
   return (
     <div className={`relative overflow-hidden bg-charcoal ${orientation === "portrait" ? "aspect-[9/16]" : "aspect-video"} ${className}`}>
-      <video src={src} poster={poster} controls playsInline preload="metadata" aria-label={label} className="h-full w-full object-contain" />
+      <video src={src} poster={poster} controls playsInline preload="metadata" aria-label={label} muted={muted} onLoadedMetadata={(e) => { if (muted) e.currentTarget.muted = true; }} className="h-full w-full object-contain" />
       <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 bg-charcoal/75 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-ivory backdrop-blur-sm"><Play className="h-3 w-3 fill-current" /> Film</span>
     </div>
   );
@@ -109,7 +109,7 @@ function BiporalGallery() {
               <div className="lg:col-span-3 lg:col-start-10"><p className="font-display text-3xl leading-tight text-crimson">A night of colour, ceremony and shared energy.</p><p className="mt-5 leading-relaxed text-foreground/75">Every frame carries the warmth and movement of a significant Sea Gull performance beyond Calabar.</p></div>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-12 md:items-start">
-              <Film src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers moving through the BIPORAL night" orientation="portrait" className="mx-auto w-full max-w-[28rem] md:col-span-5" />
+              <Film src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers moving through the BIPORAL night" orientation="portrait" muted className="mx-auto w-full max-w-[28rem] md:col-span-5" />
               <div className="grid grid-cols-2 gap-5 md:col-span-7 md:pt-16">
                 <img src={biporalMedia.stage[5]} alt="Sea Gull performers under the BIPORAL stage lights" loading="lazy" decoding="async" className="aspect-square h-full w-full object-cover" />
                 <img src={biporalMedia.stage[6]} alt="BIPORAL performance finale in Banana Island" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full object-cover" />
