@@ -45,7 +45,7 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: "biporal-banana-island",
-    title: "BIPORAL × SEA GULL BAND",
+    title: "BIPORAL × SEAGULL BAND",
     category: "Performance",
     date: "2026-10-03",
     excerpt:

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/stories/biporal-banana-island")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "BIPORAL × SEA GULL BAND",
+          headline: "BIPORAL × SEAGULL BAND",
           alternativeHeadline: "When the Carnival Came to Banana Island",
           datePublished: "2026-10-03",
           mainEntityOfPage: URL,
@@ -90,7 +90,7 @@ function BiporalStory() {
             <div className="max-w-5xl reveal">
               <div className="eyebrow !text-gold">Banana Island, Lagos · 3rd of October, 2026</div>
               <h1 className="mt-5 font-display text-[3.25rem] leading-[0.92] text-ivory sm:text-7xl lg:text-8xl">
-                BIPORAL ×<br />SEA GULL BAND
+                BIPORAL ×<br />SEAGULL BAND
               </h1>
               <p className="mt-6 max-w-2xl font-display text-2xl leading-tight text-ivory sm:text-4xl">
                 When the Carnival Came to Banana Island

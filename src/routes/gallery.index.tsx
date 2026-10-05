@@ -127,7 +127,7 @@ function Gallery() {
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/35 to-charcoal/10" />
           <div className="relative flex min-h-[38rem] flex-col justify-end p-6 sm:p-10 md:min-h-[44rem] md:p-14">
             <div className="eyebrow !text-gold">Featured</div>
-            <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.95] text-ivory sm:text-6xl lg:text-8xl">BIPORAL × SEA GULL BAND</h1>
+            <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.95] text-ivory sm:text-6xl lg:text-8xl">BIPORAL × SEAGULL BAND</h1>
             <p className="mt-5 font-display text-2xl text-ivory sm:text-3xl">When the Carnival Came to Banana Island</p>
             <p className="mt-3 text-sm text-ivory/80">Banana Island, Lagos · 3rd of October, 2026</p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/80">Seagull Band brought the energy, colour and spectacle of Carnival Calabar to Banana Island for the BIPORAL event.</p>

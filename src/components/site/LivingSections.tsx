@@ -74,7 +74,7 @@ export function ThisWeekSection() {
         <div className="lg:pl-4">
           <div className="eyebrow !text-carnival">Last Week · 3rd of October, 2026</div>
           <h3 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance">
-            BIPORAL × SEA GULL BAND
+            BIPORAL × SEAGULL BAND
           </h3>
           <p className="mt-3 font-display text-xl sm:text-2xl leading-snug text-foreground">
             When the Carnival Came to Banana Island
