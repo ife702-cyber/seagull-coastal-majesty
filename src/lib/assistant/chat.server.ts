@@ -104,6 +104,7 @@ export async function handleChat(request: Request) {
   return withLovableAiGatewayRunIdHeader(
     result.toUIMessageStreamResponse({
       originalMessages: messages,
+      generateMessageId: () => crypto.randomUUID(),
       sendReasoning: false,
       onFinish: async ({ responseMessage }) => {
         await saveMessages(conversationId, [responseMessage]);
