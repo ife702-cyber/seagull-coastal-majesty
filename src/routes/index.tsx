@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Two decades of cultural excellence. Join the band, sponsor the movement, or witness the 2026 procession, Rethinking Our Collective Destiny.",
+          "Two decades of cultural excellence. Join the band, sponsor the movement, or explore Sea Gull's cultural journey.",
       },
       { property: "og:image", content: img.hero },
       { name: "twitter:image", content: img.hero },
