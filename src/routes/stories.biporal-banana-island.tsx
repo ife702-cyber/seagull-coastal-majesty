@@ -51,7 +51,7 @@ export const Route = createFileRoute("/stories/biporal-banana-island")({
 
 function MediaVideo({ src, poster, label, className = "", orientation }: { src: string; poster?: string; label: string; className?: string; orientation: "portrait" | "landscape" }) {
   return (
-    <div className={`relative overflow-hidden bg-charcoal ${orientation === "portrait" ? "aspect-[9/16]" : "aspect-video"} ${className}`}>
+    <div className={`relative overflow-hidden rounded-[1.75rem] bg-charcoal ${orientation === "portrait" ? "aspect-[9/16]" : "aspect-video"} ${className}`}>
       <video
         src={src}
         poster={poster}
@@ -144,9 +144,9 @@ function BiporalStory() {
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-              <img src={biporalMedia.backstage} alt="Sea Gull performer backstage at BIPORAL" loading="lazy" decoding="async" className="min-h-[30rem] w-full object-cover sm:mt-20" />
+              <img src={biporalMedia.backstage} alt="Sea Gull performer backstage at BIPORAL" loading="lazy" decoding="async" className="min-h-[30rem] w-full rounded-[1.75rem] object-cover" />
               <MediaVideo src={biporalMedia.latest.queenBackstage.src} poster={biporalMedia.latest.queenBackstage.poster} label="Sea Gull Queen backstage before the BIPORAL performance" orientation="portrait" />
-              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen sharing a candid moment with a young guest at BIPORAL" loading="lazy" decoding="async" className="min-h-[26rem] w-full object-cover sm:col-span-2 sm:w-2/3 sm:justify-self-end" />
+              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen sharing a candid moment with a young guest at BIPORAL" loading="lazy" decoding="async" className="min-h-[26rem] w-full rounded-[1.75rem] object-cover sm:col-span-2" />
             </div>
           </div>
         </section>
@@ -193,8 +193,8 @@ function BiporalStory() {
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:pt-24">
-              <img src={biporalMedia.backstage} alt="Performer candid at the BIPORAL event" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full object-cover" />
-              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen with a young guest at Banana Island" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full object-cover sm:mt-20" />
+              <img src={biporalMedia.backstage} alt="Performer candid at the BIPORAL event" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full rounded-[1.75rem] object-cover" />
+              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen with a young guest at Banana Island" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full rounded-[1.75rem] object-cover" />
               <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers arriving through the BIPORAL crowd" orientation="portrait" className="sm:col-span-2 sm:mx-auto sm:w-2/3" />
             </div>
           </div>
@@ -209,12 +209,12 @@ function BiporalStory() {
                 Sea Gull Band was born from the spirit of Carnival Calabar, but its story has never belonged to one street or one day on the calendar. Wherever the band performs, it carries a piece of Cross River with it: its colour, creativity, rhythm and sense of spectacle.
               </p>
             </div>
-            <img src={biporalMedia.performer} alt="Sea Gull performer carrying the colour and spectacle of Calabar to Lagos" loading="lazy" decoding="async" className="mx-auto mt-14 max-h-[52rem] w-full max-w-4xl object-cover object-top" />
+            <img src={biporalMedia.performer} alt="Sea Gull performer carrying the colour and spectacle of Calabar to Lagos" loading="lazy" decoding="async" className="mx-auto mt-14 max-h-[52rem] w-full max-w-4xl rounded-[1.75rem] object-cover object-top" />
             <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers moving through the BIPORAL night" orientation="portrait" className="mx-auto mt-10 w-full max-w-[28rem]" />
           </div>
         </section>
 
-        <section className="bg-charcoal text-ivory">
+        <section className="bg-crimson text-ivory">
           <div className="mx-auto max-w-5xl px-5 py-24 text-center sm:px-6 md:py-36">
             <div className="eyebrow !text-gold">BIPORAL · 3rd of October, 2026</div>
             <h2 className="mt-5 font-display text-5xl leading-[0.98] text-ivory sm:text-7xl">THE CARNIVAL NEVER REALLY STOPS.</h2>
