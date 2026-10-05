@@ -46,6 +46,7 @@ const sections: Section[] = [
     title: "BIPORAL — BANANA ISLAND",
     items: [
       { type: "video", src: biporalMedia.performance, poster: biporalMedia.featuredPoster, alt: "Sea Gull Band performing at BIPORAL", caption: "Performance: Sea Gull brings Carnival Calabar to Banana Island.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "col-span-2 row-span-2" },
+      { type: "video", src: biporalMedia.featured, poster: biporalMedia.featuredPoster, alt: "BIPORAL featured performance film", caption: "Performance: the full featured edit from Sea Gull Band's night at BIPORAL.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "row-span-2" },
       { type: "image", src: biporalMedia.hero, alt: "Sea Gull Band King and Queen at BIPORAL", caption: "People: the King and Queen in ceremonial crimson and gold.", credit: "Photo: Sea Gull Band Media Team, October 2026", span: "row-span-2" },
       { type: "video", src: biporalMedia.backstageVideo, poster: biporalMedia.backstage, alt: "Performers preparing backstage at BIPORAL", caption: "Behind the Scenes: the transformation before Sea Gull takes the stage.", credit: "Video: Sea Gull Band Media Team, October 2026", span: "row-span-2" },
       { type: "image", src: biporalMedia.performer, alt: "Sea Gull performer in gold and crimson at BIPORAL", caption: "People: a performer carries the colour of Calabar into the night.", credit: "Photo: Sea Gull Band Media Team, October 2026", span: "" },
@@ -198,8 +199,8 @@ function Gallery() {
         </p>
       </section>
 
-      {sections.map((section) => (
-        <section key={section.title} className="mx-auto max-w-7xl px-6 pb-20 md:pb-28">
+      {sections.map((section, sectionIndex) => (
+        <section id={sectionIndex === 0 ? "biporal" : undefined} key={section.title} className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-20 md:pb-28">
           <div className="mb-8 md:mb-10">
             <div className="eyebrow">{section.eyebrow}</div>
             <h2 className="mt-2 font-display text-3xl md:text-4xl text-crimson leading-tight">{section.title}</h2>
@@ -215,13 +216,11 @@ function Gallery() {
                   className={`group relative overflow-hidden rounded-sm ${it.span}`}
                 >
                   {it.type === "video" ? (
-                    <video
-                      src={it.src}
-                      poster={it.poster}
-                      muted
-                      loop
-                      playsInline
-                      autoPlay
+                    <img
+                      src={it.poster}
+                      alt={it.alt}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
                   ) : (

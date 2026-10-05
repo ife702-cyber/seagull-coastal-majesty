@@ -197,7 +197,7 @@ function BiporalStory() {
               BIPORAL was another chapter in the journey. And if this performance was anything to go by, there is plenty more to come.
             </p>
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-              <Link to="/gallery" className="inline-flex items-center justify-center gap-3 bg-gold px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-charcoal transition hover:bg-ivory">
+              <Link to="/gallery" hash="biporal" className="inline-flex items-center justify-center gap-3 bg-gold px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-charcoal transition hover:bg-ivory">
                 Explore the Gallery <ArrowRight className="h-4 w-4" />
               </Link>
               <a href={socialLinks.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 border border-ivory/40 px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-ivory transition hover:border-gold hover:text-gold">

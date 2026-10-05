@@ -166,7 +166,7 @@ export const sortedArticles = [...articles].sort(
 );
 
 /** Internal stories that own an article page (published or coming soon). */
-export const storyArticles = sortedArticles.filter((a) => !a.externalUrl);
+export const storyArticles = sortedArticles.filter((a) => !a.externalUrl && !a.storyPath);
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);
