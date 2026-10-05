@@ -28,6 +28,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewsIndexRouteImport } from './routes/news.index'
+import { Route as StoriesBiporalBananaIslandRouteImport } from './routes/stories.biporal-banana-island'
 import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as BeyondTouringExhibitionRouteImport } from './routes/beyond/touring-exhibition'
 import { Route as BeyondGullNestRouteImport } from './routes/beyond/gull-nest'
@@ -136,6 +137,12 @@ const NewsIndexRoute = NewsIndexRouteImport.update({
   path: '/news/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoriesBiporalBananaIslandRoute =
+  StoriesBiporalBananaIslandRouteImport.update({
+    id: '/stories/biporal-banana-island',
+    path: '/stories/biporal-banana-island',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const NewsSlugRoute = NewsSlugRouteImport.update({
   id: '/news/$slug',
   path: '/news/$slug',
@@ -232,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/stories/biporal-banana-island': typeof StoriesBiporalBananaIslandRoute
   '/news/': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -265,6 +273,7 @@ export interface FileRoutesByTo {
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/stories/biporal-banana-island': typeof StoriesBiporalBananaIslandRoute
   '/news': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -300,6 +309,7 @@ export interface FileRoutesById {
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/news/$slug': typeof NewsSlugRoute
+  '/stories/biporal-banana-island': typeof StoriesBiporalBananaIslandRoute
   '/news/': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
+    | '/stories/biporal-banana-island'
     | '/news/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -368,6 +379,7 @@ export interface FileRouteTypes {
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
+    | '/stories/biporal-banana-island'
     | '/news'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -402,6 +414,7 @@ export interface FileRouteTypes {
     | '/beyond/gull-nest'
     | '/beyond/touring-exhibition'
     | '/news/$slug'
+    | '/stories/biporal-banana-island'
     | '/news/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -436,6 +449,7 @@ export interface RootRouteChildren {
   BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondTouringExhibitionRoute: typeof BeyondTouringExhibitionRoute
   NewsSlugRoute: typeof NewsSlugRoute
+  StoriesBiporalBananaIslandRoute: typeof StoriesBiporalBananaIslandRoute
   NewsIndexRoute: typeof NewsIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -581,6 +595,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stories/biporal-banana-island': {
+      id: '/stories/biporal-banana-island'
+      path: '/stories/biporal-banana-island'
+      fullPath: '/stories/biporal-banana-island'
+      preLoaderRoute: typeof StoriesBiporalBananaIslandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/news/$slug': {
       id: '/news/$slug'
       path: '/news/$slug'
@@ -711,6 +732,7 @@ const rootRouteChildren: RootRouteChildren = {
   BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondTouringExhibitionRoute: BeyondTouringExhibitionRoute,
   NewsSlugRoute: NewsSlugRoute,
+  StoriesBiporalBananaIslandRoute: StoriesBiporalBananaIslandRoute,
   NewsIndexRoute: NewsIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
