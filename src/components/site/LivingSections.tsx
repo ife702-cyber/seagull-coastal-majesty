@@ -4,6 +4,7 @@ import { ArrowRight, Play, Quote, Sparkles } from "lucide-react";
 import { useSiteContent, useSiteSetting, type QuoteSettings, type SiteContent } from "@/lib/site-content";
 import { img } from "@/assets/images";
 import { biporalMedia } from "@/assets/biporal";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 function ExternalOrInternal({
   href,
@@ -32,6 +33,7 @@ function ExternalOrInternal({
 export function ThisWeekSection() {
   const { data: updates } = useSiteContent("weekly_update");
   const { data: quote } = useSiteSetting<QuoteSettings>("quote_of_the_week");
+  const [filmOpen, setFilmOpen] = useState(false);
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
@@ -42,7 +44,12 @@ export function ThisWeekSection() {
 
       <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <div className="group relative overflow-hidden rounded-3xl ring-1 ring-border/40">
+          <button
+            type="button"
+            onClick={() => setFilmOpen(true)}
+            aria-label="Play the King and Queen film from BIPORAL"
+            className="group relative block w-full cursor-pointer overflow-hidden rounded-3xl ring-1 ring-border/40 text-left"
+          >
             <div className="aspect-[4/3] sm:aspect-[5/4]">
               <img
                 src={biporalMedia.hero}
@@ -54,9 +61,25 @@ export function ThisWeekSection() {
             </div>
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,16,24,0.35),transparent_45%)]" />
             <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-ivory">
-              <Play className="h-4 w-4 fill-current" /> Film and story
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson/90 ring-1 ring-ivory/30 transition group-hover:scale-110">
+                <Play className="h-4 w-4 fill-current" />
+              </span>
+              Film and story
             </span>
-          </div>
+          </button>
+          <Dialog open={filmOpen} onOpenChange={setFilmOpen}>
+            <DialogContent className="max-w-sm border-none bg-transparent p-0 shadow-none sm:max-w-md">
+              <DialogTitle className="sr-only">King and Queen at BIPORAL</DialogTitle>
+              <video
+                src={biporalMedia.latest.kingQueenCandid.src}
+                poster={biporalMedia.latest.kingQueenCandid.poster}
+                controls
+                autoPlay
+                playsInline
+                className="aspect-[9/16] w-full rounded-2xl object-cover ring-1 ring-border/40"
+              />
+            </DialogContent>
+          </Dialog>
           <div className="mt-3 grid grid-cols-3 gap-3" aria-hidden>
             {[biporalMedia.latest.queenGuest, biporalMedia.stage[0], biporalMedia.stage[3]].map((image) => (
               <img
