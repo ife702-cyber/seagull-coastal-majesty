@@ -191,11 +191,6 @@ function BiporalStory() {
               <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers arriving through the BIPORAL crowd" orientation="portrait" className="sm:col-span-2 sm:mx-auto sm:w-2/3" />
             </div>
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
-            {biporalMedia.stage.slice(1, 5).map((image, index) => (
-              <img key={image} src={image} alt={`Sea Gull ensemble and audience moment ${index + 1} at BIPORAL`} loading="lazy" decoding="async" className={`h-full w-full object-cover ${index % 2 === 0 ? "aspect-[3/4] sm:mt-10" : "aspect-square"}`} />
-            ))}
-          </div>
         </section>
 
         <section className="border-y border-border/60 bg-[color:var(--ivory-deep)]">
