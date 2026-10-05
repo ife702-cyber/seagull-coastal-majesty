@@ -99,11 +99,6 @@ function BiporalGallery() {
               <Film src={biporalMedia.latest.kingQueenCandid.src} poster={biporalMedia.latest.kingQueenCandid.poster} label="Sea Gull King and Queen candid moment at BIPORAL" orientation="portrait" />
             </div>
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5 lg:grid-cols-12">
-            {biporalMedia.stage.slice(1, 5).map((image, index) => (
-              <img key={image} src={image} alt={`Sea Gull ensemble performance moment ${index + 1} at BIPORAL`} loading="lazy" decoding="async" className={`aspect-square h-full w-full object-cover ${index % 2 === 0 ? "lg:col-span-4" : "lg:col-span-2"}`} />
-            ))}
-          </div>
         </section>
 
         <section className="bg-[color:var(--ivory-deep)]">
