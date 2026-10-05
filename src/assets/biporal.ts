@@ -18,6 +18,12 @@ import stageSeven from "./biporal-stage-07.jpg.asset.json";
 import widePerformanceOne from "./biporal-wide-performance-01.mp4.asset.json";
 import widePerformanceTwo from "./biporal-wide-performance-02.mp4.asset.json";
 import fullPerformanceVertical from "./biporal-full-performance-vertical.mp4.asset.json";
+import featureFilmOne from "./biporal-feature-film-01.mp4.asset.json";
+import featureFilmOnePoster from "./biporal-feature-film-01-poster.jpg.asset.json";
+import featureFilmTwo from "./biporal-feature-film-02.mp4.asset.json";
+import featureFilmTwoPoster from "./biporal-feature-film-02-poster.jpg.asset.json";
+import featureFilmThree from "./biporal-feature-film-03.mp4.asset.json";
+import featureFilmThreePoster from "./biporal-feature-film-03-poster.jpg.asset.json";
 
 export const biporalMedia = {
   hero: hero.url,
@@ -34,4 +40,9 @@ export const biporalMedia = {
   widePerformanceOne: widePerformanceOne.url,
   widePerformanceTwo: widePerformanceTwo.url,
   fullPerformanceVertical: fullPerformanceVertical.url,
+  featureFilms: [
+    { src: featureFilmOne.url, poster: featureFilmOnePoster.url },
+    { src: featureFilmTwo.url, poster: featureFilmTwoPoster.url },
+    { src: featureFilmThree.url, poster: featureFilmThreePoster.url },
+  ],
 } as const;
