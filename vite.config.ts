@@ -22,17 +22,15 @@ export default defineConfig({
   vite: {
     plugins: [mcpPlugin()],
     resolve: {
-      alias: {
-        "entities/lib/decode.js": path.resolve(
-          import.meta.dirname,
-          "node_modules/entities/lib/decode.js",
-        ),
-        "entities/lib/encode.js": path.resolve(
-          import.meta.dirname,
-          "node_modules/entities/lib/encode.js",
-        ),
-        entities: path.resolve(import.meta.dirname, "node_modules/entities"),
-      },
+      alias: [
+        {
+          find: /^entities\/(decode|escape)$/,
+          replacement: path.resolve(import.meta.dirname, "node_modules/parse5/node_modules/entities/dist/esm/$1.js"),
+        },
+        { find: "entities/lib/decode.js", replacement: path.resolve(import.meta.dirname, "node_modules/entities/lib/decode.js") },
+        { find: "entities/lib/encode.js", replacement: path.resolve(import.meta.dirname, "node_modules/entities/lib/encode.js") },
+        { find: /^entities$/, replacement: path.resolve(import.meta.dirname, "node_modules/entities") },
+      ],
     },
   },
 });
