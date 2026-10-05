@@ -212,3 +212,23 @@
 }
 .input::placeholder { color: rgba(250, 248, 245, 0.75); }
 .input:focus { outline: none; border-color: var(--gold); background-color: rgba(250, 248, 245, 0.1); }
+
+/* Soft, modern media frames site-wide (full-bleed backgrounds excluded) */
+@layer components {
+  main :is(img, video):not(.absolute):not([class*="inset-0"]):not([aria-hidden="true"]) {
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--foreground) 35%, transparent);
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s ease;
+  }
+  main :is(figure, a, button, div):hover > :is(img, video):not(.absolute):not([class*="inset-0"]):not([aria-hidden="true"]) {
+    transform: translateY(-4px) scale(1.015);
+    box-shadow: 0 28px 60px -28px color-mix(in oklab, var(--foreground) 45%, transparent);
+    filter: saturate(1.08);
+  }
+  main :is(figure, [class*="overflow-hidden"]):has(> :is(img, video):not(.absolute)) {
+    border-radius: 1.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    main :is(img, video) { transition: none !important; transform: none !important; }
+  }
+}
