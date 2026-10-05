@@ -160,18 +160,25 @@ function BiporalStory() {
                 And then, the room changed. Sea Gull brought the spectacle of Carnival Calabar into an entirely different setting, turning the evening into a celebration of movement, culture and performance.
               </p>
             </div>
-            <div className="mt-14 grid gap-5 md:grid-cols-12">
-              <div className="space-y-5 md:col-span-7">
-                <MediaVideo src={biporalMedia.latest.costumeDetail.src} poster={biporalMedia.latest.costumeDetail.poster} label="BIPORAL costume details before the performance" orientation="landscape" />
-                <div className="grid grid-cols-2 gap-5">
-                  <img src={biporalMedia.stage[0]} alt="The Sea Gull ensemble at BIPORAL" loading="lazy" decoding="async" className="aspect-square h-full w-full object-cover" />
-                  <img src={biporalMedia.stage[3]} alt="Sea Gull performers beneath vivid stage lights" loading="lazy" decoding="async" className="aspect-square h-full w-full object-cover" />
-                </div>
-              </div>
-              <div className="grid gap-5 md:col-span-5">
-                <MediaVideo src={biporalMedia.latest.queenBackstage.src} poster={biporalMedia.latest.queenBackstage.poster} label="Sea Gull Queen before the BIPORAL performance" orientation="portrait" />
-                <MediaVideo src={biporalMedia.latest.kingQueenCandid.src} poster={biporalMedia.latest.kingQueenCandid.poster} label="Sea Gull King and Queen together at BIPORAL" orientation="portrait" />
-              </div>
+            <div className="mt-14 grid items-start gap-5 md:grid-cols-12">
+              {biporalMedia.featureFilms.map((film, index) => (
+                <figure
+                  key={film.src}
+                  className={`group ${index === 0 ? "md:col-span-5" : index === 1 ? "md:col-span-4 md:mt-16" : "md:col-span-3 md:mt-8"}`}
+                >
+                  <MediaVideo
+                    src={film.src}
+                    poster={film.poster}
+                    label={`Sea Gull Band performance at BIPORAL, film ${index + 1}`}
+                    orientation="portrait"
+                    className={`w-full ring-1 ring-ivory/25 transition duration-500 group-hover:-translate-y-1 ${index === 1 ? "shadow-[var(--shadow-elegant)]" : "shadow-lg"}`}
+                  />
+                  <figcaption className="mt-4 flex items-center justify-between border-b border-ivory/15 pb-3 text-[10px] uppercase tracking-[0.18em]">
+                    <span className="font-semibold text-gold">Film {String(index + 1).padStart(2, "0")}</span>
+                    <span className="font-light text-ivory/55">Banana Island</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
