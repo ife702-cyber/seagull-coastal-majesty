@@ -72,14 +72,14 @@ export function ThisWeekSection() {
         </div>
 
         <div className="lg:pl-4">
-          <div className="eyebrow !text-carnival">Last Week · October 2026</div>
+          <div className="eyebrow !text-carnival">Last Week · 3rd of October, 2026</div>
           <h3 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance">
             BIPORAL × SEA GULL BAND
           </h3>
           <p className="mt-3 font-display text-xl sm:text-2xl leading-snug text-foreground">
             When the Carnival Came to Banana Island
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">Banana Island, Lagos · October 2026</p>
+          <p className="mt-2 text-sm text-muted-foreground">Banana Island, Lagos · 3rd of October, 2026</p>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
             <p>
               Last week, Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar

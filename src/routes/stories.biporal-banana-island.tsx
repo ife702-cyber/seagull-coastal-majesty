@@ -88,7 +88,7 @@ function BiporalStory() {
               <span>BIPORAL</span>
             </nav>
             <div className="max-w-5xl reveal">
-              <div className="eyebrow !text-gold">Banana Island, Lagos · October 2026</div>
+              <div className="eyebrow !text-gold">Banana Island, Lagos · 3rd of October, 2026</div>
               <h1 className="mt-5 font-display text-[3.25rem] leading-[0.92] text-ivory sm:text-7xl lg:text-8xl">
                 BIPORAL ×<br />SEA GULL BAND
               </h1>
@@ -215,7 +215,7 @@ function BiporalStory() {
 
         <section className="bg-charcoal text-ivory">
           <div className="mx-auto max-w-5xl px-5 py-24 text-center sm:px-6 md:py-36">
-            <div className="eyebrow !text-gold">BIPORAL · October 2026</div>
+            <div className="eyebrow !text-gold">BIPORAL · 3rd of October, 2026</div>
             <h2 className="mt-5 font-display text-5xl leading-[0.98] text-ivory sm:text-7xl">THE CARNIVAL NEVER REALLY STOPS.</h2>
             <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ivory/75">
               BIPORAL was another chapter in the journey. And if this performance was anything to go by, there is plenty more to come.

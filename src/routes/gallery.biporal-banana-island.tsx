@@ -51,7 +51,7 @@ function BiporalGallery() {
           <div className="relative mx-auto flex min-h-[86svh] max-w-7xl flex-col justify-end px-5 pb-14 pt-32 sm:px-6 md:pb-20">
             <Link to="/gallery" className="mb-auto inline-flex w-fit items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-ivory/80 transition hover:text-gold"><ArrowLeft className="h-3 w-3" /> Gallery</Link>
             <div className="max-w-5xl reveal">
-              <div className="eyebrow !text-gold">Banana Island, Lagos · October 2026</div>
+              <div className="eyebrow !text-gold">Banana Island, Lagos · 3rd of October, 2026</div>
               <h1 className="mt-5 font-display text-[3.15rem] leading-[0.92] text-ivory sm:text-7xl lg:text-8xl">BIPORAL ×<br />SEA GULL BAND</h1>
             </div>
           </div>
