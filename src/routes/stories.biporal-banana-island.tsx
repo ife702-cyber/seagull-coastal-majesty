@@ -169,7 +169,7 @@ function BiporalStory() {
                 </div>
               </div>
               <div className="grid gap-5 md:col-span-5">
-                <MediaVideo src={biporalMedia.queen} poster={biporalMedia.performer} label="Sea Gull Queen performance moment" orientation="portrait" />
+                <MediaVideo src={biporalMedia.latest.queenBackstage.src} poster={biporalMedia.latest.queenBackstage.poster} label="Sea Gull Queen before the BIPORAL performance" orientation="portrait" />
                 <MediaVideo src={biporalMedia.latest.kingQueenCandid.src} poster={biporalMedia.latest.kingQueenCandid.poster} label="Sea Gull King and Queen together at BIPORAL" orientation="portrait" />
               </div>
             </div>
