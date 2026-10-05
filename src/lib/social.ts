@@ -7,7 +7,7 @@ export const socialLinks = {
   },
   facebook: {
     label: "Facebook",
-    handle: "Sea Gull Band",
+    handle: "Seagull Band",
     url: "https://www.facebook.com/share/1EvgH3FstK/?mibextid=wwXIfr",
   },
   tiktok: {

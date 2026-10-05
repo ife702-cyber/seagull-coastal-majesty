@@ -14,12 +14,12 @@ export const Route = createFileRoute("/news/")({
       {
         name: "description",
         content:
-          "Procession announcements, costume reveals, academy updates and verified press coverage of Sea Gull Band at Carnival Calabar.",
+          "Procession announcements, costume reveals, academy updates and verified press coverage of Seagull Band at Carnival Calabar.",
       },
       { property: "og:title", content: "News & Stories: Seagull Band" },
       {
         property: "og:description",
-        content: "Stories, announcements and press coverage from Sea Gull Band, Calabar.",
+        content: "Stories, announcements and press coverage from Seagull Band, Calabar.",
       },
       { property: "og:image", content: img.history },
       { name: "twitter:image", content: img.history },
@@ -64,7 +64,7 @@ function NewsArchive() {
     <PageShell>
       <PageHeader
         eyebrow="News & Stories"
-        title="Sea Gull in the News."
+        title="Seagull in the News."
         intro="Procession announcements, studio reports, community updates and verified press coverage, published as the season unfolds."
         image={img.history}
       />

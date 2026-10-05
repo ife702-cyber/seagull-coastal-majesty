@@ -9,10 +9,10 @@ const URL = "https://seagullband.org/stories/biporal-banana-island";
 export const Route = createFileRoute("/stories/biporal-banana-island")({
   head: () => ({
     meta: [
-      { title: "BIPORAL × Sea Gull Band: When Carnival Came to Banana Island" },
-      { name: "description", content: "Sea Gull Band brought the colour, movement and spirit of Carnival Calabar to BIPORAL in Banana Island, Lagos." },
-      { property: "og:title", content: "BIPORAL × Sea Gull Band" },
-      { property: "og:description", content: "When the Carnival Came to Banana Island. A cinematic story from Sea Gull Band's BIPORAL performance in Lagos on 3rd of October, 2026." },
+      { title: "BIPORAL × Seagull Band: When Carnival Came to Banana Island" },
+      { name: "description", content: "Seagull Band brought the colour, movement and spirit of Carnival Calabar to BIPORAL in Banana Island, Lagos." },
+      { property: "og:title", content: "BIPORAL × Seagull Band" },
+      { property: "og:description", content: "When the Carnival Came to Banana Island. A cinematic story from Seagull Band's BIPORAL performance in Lagos on 3rd of October, 2026." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: URL },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,8 +28,8 @@ export const Route = createFileRoute("/stories/biporal-banana-island")({
           alternativeHeadline: "When the Carnival Came to Banana Island",
           datePublished: "2026-10-03",
           mainEntityOfPage: URL,
-          author: { "@type": "Organization", name: "Sea Gull Band" },
-          publisher: { "@type": "Organization", name: "Sea Gull Band" },
+          author: { "@type": "Organization", name: "Seagull Band" },
+          publisher: { "@type": "Organization", name: "Seagull Band" },
         }),
       },
       {
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/stories/biporal-banana-island")({
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: "https://seagullband.org/" },
             { "@type": "ListItem", position: 2, name: "Stories", item: "https://seagullband.org/news" },
-            { "@type": "ListItem", position: 3, name: "BIPORAL × Sea Gull Band", item: URL },
+            { "@type": "ListItem", position: 3, name: "BIPORAL × Seagull Band", item: URL },
           ],
         }),
       },
@@ -75,7 +75,7 @@ function BiporalStory() {
         <header className="relative min-h-[88svh] overflow-hidden bg-charcoal">
           <img
             src={biporalMedia.hero}
-            alt="Sea Gull Band King and Queen in red and gold at BIPORAL in Banana Island"
+            alt="Seagull Band King and Queen in red and gold at BIPORAL in Banana Island"
             fetchPriority="high"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-top"
@@ -140,13 +140,13 @@ function BiporalStory() {
               <div className="eyebrow">The story</div>
               <h2 className="mt-4 font-display text-5xl leading-none text-crimson sm:text-6xl">THE ARRIVAL</h2>
               <p className="mt-7 text-lg leading-relaxed text-foreground/75">
-                Before the performance, there was the transformation: costumes, movement, music and the unmistakable anticipation that comes before Sea Gull takes the stage.
+                Before the performance, there was the transformation: costumes, movement, music and the unmistakable anticipation that comes before Seagull takes the stage.
               </p>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-              <img src={biporalMedia.backstage} alt="Sea Gull performer backstage at BIPORAL" loading="lazy" decoding="async" className="min-h-[30rem] w-full rounded-[1.75rem] object-cover" />
-              <MediaVideo src={biporalMedia.latest.queenBackstage.src} poster={biporalMedia.latest.queenBackstage.poster} label="Sea Gull Queen backstage before the BIPORAL performance" orientation="portrait" />
-              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen sharing a candid moment with a young guest at BIPORAL" loading="lazy" decoding="async" className="min-h-[26rem] w-full rounded-[1.75rem] object-cover sm:col-span-2" />
+              <img src={biporalMedia.backstage} alt="Seagull performer backstage at BIPORAL" loading="lazy" decoding="async" className="min-h-[30rem] w-full rounded-[1.75rem] object-cover" />
+              <MediaVideo src={biporalMedia.latest.queenBackstage.src} poster={biporalMedia.latest.queenBackstage.poster} label="Seagull Queen backstage before the BIPORAL performance" orientation="portrait" />
+              <img src={biporalMedia.latest.queenGuest} alt="Seagull Queen sharing a candid moment with a young guest at BIPORAL" loading="lazy" decoding="async" className="min-h-[26rem] w-full rounded-[1.75rem] object-cover sm:col-span-2" />
             </div>
           </div>
         </section>
@@ -157,7 +157,7 @@ function BiporalStory() {
               <div className="eyebrow !text-gold">The room changed</div>
               <h2 className="mt-4 font-display text-5xl leading-none text-ivory sm:text-7xl lg:text-8xl">THE PERFORMANCE</h2>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ivory/80">
-                And then, the room changed. Sea Gull brought the spectacle of Carnival Calabar into an entirely different setting, turning the evening into a celebration of movement, culture and performance.
+                And then, the room changed. Seagull brought the spectacle of Carnival Calabar into an entirely different setting, turning the evening into a celebration of movement, culture and performance.
               </p>
             </div>
             <div className="mt-14 grid items-start gap-5 md:grid-cols-12">
@@ -169,7 +169,7 @@ function BiporalStory() {
                   <MediaVideo
                     src={film.src}
                     poster={film.poster}
-                    label={`Sea Gull Band performance at BIPORAL, film ${index + 1}`}
+                    label={`Seagull Band performance at BIPORAL, film ${index + 1}`}
                     orientation="portrait"
                     className={`w-full ring-1 ring-ivory/25 transition duration-500 group-hover:-translate-y-1 ${index === 1 ? "shadow-[var(--shadow-elegant)]" : "shadow-lg"}`}
                   />
@@ -194,8 +194,8 @@ function BiporalStory() {
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:pt-24">
               <img src={biporalMedia.backstage} alt="Performer candid at the BIPORAL event" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full rounded-[1.75rem] object-cover" />
-              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen with a young guest at Banana Island" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full rounded-[1.75rem] object-cover" />
-              <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers arriving through the BIPORAL crowd" orientation="portrait" className="sm:col-span-2 sm:mx-auto sm:w-2/3" />
+              <img src={biporalMedia.latest.queenGuest} alt="Seagull Queen with a young guest at Banana Island" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full rounded-[1.75rem] object-cover" />
+              <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Seagull performers arriving through the BIPORAL crowd" orientation="portrait" className="sm:col-span-2 sm:mx-auto sm:w-2/3" />
             </div>
           </div>
         </section>
@@ -206,11 +206,11 @@ function BiporalStory() {
               <div className="eyebrow">Beyond the parade route</div>
               <h2 className="mt-4 font-display text-4xl leading-[1.02] text-crimson sm:text-6xl">A LITTLE BIT OF CALABAR, IN LAGOS</h2>
               <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-foreground/75">
-                Sea Gull Band was born from the spirit of Carnival Calabar, but its story has never belonged to one street or one day on the calendar. Wherever the band performs, it carries a piece of Cross River with it: its colour, creativity, rhythm and sense of spectacle.
+                Seagull Band was born from the spirit of Carnival Calabar, but its story has never belonged to one street or one day on the calendar. Wherever the band performs, it carries a piece of Cross River with it: its colour, creativity, rhythm and sense of spectacle.
               </p>
             </div>
-            <img src={biporalMedia.performer} alt="Sea Gull performer carrying the colour and spectacle of Calabar to Lagos" loading="lazy" decoding="async" className="mx-auto mt-14 max-h-[52rem] w-full max-w-4xl rounded-[1.75rem] object-cover object-top" />
-            <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers moving through the BIPORAL night" orientation="portrait" className="mx-auto mt-10 w-full max-w-[28rem]" />
+            <img src={biporalMedia.performer} alt="Seagull performer carrying the colour and spectacle of Calabar to Lagos" loading="lazy" decoding="async" className="mx-auto mt-14 max-h-[52rem] w-full max-w-4xl rounded-[1.75rem] object-cover object-top" />
+            <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Seagull performers moving through the BIPORAL night" orientation="portrait" className="mx-auto mt-10 w-full max-w-[28rem]" />
           </div>
         </section>
 
@@ -226,7 +226,7 @@ function BiporalStory() {
                 Explore the Gallery <ArrowRight className="h-4 w-4" />
               </Link>
               <a href={socialLinks.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-3 border border-ivory/40 px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-ivory transition hover:border-gold hover:text-gold">
-                <Instagram className="h-4 w-4" /> Follow Sea Gull
+                <Instagram className="h-4 w-4" /> Follow Seagull
               </a>
             </div>
             <Link to="/news" className="mt-12 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-ivory/60 transition hover:text-gold">

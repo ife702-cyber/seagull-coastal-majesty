@@ -29,7 +29,7 @@ export function ProposalDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[85vh] overflow-y-auto max-w-[calc(100vw-2rem)] sm:max-w-2xl rounded-sm border-border/70 bg-background p-6 sm:p-10">
         <DialogHeader className="text-left">
-          <div className="eyebrow">Sea Gull Band</div>
+          <div className="eyebrow">Seagull Band</div>
           <DialogTitle className="mt-3 font-display text-3xl sm:text-4xl leading-tight text-foreground">
             Sponsorship Proposals
           </DialogTitle>

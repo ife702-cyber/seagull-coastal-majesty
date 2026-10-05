@@ -36,7 +36,7 @@ export function SocialConnect({ className = "" }: { className?: string }) {
         <div className="max-w-2xl">
           <div className="eyebrow">Connect With Us</div>
           <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance">
-            Follow Sea Gull Band.
+            Follow Seagull Band.
           </h2>
           <div className="mt-5 gold-line w-16" />
           <p className="mt-6 text-foreground/75 leading-relaxed">

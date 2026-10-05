@@ -49,10 +49,10 @@ export const articles: Article[] = [
     category: "Performance",
     date: "2026-10-03",
     excerpt:
-      "When the Carnival Came to Banana Island. Sea Gull Band brought the energy, colour and spectacle of Carnival Calabar to Lagos.",
+      "When the Carnival Came to Banana Island. Seagull Band brought the energy, colour and spectacle of Carnival Calabar to Lagos.",
     image: img.biporalHero,
-    imageAlt: "Sea Gull Band King and Queen at the BIPORAL event in Banana Island, Lagos",
-    publication: "Sea Gull Band Stories",
+    imageAlt: "Seagull Band King and Queen at the BIPORAL event in Banana Island, Lagos",
+    publication: "Seagull Band Stories",
     storyPath: "/stories/biporal-banana-island",
     body: [{ type: "p", text: "A little piece of Calabar came to Banana Island." }],
   },
@@ -80,12 +80,12 @@ export const articles: Article[] = [
   },
   {
     slug: "sea-gull-band-official-profile",
-    title: "Sea Gull Band Profile",
+    title: "Seagull Band Profile",
     category: "Official Profile",
     date: "2024-01-01",
     dateLabel: "Official source",
     excerpt:
-      "The Cross River State Government's official Carnival Calabar portal maintains a dedicated profile for Sea Gull Band among the festival's competing bands.",
+      "The Cross River State Government's official Carnival Calabar portal maintains a dedicated profile for Seagull Band among the festival's competing bands.",
     image: img.hero,
     imageAlt: "Seagull Band performers at Carnival Calabar",
     publication: "Carnival Calabar Official Website",
@@ -93,12 +93,12 @@ export const articles: Article[] = [
   },
   {
     slug: "sea-gull-celebrates-first-carnival-calabar-victory",
-    title: "Sea Gull Celebrates First Carnival Calabar Victory",
+    title: "Seagull Celebrates First Carnival Calabar Victory",
     category: "Awards",
     date: "2016-12-30",
     dateLabel: "2016",
     excerpt:
-      "Punch reports on Sea Gull Band, led by Senator Florence Ita-Giwa, marking its victory at Carnival Calabar and the celebration that followed.",
+      "Punch reports on Seagull Band, led by Senator Florence Ita-Giwa, marking its victory at Carnival Calabar and the celebration that followed.",
     image: img.awards,
     imageAlt: "Award recognition on the Carnival stage",
     publication: "Punch Newspapers",
@@ -106,14 +106,14 @@ export const articles: Article[] = [
   },
   {
     slug: "traces-of-time-2025-performance",
-    title: 'Carnival Calabar 2025: Sea Gull\u2019s "Traces of Time" Performance',
+    title: 'Carnival Calabar 2025: Seagull\u2019s "Traces of Time" Performance',
     category: "Performance",
     date: "2025-12-28",
     dateLabel: "2025",
     excerpt:
-      "BusinessDay's review of the 2025 festival covers Sea Gull Band's street presentation and the scale of its costumed sections.",
+      "BusinessDay's review of the 2025 festival covers Seagull Band's street presentation and the scale of its costumed sections.",
     image: img.g3,
-    imageAlt: "Sea Gull Band street presentation at Carnival Calabar 2025",
+    imageAlt: "Seagull Band street presentation at Carnival Calabar 2025",
     publication: "BusinessDay Nigeria",
     externalUrl:
       "https://businessday.ng/life-arts/article/carnival-calabar-enthralling-peak-wrap-up-of-2025-nigerian-tourism-calendar/",
