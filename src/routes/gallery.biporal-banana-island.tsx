@@ -10,7 +10,7 @@ export const Route = createFileRoute("/gallery/biporal-banana-island")({
   head: () => ({
     meta: [
       { title: "BIPORAL × Sea Gull Band Gallery: Banana Island" },
-      { name: "description", content: "Photographs and films from Sea Gull Band's BIPORAL performance in Banana Island, Lagos, in October 2026." },
+      { name: "description", content: "Photographs and films from Sea Gull Band's BIPORAL performance in Banana Island, Lagos, on 3rd of October, 2026." },
       { property: "og:title", content: "BIPORAL × Sea Gull Band Gallery" },
       { property: "og:description", content: "The arrival, performance, people and atmosphere of Sea Gull Band at BIPORAL in Banana Island." },
       { property: "og:type", content: "website" },
