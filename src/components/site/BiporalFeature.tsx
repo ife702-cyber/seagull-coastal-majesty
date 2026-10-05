@@ -46,6 +46,11 @@ export function BiporalFeature() {
             <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/70">
               A little piece of Calabar came to Banana Island, transforming the evening through music, movement and colour.
             </p>
+            <div className="mt-7 grid grid-cols-3 gap-2" aria-hidden>
+              {biporalMedia.stage.slice(0, 3).map((image) => (
+                <img key={image} src={image} alt="" loading="lazy" decoding="async" className="aspect-square h-full w-full object-cover" />
+              ))}
+            </div>
             <span className="mt-9 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-carnival">
               Read the story <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </span>

@@ -49,9 +49,9 @@ export const Route = createFileRoute("/stories/biporal-banana-island")({
   component: BiporalStory,
 });
 
-function MediaVideo({ src, poster, label, className = "" }: { src: string; poster?: string; label: string; className?: string }) {
+function MediaVideo({ src, poster, label, className = "", orientation }: { src: string; poster?: string; label: string; className?: string; orientation: "portrait" | "landscape" }) {
   return (
-    <div className={`relative overflow-hidden bg-charcoal ${className}`}>
+    <div className={`relative overflow-hidden bg-charcoal ${orientation === "portrait" ? "aspect-[9/16]" : "aspect-video"} ${className}`}>
       <video
         src={src}
         poster={poster}
@@ -116,7 +116,8 @@ function BiporalStory() {
                 src={biporalMedia.featured}
                 poster={biporalMedia.featuredPoster}
                 label="Sea Gull Band's featured BIPORAL performance film"
-                className="mx-auto aspect-[9/16] w-full max-w-[31rem] shadow-[var(--shadow-elegant)]"
+                orientation="portrait"
+                className="mx-auto w-full max-w-[31rem] shadow-[var(--shadow-elegant)]"
               />
             </div>
           </div>
@@ -133,7 +134,7 @@ function BiporalStory() {
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
               <img src={biporalMedia.backstage} alt="Sea Gull performer backstage at BIPORAL" loading="lazy" decoding="async" className="min-h-[30rem] w-full object-cover sm:mt-20" />
-              <MediaVideo src={biporalMedia.backstageVideo} label="Sea Gull performers preparing backstage" className="aspect-[9/16]" />
+              <MediaVideo src={biporalMedia.backstageVideo} label="Sea Gull performers preparing backstage" orientation="portrait" />
               <img src={biporalMedia.performer} alt="Sea Gull performer in costume before the BIPORAL performance" loading="lazy" decoding="async" className="min-h-[26rem] w-full object-cover sm:col-span-2 sm:w-2/3 sm:justify-self-end" />
             </div>
           </div>
@@ -149,10 +150,16 @@ function BiporalStory() {
               </p>
             </div>
             <div className="mt-14 grid gap-5 md:grid-cols-12">
-              <MediaVideo src={biporalMedia.performance} poster={biporalMedia.featuredPoster} label="Sea Gull Band performing at BIPORAL" className="aspect-[9/16] md:col-span-7 md:aspect-[4/5]" />
+              <div className="space-y-5 md:col-span-7">
+                <MediaVideo src={biporalMedia.widePerformanceOne} poster={biporalMedia.stage[1]} label="Sea Gull Band in motion across the BIPORAL stage" orientation="landscape" />
+                <div className="grid grid-cols-2 gap-5">
+                  <img src={biporalMedia.stage[0]} alt="The Sea Gull ensemble at BIPORAL" loading="lazy" decoding="async" className="aspect-square h-full w-full object-cover" />
+                  <img src={biporalMedia.stage[3]} alt="Sea Gull performers beneath vivid stage lights" loading="lazy" decoding="async" className="aspect-square h-full w-full object-cover" />
+                </div>
+              </div>
               <div className="grid gap-5 md:col-span-5">
-                <MediaVideo src={biporalMedia.queen} poster={biporalMedia.performer} label="Sea Gull Queen performance moment" className="aspect-[9/16]" />
-                <MediaVideo src={biporalMedia.night} poster={biporalMedia.hero} label="BIPORAL night performance highlight" className="aspect-video" />
+                <MediaVideo src={biporalMedia.queen} poster={biporalMedia.performer} label="Sea Gull Queen performance moment" orientation="portrait" />
+                <MediaVideo src={biporalMedia.widePerformanceTwo} poster={biporalMedia.stage[4]} label="The BIPORAL performance from across the room" orientation="landscape" />
               </div>
             </div>
           </div>
@@ -171,8 +178,13 @@ function BiporalStory() {
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:pt-24">
               <img src={biporalMedia.backstage} alt="Performer candid at the BIPORAL event" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full object-cover" />
               <img src={biporalMedia.performer} alt="Sea Gull performer in red at Banana Island" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full object-cover sm:mt-20" />
-              <MediaVideo src={biporalMedia.king} poster={biporalMedia.hero} label="Sea Gull King at BIPORAL" className="aspect-[9/16] sm:col-span-2 sm:mx-auto sm:w-2/3" />
+              <MediaVideo src={biporalMedia.king} poster={biporalMedia.hero} label="Sea Gull King at BIPORAL" orientation="portrait" className="sm:col-span-2 sm:mx-auto sm:w-2/3" />
             </div>
+          </div>
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
+            {biporalMedia.stage.slice(1, 5).map((image, index) => (
+              <img key={image} src={image} alt={`Sea Gull ensemble and audience moment ${index + 1} at BIPORAL`} loading="lazy" decoding="async" className={`h-full w-full object-cover ${index % 2 === 0 ? "aspect-[3/4] sm:mt-10" : "aspect-square"}`} />
+            ))}
           </div>
         </section>
 
@@ -186,6 +198,7 @@ function BiporalStory() {
               </p>
             </div>
             <img src={biporalMedia.performer} alt="Sea Gull performer carrying the colour and spectacle of Calabar to Lagos" loading="lazy" decoding="async" className="mx-auto mt-14 max-h-[52rem] w-full max-w-4xl object-cover object-top" />
+            <MediaVideo src={biporalMedia.fullPerformanceVertical} poster={biporalMedia.stage[6]} label="Full BIPORAL performance in its original vertical format" orientation="portrait" className="mx-auto mt-10 w-full max-w-[28rem]" />
           </div>
         </section>
 

@@ -8,6 +8,16 @@ import queen from "./biporal-queen.mp4.asset.json";
 import king from "./biporal-king.mp4.asset.json";
 import backstageVideo from "./biporal-backstage.mp4.asset.json";
 import night from "./biporal-night.mp4.asset.json";
+import stageOne from "./biporal-stage-01.jpg.asset.json";
+import stageTwo from "./biporal-stage-02.jpg.asset.json";
+import stageThree from "./biporal-stage-03.jpg.asset.json";
+import stageFour from "./biporal-stage-04.jpg.asset.json";
+import stageFive from "./biporal-stage-05.jpg.asset.json";
+import stageSix from "./biporal-stage-06.jpg.asset.json";
+import stageSeven from "./biporal-stage-07.jpg.asset.json";
+import widePerformanceOne from "./biporal-wide-performance-01.mp4.asset.json";
+import widePerformanceTwo from "./biporal-wide-performance-02.mp4.asset.json";
+import fullPerformanceVertical from "./biporal-full-performance-vertical.mp4.asset.json";
 
 export const biporalMedia = {
   hero: hero.url,
@@ -20,4 +30,8 @@ export const biporalMedia = {
   king: king.url,
   backstageVideo: backstageVideo.url,
   night: night.url,
+  stage: [stageOne.url, stageTwo.url, stageThree.url, stageFour.url, stageFive.url, stageSix.url, stageSeven.url],
+  widePerformanceOne: widePerformanceOne.url,
+  widePerformanceTwo: widePerformanceTwo.url,
+  fullPerformanceVertical: fullPerformanceVertical.url,
 } as const;
