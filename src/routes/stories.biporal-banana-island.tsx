@@ -184,7 +184,6 @@ function BiporalStory() {
               <p className="mt-7 max-w-lg text-lg leading-relaxed text-foreground/75">
                 Beyond the costumes and choreography, the performance was about people: the performers who carried the energy, the audience who received it, and the shared moment that made the evening memorable.
               </p>
-              <img src={biporalMedia.hero} alt="The Sea Gull Band King and Queen at BIPORAL" loading="lazy" decoding="async" className="mt-12 aspect-[3/4] w-full object-cover object-top" />
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:pt-24">
               <img src={biporalMedia.backstage} alt="Performer candid at the BIPORAL event" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full object-cover" />

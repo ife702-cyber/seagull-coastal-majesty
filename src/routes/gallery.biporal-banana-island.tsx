@@ -94,8 +94,7 @@ function BiporalGallery() {
         <section className="mx-auto max-w-7xl px-5 py-20 sm:px-6 md:py-32">
           <SectionHeading number="03" title="THE PEOPLE" intro="The King, Queen and performers who carried the Sea Gull spirit into the room." />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
-            <img src={biporalMedia.hero} alt="The Sea Gull Band King and Queen at BIPORAL" loading="lazy" decoding="async" className="aspect-[4/5] h-full w-full object-cover object-top lg:col-span-7" />
-            <div className="grid gap-5 lg:col-span-5">
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8 lg:col-start-3">
               <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen sharing a candid moment with a young guest" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
               <Film src={biporalMedia.latest.kingQueenCandid.src} poster={biporalMedia.latest.kingQueenCandid.poster} label="Sea Gull King and Queen candid moment at BIPORAL" orientation="portrait" />
             </div>
