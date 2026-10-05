@@ -18,6 +18,7 @@ import vParade from "./gallery-parade.mp4.asset.json";
 import vStage from "./gallery-stage.mp4.asset.json";
 import sen1 from "./sen1.jpg.asset.json";
 import sen2 from "./sen2.jpg.asset.json";
+import sen2Two from "./sen2-2.jpg.asset.json";
 import sen3 from "./sen3.jpg.asset.json";
 import sen4 from "./sen4.jpg.asset.json";
 import news1 from "./news1.jpg.asset.json";
@@ -61,6 +62,7 @@ export const img = {
   leader: leader.url,
   sen1: sen1.url,
   sen2: sen2.url,
+  sen2Two: sen2Two.url,
   sen3: sen3.url,
   sen4: sen4.url,
   history: history.url,
