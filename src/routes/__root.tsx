@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_SCRIPT } from "../components/site/ThemeToggle";
+import { AskSeagull } from "../components/site/AskSeagull";
 
 function NotFoundComponent() {
   return (
@@ -110,6 +111,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <AskSeagull />
         <Scripts />
       </body>
     </html>
