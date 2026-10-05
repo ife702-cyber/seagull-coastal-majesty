@@ -100,25 +100,36 @@ function BiporalStory() {
         </header>
 
         <section className="bg-[color:var(--ivory-deep)]">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-6 md:py-28 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4 lg:col-start-2">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 md:py-28">
+            <div className="mx-auto max-w-3xl text-center">
               <div className="eyebrow">The featured film</div>
               <h2 className="mt-5 font-display text-4xl leading-[1.03] text-crimson sm:text-5xl">
                 A little piece of Calabar came to Banana Island.
               </h2>
-              <div className="mt-7 gold-line w-20" />
-              <p className="mt-7 text-lg leading-relaxed text-foreground/75">
+              <div className="gold-line mx-auto mt-7 w-20" />
+              <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-foreground/75">
                 What started as another performance quickly became one of the night&apos;s standout moments.
               </p>
             </div>
-            <div className="lg:col-span-5 lg:col-start-7">
-              <MediaVideo
-                src={biporalMedia.featured}
-                poster={biporalMedia.featuredPoster}
-                label="Sea Gull Band's featured BIPORAL performance film"
-                orientation="portrait"
-                className="mx-auto w-full max-w-[31rem] shadow-[var(--shadow-elegant)]"
-              />
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:items-start">
+              {biporalMedia.featureFilms.map((film, index) => (
+                <figure
+                  key={film.src}
+                  className={`${index === 0 ? "sm:col-span-2 sm:mx-auto sm:w-3/5 lg:col-span-4 lg:w-full" : "lg:col-span-4"} ${index === 1 ? "lg:mt-16" : ""}`}
+                >
+                  <MediaVideo
+                    src={film.src}
+                    poster={film.poster}
+                    label={`BIPORAL featured performance film ${index + 1}`}
+                    orientation="portrait"
+                    className="w-full shadow-[var(--shadow-elegant)]"
+                  />
+                  <figcaption className="mt-4 flex items-center justify-between border-t border-border/70 pt-3 text-[10px] uppercase tracking-[0.18em] text-foreground/60">
+                    <span>Film {String(index + 1).padStart(2, "0")}</span>
+                    <span>Banana Island</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
