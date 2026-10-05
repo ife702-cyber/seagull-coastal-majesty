@@ -24,6 +24,15 @@ import featureFilmTwo from "./biporal-feature-film-02.mp4.asset.json";
 import featureFilmTwoPoster from "./biporal-feature-film-02-poster.jpg.asset.json";
 import featureFilmThree from "./biporal-feature-film-03.mp4.asset.json";
 import featureFilmThreePoster from "./biporal-feature-film-03-poster.jpg.asset.json";
+import costumeDetail from "./biporal-costume-detail.mp4.asset.json";
+import costumeDetailPoster from "./biporal-costume-detail-poster.jpg.asset.json";
+import kingQueenCandid from "./biporal-king-queen-candid.mp4.asset.json";
+import kingQueenCandidPoster from "./biporal-king-queen-candid-poster.jpg.asset.json";
+import queenBackstage from "./biporal-queen-backstage.mp4.asset.json";
+import queenBackstagePoster from "./biporal-queen-backstage-poster.jpg.asset.json";
+import processionClose from "./biporal-procession-close.mp4.asset.json";
+import processionClosePoster from "./biporal-procession-close-poster.jpg.asset.json";
+import queenGuest from "./biporal-queen-guest.jpeg.asset.json";
 
 export const biporalMedia = {
   hero: hero.url,
@@ -45,4 +54,11 @@ export const biporalMedia = {
     { src: featureFilmTwo.url, poster: featureFilmTwoPoster.url },
     { src: featureFilmThree.url, poster: featureFilmThreePoster.url },
   ],
+  latest: {
+    costumeDetail: { src: costumeDetail.url, poster: costumeDetailPoster.url, orientation: "landscape" },
+    kingQueenCandid: { src: kingQueenCandid.url, poster: kingQueenCandidPoster.url, orientation: "portrait" },
+    queenBackstage: { src: queenBackstage.url, poster: queenBackstagePoster.url, orientation: "portrait" },
+    processionClose: { src: processionClose.url, poster: processionClosePoster.url, orientation: "portrait" },
+    queenGuest: queenGuest.url,
+  },
 } as const;

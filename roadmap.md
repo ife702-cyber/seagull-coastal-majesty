@@ -1,5 +1,8 @@
 # Gallery update roadmap
 
+- [x] Add the latest BIPORAL photograph and four videos to the shared event media library.
+- [x] Replace visibly soft older BIPORAL placements with the clearer new media across the homepage, story, and gallery.
+- [x] Verify native video proportions, playback, and responsive layouts after the refresh.
 - [x] Replace the BIPORAL featured film with the three newly supplied portrait videos, preserving their native format and improving presentation quality.
 - [x] Verify the new three-film sequence on desktop and mobile.
 - [x] Add the latest BIPORAL photographs and native-format videos to the shared media collection.

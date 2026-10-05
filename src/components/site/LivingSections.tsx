@@ -58,7 +58,7 @@ export function ThisWeekSection() {
             </span>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-3" aria-hidden>
-            {biporalMedia.stage.slice(0, 3).map((image) => (
+            {[biporalMedia.latest.queenGuest, biporalMedia.stage[0], biporalMedia.stage[3]].map((image) => (
               <img
                 key={image}
                 src={image}

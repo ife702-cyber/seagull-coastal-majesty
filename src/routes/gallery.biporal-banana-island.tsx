@@ -68,8 +68,8 @@ function BiporalGallery() {
             <SectionHeading number="01" title="THE ARRIVAL" intro="Backstage, costumes and performers getting ready for the night ahead." />
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:items-start">
               <img src={biporalMedia.backstage} alt="Sea Gull performer preparing backstage at BIPORAL" loading="lazy" decoding="async" className="min-h-[34rem] w-full object-cover sm:mt-16 lg:col-span-5" />
-              <Film src={biporalMedia.backstageVideo} poster={biporalMedia.backstage} label="Sea Gull Band backstage preparation at BIPORAL" orientation="portrait" className="lg:col-span-4 lg:col-start-7" />
-              <img src={biporalMedia.performer} alt="Sea Gull performer ready in crimson and gold costume" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover sm:col-span-2 sm:w-2/3 sm:justify-self-end lg:col-span-5 lg:col-start-8" />
+              <Film src={biporalMedia.latest.queenBackstage.src} poster={biporalMedia.latest.queenBackstage.poster} label="Sea Gull Queen backstage before the BIPORAL performance" orientation="portrait" className="lg:col-span-4 lg:col-start-7" />
+              <Film src={biporalMedia.latest.costumeDetail.src} poster={biporalMedia.latest.costumeDetail.poster} label="Costume details prepared for BIPORAL" orientation="landscape" className="sm:col-span-2 lg:col-span-6 lg:col-start-7" />
             </div>
           </div>
         </section>
@@ -78,15 +78,15 @@ function BiporalGallery() {
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 md:py-32">
             <div className="max-w-4xl"><div className="eyebrow !text-gold">Section 02</div><h2 className="mt-4 font-display text-5xl leading-none text-ivory sm:text-7xl lg:text-8xl">THE PERFORMANCE</h2><p className="mt-7 max-w-2xl text-lg leading-relaxed text-ivory/80">The full spectacle of Carnival Calabar arrived in Banana Island through movement, music and ceremony.</p></div>
             <div className="mt-14 grid gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-7"><Film src={biporalMedia.featured} poster={biporalMedia.featuredPoster} label="The 2 minute 15 second BIPORAL performance film" orientation="portrait" className="mx-auto w-full max-w-[34rem]" /></div>
+              <div className="lg:col-span-7"><Film src={biporalMedia.featureFilms[0].src} poster={biporalMedia.featureFilms[0].poster} label="BIPORAL featured performance film" orientation="portrait" className="mx-auto w-full max-w-[34rem]" /></div>
               <div className="grid gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-                <Film src={biporalMedia.widePerformanceOne} poster={biporalMedia.stage[1]} label="Sea Gull Band crossing the BIPORAL stage" orientation="landscape" />
-                <Film src={biporalMedia.queen} poster={biporalMedia.performer} label="Sea Gull Queen performing at BIPORAL" orientation="portrait" />
+                <Film src={biporalMedia.latest.kingQueenCandid.src} poster={biporalMedia.latest.kingQueenCandid.poster} label="Sea Gull King and Queen at BIPORAL" orientation="portrait" />
+                <Film src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers moving through the BIPORAL crowd" orientation="portrait" />
               </div>
             </div>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
               <img src={biporalMedia.stage[0]} alt="Sea Gull performers filling the BIPORAL stage" loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover lg:col-span-5" />
-              <Film src={biporalMedia.widePerformanceTwo} poster={biporalMedia.stage[4]} label="Wide view of the BIPORAL performance" orientation="landscape" className="lg:col-span-7" />
+              <Film src={biporalMedia.widePerformanceOne} poster={biporalMedia.stage[1]} label="Wide view of the BIPORAL performance" orientation="landscape" className="lg:col-span-7" />
             </div>
           </div>
         </section>
@@ -96,8 +96,8 @@ function BiporalGallery() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
             <img src={biporalMedia.hero} alt="The Sea Gull Band King and Queen at BIPORAL" loading="lazy" decoding="async" className="aspect-[4/5] h-full w-full object-cover object-top lg:col-span-7" />
             <div className="grid gap-5 lg:col-span-5">
-              <img src={biporalMedia.performer} alt="Sea Gull performer at the BIPORAL event" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-              <Film src={biporalMedia.king} poster={biporalMedia.hero} label="Sea Gull King at BIPORAL" orientation="portrait" />
+              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen sharing a candid moment with a young guest" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
+              <Film src={biporalMedia.latest.kingQueenCandid.src} poster={biporalMedia.latest.kingQueenCandid.poster} label="Sea Gull King and Queen candid moment at BIPORAL" orientation="portrait" />
             </div>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5 lg:grid-cols-12">
@@ -111,11 +111,11 @@ function BiporalGallery() {
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 md:py-28">
             <SectionHeading number="04" title="THE NIGHT" intro="The atmosphere and candid energy surrounding Sea Gull Band's Banana Island appearance." />
             <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-center">
-              <Film src={biporalMedia.night} poster={biporalMedia.hero} label="The atmosphere at BIPORAL in Banana Island" orientation="landscape" className="lg:col-span-8" />
+              <img src={biporalMedia.latest.queenGuest} alt="Sea Gull Queen sharing the BIPORAL night with a young guest" loading="lazy" decoding="async" className="aspect-[4/3] h-full w-full object-cover object-top lg:col-span-8" />
               <div className="lg:col-span-3 lg:col-start-10"><p className="font-display text-3xl leading-tight text-crimson">A night of colour, ceremony and shared energy.</p><p className="mt-5 leading-relaxed text-foreground/75">Every frame carries the warmth and movement of a significant Sea Gull performance beyond Calabar.</p></div>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-12 md:items-start">
-              <Film src={biporalMedia.fullPerformanceVertical} poster={biporalMedia.stage[6]} label="Full vertical BIPORAL performance film" orientation="portrait" className="mx-auto w-full max-w-[28rem] md:col-span-5" />
+              <Film src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers moving through the BIPORAL night" orientation="portrait" className="mx-auto w-full max-w-[28rem] md:col-span-5" />
               <div className="grid grid-cols-2 gap-5 md:col-span-7 md:pt-16">
                 <img src={biporalMedia.stage[5]} alt="Sea Gull performers under the BIPORAL stage lights" loading="lazy" decoding="async" className="aspect-square h-full w-full object-cover" />
                 <img src={biporalMedia.stage[6]} alt="BIPORAL performance finale in Banana Island" loading="lazy" decoding="async" className="aspect-[3/4] h-full w-full object-cover" />
