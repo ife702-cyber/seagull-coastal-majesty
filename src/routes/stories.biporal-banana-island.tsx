@@ -209,7 +209,7 @@ function BiporalStory() {
               </p>
             </div>
             <img src={biporalMedia.performer} alt="Sea Gull performer carrying the colour and spectacle of Calabar to Lagos" loading="lazy" decoding="async" className="mx-auto mt-14 max-h-[52rem] w-full max-w-4xl object-cover object-top" />
-            <MediaVideo src={biporalMedia.fullPerformanceVertical} poster={biporalMedia.stage[6]} label="Full BIPORAL performance in its original vertical format" orientation="portrait" className="mx-auto mt-10 w-full max-w-[28rem]" />
+            <MediaVideo src={biporalMedia.latest.processionClose.src} poster={biporalMedia.latest.processionClose.poster} label="Sea Gull performers moving through the BIPORAL night" orientation="portrait" className="mx-auto mt-10 w-full max-w-[28rem]" />
           </div>
         </section>
 
