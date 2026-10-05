@@ -269,11 +269,10 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ THIS WEEK AT SEAGULL ============ */}
+      {/* ============ LAST WEEK AT SEAGULL ============ */}
       <ThisWeekSection />
 
-      {/* ============ WHAT WE'VE BEEN UP TO ============ */}
-      <BiporalFeature />
+
 
 
       {/* ============ CINEMATIC BREAK ============ */}
