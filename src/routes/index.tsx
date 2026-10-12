@@ -237,16 +237,16 @@ function Home() {
               </Link>
             </div>
             <Link to="/vote" className="mt-6 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-gold-bright underline-offset-8 hover:underline">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold-bright animate-pulse" aria-hidden="true" /> Voting opens soon · How it works
+              Voting opens soon · How it works
             </Link>
           </div>
 
           {/* Layered portrait: a second authentic frame for depth on large screens */}
-          <figure className="pointer-events-none absolute right-10 top-1/2 hidden w-[22vw] max-w-[340px] -translate-y-1/2 rotate-[3deg] lg:block xl:right-24" aria-hidden="true">
-            <div className="overflow-hidden rounded-[1.75rem] ring-4 ring-gold-bright/80 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.85)]">
+          <figure className="pointer-events-none absolute right-10 top-1/2 hidden w-[22vw] max-w-[340px] -translate-y-1/2 lg:block xl:right-24" aria-hidden="true">
+            <div className="overflow-hidden ring-1 ring-ivory/40">
               <img src={img.carnival2023One} alt="" className="aspect-[3/4] w-full object-cover" />
             </div>
-            <figcaption className="mt-4 -rotate-[3deg] text-right text-[10px] uppercase tracking-[0.35em] text-ivory/80">Carnival Calabar 2023</figcaption>
+            <figcaption className="mt-4 text-right text-[10px] uppercase tracking-[0.35em] text-ivory/80">Carnival Calabar 2023</figcaption>
           </figure>
         </div>
 
@@ -260,9 +260,9 @@ function Home() {
       </section>
 
       {/* Procession strip */}
-      <div aria-hidden="true" className="overflow-hidden bg-crimson py-4 text-ivory">
-        <div className="marquee-track flex w-max whitespace-nowrap font-display text-2xl italic md:text-3xl">
-          <span className="mx-8 inline-flex items-center gap-8">Costume<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Rhythm<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Procession<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Heritage<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Cross River<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Calabar<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Since 2004<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Seagull<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Costume<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Rhythm<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Procession<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Heritage<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Cross River<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Calabar<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Since 2004<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Seagull<span className="text-gold-bright" aria-hidden="true">✦</span></span>
+      <div aria-hidden="true" className="overflow-hidden border-b border-ivory/10 bg-charcoal py-5 text-ivory/80">
+        <div className="marquee-track flex w-max whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.45em]">
+          <span className="mx-8 inline-flex items-center gap-8">Costume<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Rhythm<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Procession<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Heritage<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Cross River<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Calabar<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Since 2004<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Seagull<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Costume<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Rhythm<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Procession<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Heritage<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Cross River<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Calabar<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Since 2004<span className="text-gold-bright/70" aria-hidden="true">·</span></span><span className="mx-8 inline-flex items-center gap-8">Seagull<span className="text-gold-bright/70" aria-hidden="true">·</span></span>
         </div>
       </div>
 
@@ -434,16 +434,15 @@ function Home() {
 
       {/* ============ VOTING EXPLAINER ============ */}
       <section aria-labelledby="vote-explainer" className="relative overflow-hidden bg-crimson">
-        <div aria-hidden="true" className="carnival-dots pointer-events-none absolute inset-0 opacity-40" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-12 md:items-center md:gap-14 md:py-28">
+                <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-12 md:items-center md:gap-14 md:py-28">
           <div className="md:col-span-5">
-            <div className="overflow-hidden rounded-2xl">
+            <div className="overflow-hidden">
               <img src={img.gxLine} alt="Seagull Band front line moving as one in matching crimson plumes" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
             </div>
           </div>
           <div className="md:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-bright/60 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-gold-bright">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold-bright" aria-hidden="true" /> Voting opens soon
+            <span className="eyebrow !text-gold-bright">
+              Voting opens soon
             </span>
             <h2 id="vote-explainer" className="mt-6 font-display text-4xl leading-[1.05] text-ivory text-balance md:text-6xl">
               Your vote can carry Seagull further.
@@ -453,7 +452,7 @@ function Home() {
             </p>
             <ol className="mt-8 grid gap-4 sm:grid-cols-3">
               {["Get notified when voting opens", "Vote for Seagull Band on the official platform", "Share with friends and family"].map((s, i) => (
-                <li key={s} className="rounded-xl border border-ivory/20 bg-ivory/5 p-5">
+                <li key={s} className="border-t border-ivory/30 pt-5">
                   <div className="font-display text-3xl text-gold-bright">0{i + 1}</div>
                   <p className="mt-2 text-sm leading-snug text-ivory">{s}</p>
                 </li>

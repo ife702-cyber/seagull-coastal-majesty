@@ -57,10 +57,7 @@
   --gold-soft: #E8E8E8;       /* Light Gray for borders/dividers */
   --gold-bright: #F0CE86;
   /* Carnival mood colours drawn from Seagull costumes, used only for page washes */
-  --sunset: #B4531C;
-  --lagoon: #0E4F5C;
-  --violet: #4F2466;
-  --palm: #1F5E3B;     /* Bright gold for text over photography */
+  --burgundy: #4A0F18;     /* Bright gold for text over photography */
 
   --charcoal: #2F2F2F;        /* Text, Charcoal */
 
@@ -242,17 +239,14 @@
 /* Soft, modern media frames site-wide (full-bleed backgrounds excluded) */
 @layer components {
   main :is(img, video):not(.absolute):not([class*="inset-0"]):not([aria-hidden="true"]) {
-    border-radius: 1.25rem;
-    box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--foreground) 35%, transparent);
+    border-radius: 2px;
     transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s ease;
   }
   main :is(figure, a, button, div):hover > :is(img, video):not(.absolute):not([class*="inset-0"]):not([aria-hidden="true"]) {
-    transform: translateY(-4px) scale(1.015);
-    box-shadow: 0 28px 60px -28px color-mix(in oklab, var(--foreground) 45%, transparent);
-    filter: saturate(1.08);
+    filter: saturate(1.06) contrast(1.02);
   }
   main :is(figure, [class*="overflow-hidden"]):has(> :is(img, video):not(.absolute)) {
-    border-radius: 1.25rem;
+    border-radius: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
     main :is(img, video) { transition: none !important; transform: none !important; }
@@ -278,7 +272,7 @@ footer a:focus-visible {
 
 /* Tactile press on buttons and pill links */
 :is(button, a[class*="rounded-full"]):not([disabled]) { transition-property: color, background-color, border-color, box-shadow, opacity, transform; }
-:is(button, a[class*="rounded-full"]):not([disabled]):active { transform: scale(0.97); }
+:is(button, a[class*="rounded-full"]):not([disabled]):active { transform: scale(0.985); }
 
 /* Gentle drifting confetti dots used behind key statements */
 @utility carnival-dots {
@@ -297,5 +291,5 @@ footer a:focus-visible {
   :is(button, a):active { transform: none !important; }
 }
 
-.marquee-track { animation: marquee 38s linear infinite; }
+.marquee-track { animation: marquee 70s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
