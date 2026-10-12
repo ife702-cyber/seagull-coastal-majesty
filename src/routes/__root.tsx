@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { THEME_SCRIPT } from "../components/site/ThemeToggle";
 import { AskSeagull } from "../components/site/AskSeagull";
+import { ScrollReveal } from "../components/site/ScrollReveal";
 
 function NotFoundComponent() {
   return (
@@ -112,6 +113,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <AskSeagull />
+        <ScrollReveal />
         <Scripts />
       </body>
     </html>
