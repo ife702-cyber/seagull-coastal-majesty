@@ -11,7 +11,7 @@ export function Footer() {
       <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 20% 0%, var(--carnival), transparent 60%)" }} />
       <div className="relative mx-auto max-w-7xl px-6 py-20 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <SeagullLogo tone="light" showTagline={false} />
+          <div className="inline-flex rounded-2xl bg-ivory px-4 py-3 shadow-sm"><SeagullLogo tone="dark" showTagline={false} /></div>
           <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory leading-tight">
             The rhythm of the coast, <br /> the grace of a nation.
           </h3>
