@@ -308,11 +308,11 @@ function Home() {
               <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:gap-6">
                 <a href="https://youtu.be/WzOsWq3Tk1Q?si=XifLGKVZjbfyFFVw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium">
                   <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/40"><Play className="h-4 w-4" /></span>
-                  Watch the 2025 procession (YouTube)
+                  Watch the 2025 procession on YouTube<span className="sr-only"> (third-party footage, opens in a new tab)</span>
                 </a>
                 <a href="https://youtu.be/mZFZ95mVim4?si=a6HBlpuaicTsj8mF" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium">
                   <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/40"><Play className="h-4 w-4" /></span>
-                  Watch the 2024 procession (YouTube)
+                  Watch the 2024 procession on YouTube<span className="sr-only"> (third-party footage, opens in a new tab)</span>
                 </a>
               </div>
             </div>

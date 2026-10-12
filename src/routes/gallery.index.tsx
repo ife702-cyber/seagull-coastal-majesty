@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight, Play, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Play, X } from "lucide-react";
 import { biporalMedia } from "@/assets/biporal";
 import { img } from "@/assets/images";
 import { PageHeader, PageShell } from "@/components/site/PageShell";
@@ -110,8 +110,43 @@ const sections: Section[] = [
 
 const allItems = sections.flatMap((section) => section.items);
 
+// Third-party procession films hosted on YouTube. Not produced by Seagull Band.
+const externalFilms = [
+  { id: "WzOsWq3Tk1Q", url: "https://youtu.be/WzOsWq3Tk1Q", title: "Carnival Calabar 2025 procession" },
+  { id: "mZFZ95mVim4", url: "https://youtu.be/mZFZ95mVim4", title: "Carnival Calabar 2024 procession" },
+];
+
 function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
+  const total = allItems.length;
+  const step = (d: number) => setOpen((i) => (i === null ? i : (i + d + total) % total));
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open === null]);
+
+  const openAt = (i: number) => {
+    lastFocus.current = document.activeElement as HTMLElement;
+    setOpen(i);
+  };
+  const close = () => {
+    setOpen(null);
+    lastFocus.current?.focus();
+  };
 
   return (
     <PageShell>
@@ -148,15 +183,15 @@ function Gallery() {
               <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{section.eyebrow}</div>
               <h2 className="mt-2 font-display text-4xl leading-tight text-crimson md:text-5xl">{section.title}</h2>
             </div>
-            <div className="grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4 md:gap-4">
+            <div className="grid grid-flow-row-dense auto-rows-[160px] sm:auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4 md:gap-4">
               {section.items.map((item) => {
                 const itemIndex = allItems.indexOf(item);
                 return (
-                  <Button key={itemIndex} variant="ghost" onClick={() => setOpen(itemIndex)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.caption}`} className={`group relative h-auto overflow-hidden rounded-sm p-0 ${item.span}`}>
+                  <Button key={itemIndex} variant="ghost" onClick={() => openAt(itemIndex)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.caption}`} className={`group relative h-auto overflow-hidden rounded-sm p-0 focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 ${item.span}`}>
                     <img src={item.type === "video" ? item.poster : item.src} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                    <span className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80 md:opacity-0 md:transition md:group-hover:opacity-100" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80 md:opacity-0 md:transition md:group-hover:opacity-100 md:group-focus-visible:opacity-100" />
                     {item.type === "video" && <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-crimson"><Play className="h-4 w-4 fill-current" /></span>}
-                    <span className="absolute inset-x-0 bottom-0 p-3 text-left text-xs leading-snug text-ivory md:translate-y-2 md:opacity-0 md:transition md:group-hover:translate-y-0 md:group-hover:opacity-100">{item.caption}</span>
+                    <span className="absolute inset-x-0 bottom-0 p-3 text-left text-xs leading-snug text-ivory md:translate-y-2 md:opacity-0 md:transition md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">{item.caption}</span>
                   </Button>
                 );
               })}
@@ -165,11 +200,36 @@ function Gallery() {
         );
       })}
 
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-6 md:pb-28" aria-labelledby="procession-films">
+        <div className="mb-12 border-b border-border pb-5"><div className="eyebrow">Procession Films</div></div>
+        <h2 id="procession-films" className="font-display text-4xl leading-tight text-crimson md:text-5xl">Watch the procession</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Full Carnival Calabar procession coverage, published by third parties on YouTube. Footage belongs to its original publishers and opens on their channel.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {externalFilms.map((film) => (
+            <a key={film.id} href={film.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-sm bg-card ring-1 ring-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson">
+              <div className="relative aspect-video overflow-hidden bg-charcoal">
+                <img src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt={`Thumbnail for ${film.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <span className="absolute inset-0 grid place-items-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-ivory/95 text-crimson shadow-lg"><Play className="h-6 w-6 fill-current" /></span></span>
+              </div>
+              <div className="flex items-center justify-between gap-4 p-5">
+                <div>
+                  <div className="font-display text-2xl text-foreground">{film.title}</div>
+                  <div className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">Third-party footage · YouTube</div>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-crimson">Watch on YouTube <ExternalLink className="h-4 w-4" /></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {open !== null && allItems[open] && (
-        <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-crimson/95 p-5 backdrop-blur-sm" onClick={() => setOpen(null)}>
-          <Button variant="ghost" size="icon" onClick={() => setOpen(null)} aria-label="Close gallery" className="absolute right-5 top-5 border border-ivory/40 text-ivory hover:bg-ivory hover:text-crimson"><X /></Button>
-          {allItems[open].type === "video" ? <video src={allItems[open].src} poster={allItems[open].poster} controls playsInline preload="metadata" className="max-h-[78vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} /> : <img src={allItems[open].src} alt={allItems[open].alt} className="max-h-[78vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} />}
-          <div className="mt-5 max-w-2xl text-center text-ivory" onClick={(event) => event.stopPropagation()}><p>{allItems[open].caption}</p><p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-ivory/70">{allItems[open].credit}</p></div>
+        <div role="dialog" aria-modal="true" aria-label={`${allItems[open].type === "video" ? "Video" : "Photo"} ${open + 1} of ${total}`} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-crimson/95 p-5 backdrop-blur-sm" onClick={close}>
+          <Button ref={closeRef} variant="ghost" size="icon" onClick={close} aria-label="Close gallery" className="absolute right-5 top-5 h-11 w-11 border border-ivory/40 text-ivory hover:bg-ivory hover:text-crimson"><X /></Button>
+          <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label="Previous" className="absolute left-2 top-1/2 z-10 h-12 w-12 -translate-y-1/2 rounded-full border border-ivory/40 bg-crimson/60 text-ivory hover:bg-ivory hover:text-crimson md:left-6"><ChevronLeft /></Button>
+          <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label="Next" className="absolute right-2 top-1/2 z-10 h-12 w-12 -translate-y-1/2 rounded-full border border-ivory/40 bg-crimson/60 text-ivory hover:bg-ivory hover:text-crimson md:right-6"><ChevronRight /></Button>
+          {allItems[open].type === "video" ? <video key={open} src={allItems[open].src} poster={allItems[open].poster} controls playsInline preload="metadata" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} /> : <img key={open} src={allItems[open].src} alt={allItems[open].alt} decoding="async" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} />}
+          <div className="mt-5 max-w-2xl px-10 text-center text-ivory" onClick={(event) => event.stopPropagation()}><p>{allItems[open].caption}</p><p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-ivory/75">{allItems[open].credit} · {open + 1} / {total}</p></div>
         </div>
       )}
     </PageShell>
