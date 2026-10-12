@@ -181,7 +181,7 @@ function Home() {
         <HeroMedia />
 
         {/* 50% dark overlay for readability, stronger on small screens */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/30 md:from-black/75 md:via-black/45 md:to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40 md:from-black/75 md:via-black/45 md:to-black/20" />
 
 
         {/* subtle bottom vignette */}
