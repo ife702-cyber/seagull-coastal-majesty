@@ -399,7 +399,7 @@ function Home() {
               ))}
             </ol>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-              <Link to="/vote" className="inline-flex items-center justify-center gap-2 rounded-full bg-ivory px-8 py-4 text-sm font-medium text-crimson transition hover:bg-gold-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-crimson">
+              <Link to="/vote" style={{ color: "#8B1E2D" }} className="logo-plate inline-flex items-center justify-center gap-2 rounded-full bg-ivory px-8 py-4 text-sm font-medium text-crimson transition hover:bg-gold-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-crimson">
                 Get notified when voting opens <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/about" className="inline-flex items-center gap-2 text-sm font-medium text-ivory underline-offset-4 hover:text-gold-bright hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright">
