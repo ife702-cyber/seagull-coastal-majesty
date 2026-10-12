@@ -17,8 +17,6 @@ import {
   Check,
   Minus,
   Building2,
-  Landmark,
-  Quote,
   ArrowRight,
 } from "lucide-react";
 
@@ -71,17 +69,6 @@ const matrix: Array<{ feature: string; values: (boolean | string)[] }> = [
   { feature: "Community Impact", values: ["Supported", "Recognised", "Named programme", "Founding partnership"] },
 ];
 
-const testimonials = [
-  { quote: "Partnering with Seagull Band gave our brand an authenticity and scale no traditional media campaign could match. It is culture, and it is craft.", name: "Group Head, Marketing", org: "Leading Nigerian Bank" },
-  { quote: "The professionalism of the Seagull team, from creative brief to activation, matched anything we've experienced with global cultural institutions.", name: "Regional Director", org: "Global Consumer Brand" },
-  { quote: "Their commitment to community and sustainability made this an obvious ESG partnership for our foundation.", name: "Executive Trustee", org: "Corporate Foundation" },
-];
-
-const endorsements = [
-  { name: "Cross River State Government", role: "Official cultural partner of Calabar Carnival" },
-  { name: "Nigerian Tourism Development Authority", role: "Recognised cultural export of Nigeria" },
-  { name: "Ministry of Culture & Tourism", role: "Endorsed heritage institution" },
-];
 
 function Cell({ v }: { v: boolean | string }) {
   if (v === true) return <Check className="h-5 w-5 text-carnival mx-auto" strokeWidth={2.5} />;
@@ -144,7 +131,7 @@ function Sponsorship() {
         <div className="max-w-3xl">
           <div className="eyebrow">Why Sponsor Seagull</div>
           <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal leading-tight">
-            Six reasons the world's leading brands partner with us.
+            Explore six reasons to support Seagull.
           </h2>
         </div>
         <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -289,41 +276,16 @@ function Sponsorship() {
         </div>
       </section>
 
-      {/* Endorsements */}
+      {/* Partnership invitation. Unconfirmed endorsements are retained outside public content. */}
       <section className="border-y border-border/70 bg-[color:var(--ivory-deep)]">
         <div className="mx-auto max-w-7xl px-6 py-20">
-          <div className="eyebrow text-center">Government & Institutional Endorsements</div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {endorsements.map((e) => (
-              <div key={e.name} className="rounded-sm border border-border/70 bg-white p-8 text-center">
-                <Landmark className="mx-auto h-8 w-8 text-crimson" />
-                <div className="mt-5 font-display text-xl text-charcoal">{e.name}</div>
-                <div className="mt-2 text-sm text-charcoal">{e.role}</div>
-              </div>
-            ))}
-          </div>
+          <div className="eyebrow text-center">Explore Partnership Opportunities</div>
+          <h2 className="mt-6 font-display text-3xl md:text-4xl text-crimson text-center">A conversation about culture and collaboration.</h2>
+          <p className="mt-5 mx-auto max-w-2xl text-center text-charcoal leading-relaxed">Organisations, foundations and institutions are invited to discuss sponsorship opportunities with Seagull Band.</p>
+          <a href="#inquiry" className="mt-8 flex w-fit mx-auto items-center gap-2 text-sm text-crimson hover:underline">Make a sponsorship enquiry <ArrowRight className="h-4 w-4" /></a>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-        <div className="max-w-3xl">
-          <div className="eyebrow">Past Sponsor Voices</div>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl text-charcoal">A partnership our sponsors return to.</h2>
-        </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <figure key={t.name} className="flex flex-col rounded-sm border border-border/70 bg-white p-8">
-              <Quote className="h-6 w-6 text-gold" />
-              <blockquote className="mt-6 flex-1 font-display text-xl leading-snug text-charcoal">"{t.quote}"</blockquote>
-              <figcaption className="mt-8 border-t border-border/70 pt-4">
-                <div className="text-sm font-medium text-charcoal">{t.name}</div>
-                <div className="text-xs text-charcoal">{t.org}</div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
 
       {/* Inquiry form */}
       <section id="inquiry" className="bg-crimson text-ivory">

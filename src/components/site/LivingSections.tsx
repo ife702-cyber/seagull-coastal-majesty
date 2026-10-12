@@ -214,9 +214,9 @@ const spotlightKinds: Record<string, string> = {
   sponsor_spotlight: "Sponsor Spotlight",
 };
 
-/** Member, volunteer and sponsor spotlights. */
+/** Member and volunteer spotlights. Sponsor records stay available to editors but are not displayed. */
 export function SpotlightsSection() {
-  const { data } = useSiteContent(Object.keys(spotlightKinds));
+  const { data } = useSiteContent(["member_spotlight", "volunteer_spotlight"]);
   if (!data?.length) return null;
 
   return (

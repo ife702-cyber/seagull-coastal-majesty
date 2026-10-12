@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { img } from "@/assets/images";
+import { MEMBERSHIP_COUNT } from "@/content/membership";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
@@ -116,7 +117,7 @@ function HeroMedia() {
 const heroStats = [
   { value: 2004, suffix: "", label: "Founded", icon: Calendar },
   { value: 20, suffix: "+", label: "Years of Excellence", icon: Sparkles },
-  { value: 500, suffix: "+", label: "Band Members", icon: Users },
+  { value: MEMBERSHIP_COUNT, suffix: "+", label: "Band Members", icon: Users },
   { value: 0, suffix: "", label: "Reached Through Carnival", icon: Globe2, static: "Millions" },
 ];
 
@@ -135,18 +136,6 @@ const events = [
   { date: "Nov 15, 2026", title: "Studio Open Studio", place: "Seagull Studio, Calabar" },
 ];
 
-const sponsors = [
-  "Cross River State",
-  "Ministry of Culture",
-  "Calabar Carnival Commission",
-  "Tinapa Resort",
-  "Marina Resort",
-  "Channels TV",
-  "AIT",
-  "Silverbird",
-  "MTN Nigeria",
-  "Guinness",
-];
 
 function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: number }) {
   const { ref, inView } = useInView<HTMLDivElement>(0.2);
@@ -489,29 +478,19 @@ function Home() {
       {/* ============ SOCIAL ============ */}
       <SocialConnect />
 
-      {/* ============ SPONSORS CAROUSEL ============ */}
+      {/* ============ PARTNERSHIP INVITATION ============ */}
       <section className="border-y border-border/60 bg-ivory">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <div className="flex items-center justify-between flex-wrap gap-6">
-            <div className="eyebrow">Sponsors & Partners</div>
+            <div>
+              <div className="eyebrow">Partnership Opportunities</div>
+              <h2 className="mt-4 font-display text-3xl md:text-4xl text-crimson">Be part of the Seagull journey.</h2>
+              <p className="mt-4 max-w-2xl text-foreground/75 leading-relaxed">We invite organisations to explore sponsorship and cultural collaboration with Seagull Band.</p>
+            </div>
             <Link to="/sponsorship" className="text-sm text-carnival hover:text-crimson font-medium">
-              Become a partner →
+              Explore partnership opportunities →
             </Link>
           </div>
-        </div>
-        <div className="relative overflow-hidden">
-          <div className="flex gap-16 py-8 whitespace-nowrap will-change-transform animate-[marquee_40s_linear_infinite]">
-            {[...sponsors, ...sponsors].map((s, i) => (
-              <span
-                key={i}
-                className="font-display text-2xl md:text-3xl text-foreground/75 hover:text-crimson transition shrink-0"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-ivory to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-ivory to-transparent" />
         </div>
       </section>
 
