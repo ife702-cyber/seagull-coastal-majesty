@@ -1,9 +1,9 @@
 # Gallery update roadmap
 
 ## Safe content corrections
-- [ ] Standardise verified membership references to 500+.
-- [ ] Hide unconfirmed sponsor/partner claims while preserving records and sponsorship opportunities.
-- [ ] Verify affected pages and report remaining unverified claims without changing payments or other facts.
+- [x] Standardise verified membership references to 500+.
+- [x] Hide unconfirmed sponsor/partner claims while preserving records and sponsorship opportunities.
+- [x] Verify affected pages and report remaining unverified claims without changing payments or other facts.
 
 - [x] Add the latest BIPORAL photograph and four videos to the shared event media library.
 - [x] Replace visibly soft older BIPORAL placements with the clearer new media across the homepage, story, and gallery.
