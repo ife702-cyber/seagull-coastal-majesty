@@ -188,8 +188,11 @@
 }
 
 /* Hero headline gold: brighter than the page gold so it holds up against
-   red costumes, with a soft shadow to lift it off busy photography. */
+   red costumes, set a touch heavier so thin strokes stay visible over
+   busy photography, with a soft shadow to lift it off the background. */
 @utility text-gold-hero {
+  font-weight: 600;
+
   background: linear-gradient(90deg, var(--gold-bright) 20%, var(--ivory) 50%, var(--gold-bright) 80%);
   background-size: 200% auto;
   -webkit-background-clip: text;
