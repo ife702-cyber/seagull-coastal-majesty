@@ -372,6 +372,44 @@ function Home() {
         </div>
       </section>
 
+      {/* ============ VOTING EXPLAINER ============ */}
+      <section aria-labelledby="vote-explainer" className="relative overflow-hidden bg-crimson">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-12 md:items-center md:gap-14 md:py-28">
+          <div className="md:col-span-5">
+            <div className="overflow-hidden rounded-2xl">
+              <img src={img.gxLine} alt="Seagull Band front line moving as one in matching crimson plumes" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+            </div>
+          </div>
+          <div className="md:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold-bright/60 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-gold-bright">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-bright" aria-hidden="true" /> Voting opens soon
+            </span>
+            <h2 id="vote-explainer" className="mt-6 font-display text-4xl leading-[1.05] text-ivory text-balance md:text-6xl">
+              Your vote can carry Seagull further.
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/90 md:text-lg">
+              Seagull Band will take part in the Carnival Calabar Digital Voting initiative, where the public can show support for their band. Voting happens on the official Carnival Calabar platform, not on this website.
+            </p>
+            <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+              {["Get notified when voting opens", "Vote for Seagull Band on the official platform", "Share with friends and family"].map((s, i) => (
+                <li key={s} className="rounded-xl border border-ivory/20 bg-ivory/5 p-5">
+                  <div className="font-display text-3xl text-gold-bright">0{i + 1}</div>
+                  <p className="mt-2 text-sm leading-snug text-ivory">{s}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+              <Link to="/vote" style={{ color: "#8B1E2D", backgroundColor: "#FAF8F5" }} className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-sm font-medium transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-crimson">
+                Get notified when voting opens <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/about" className="inline-flex items-center gap-2 text-sm font-medium text-ivory underline-offset-4 hover:text-gold-bright hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright">
+                Discover our story <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ============ 5. GET INVOLVED ============ */}
       <section className="bg-ivory">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
