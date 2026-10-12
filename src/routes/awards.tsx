@@ -29,7 +29,7 @@ const awards = [
 function Awards() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="gold"
         eyebrow="Honours & recognition"
         title="A shelf worthy of the coast."
         intro="Five defining honours that trace the arc of Seagull Band from strong contender to carnival royalty."

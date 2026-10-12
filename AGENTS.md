@@ -15,3 +15,4 @@
 - Assistant conversations are stored server-side only (no public read access); visitors are identified by a random conversation ID kept in their browser.
 - Keep unconfirmed partnership records in a dedicated non-public content module, never imported by public pages or assistant knowledge, so records survive removal without leaking claims into answers.
 - Public membership counters use the shared membership constant so verified count corrections stay consistent.
+- Inner pages set their mood via the PageHeader `tone` prop (costume-colour tokens in styles.css); keep shared typography, ribbon and layout so the brand stays cohesive.

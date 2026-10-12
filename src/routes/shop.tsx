@@ -33,7 +33,7 @@ const products = [
 function Shop() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="sunset"
         eyebrow="Official Shop"
         title="Wear the coast."
         intro="Our premium merchandise collection is on its way. Browse the upcoming range and be the first to know when the store opens."

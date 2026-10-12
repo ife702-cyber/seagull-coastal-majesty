@@ -155,12 +155,12 @@ function VotePage() {
         />
         <div className="absolute inset-0 bg-[color:var(--charcoal,#2F3437)]/75" />
         <div className="relative mx-auto max-w-7xl px-6 pt-40 pb-24 md:pt-52 md:pb-32">
-          <div className="eyebrow !text-gold flex items-center gap-2">
+          <div className="eyebrow !text-gold-bright flex items-center gap-2">
             <Vote className="h-3.5 w-3.5" />
             {isOpen ? "Voting is open" : "Coming soon"}
           </div>
           <h1 className="mt-5 font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.02] text-ivory text-balance max-w-[16ch]">
-            Vote for <em className="not-italic text-gold-shimmer">Seagull Band.</em>
+            Vote for <em className="not-italic inline-block text-gold-hero">Seagull Band.</em>
           </h1>
           <p className="mt-8 max-w-2xl text-base md:text-lg leading-relaxed text-ivory/80">
             Support Seagull Band in the upcoming Carnival Calabar Digital Voting initiative. When

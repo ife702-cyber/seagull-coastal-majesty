@@ -150,7 +150,7 @@ function Gallery() {
 
   return (
     <PageShell>
-      <PageHeader eyebrow="Gallery" title="Frames of Coastal Majesty." intro="A visual record of the performances, people and cultural moments that shape Seagull Band." image={gFloat} />
+      <PageHeader tone="violet" eyebrow="Gallery" title="Frames of Coastal Majesty." intro="A visual record of the performances, people and cultural moments that shape Seagull Band." image={gFloat} />
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-6 md:py-24">
         <div className="mb-7 flex items-center gap-4">

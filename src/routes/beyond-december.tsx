@@ -34,7 +34,7 @@ const hubs = [
 function BeyondDecember() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="lagoon"
         eyebrow="Year-round work"
         title="Culture doesn't wait for December. Neither do we."
         intro="Beyond December, Seagull Band is a living cultural institution, teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."
@@ -54,13 +54,13 @@ function BeyondDecember() {
             <Link key={h.to} to={h.to} className="group relative overflow-hidden rounded-sm border border-border/70 bg-[color:var(--ivory-deep)] hover:border-carnival transition">
               <div className="aspect-[4/5] overflow-hidden">
                 <img src={h.image} alt={h.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-crimson/80 via-crimson/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-crimson/95 via-crimson/45 to-transparent" />
               </div>
               <div className="absolute inset-x-0 bottom-0 p-8 text-ivory">
-                <span className="eyebrow !text-gold">{h.eyebrow}</span>
+                <span className="eyebrow !text-gold-bright">{h.eyebrow}</span>
                 <h3 className="mt-3 font-display text-3xl leading-tight">{h.title}</h3>
                 <p className="mt-3 text-sm text-ivory/85 leading-relaxed">{h.body}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm text-gold">Explore <ArrowRight className="h-4 w-4" /></span>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-gold-bright">Explore <ArrowRight className="h-4 w-4" /></span>
               </div>
             </Link>
           ))}
@@ -91,7 +91,7 @@ function BeyondDecember() {
         <img src={img.stage} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-crimson/85 mix-blend-multiply" />
         <div className="relative mx-auto max-w-5xl px-6 py-24 md:py-32 text-center">
-          <div className="eyebrow !text-gold">A cultural institution</div>
+          <div className="eyebrow !text-gold-bright">A cultural institution</div>
           <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-tight text-balance">
             Rooted in the coast. Present on the world stage.
           </h2>
