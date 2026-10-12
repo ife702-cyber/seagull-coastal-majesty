@@ -108,7 +108,8 @@ function HeroMedia() {
         alt=""
         aria-hidden
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-[60%_center] md:object-center"
       />
     </div>
   );
@@ -180,7 +181,7 @@ function Home() {
         <HeroMedia />
 
         {/* 50% dark overlay for readability */}
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
 
         {/* subtle bottom vignette */}
         <div
@@ -203,16 +204,17 @@ function Home() {
         {/* content, left-aligned, editorial, generous whitespace */}
         <div className="relative z-10 flex h-full items-center px-6 sm:px-8 md:px-16 lg:px-24">
           <div className="reveal flex w-full flex-col items-start max-w-3xl">
+            <div className="eyebrow !text-gold">Carnival Calabar · Cross River State · Since 2004</div>
             {/* Headline */}
-            <h1 className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-[1.02] md:leading-[0.95] text-ivory text-balance max-w-[16ch]">
-              A Carnival, Staged as a <em className="not-italic text-gold-shimmer">Story.</em>
+            <h1 className="mt-6 font-display text-[clamp(2.5rem,7vw,7rem)] leading-[1.02] md:leading-[0.95] text-ivory text-balance max-w-[16ch]">
+              Calabar's carnival, carried in <em className="not-italic text-gold-shimmer">crimson.</em>
             </h1>
 
             {/* Supporting sentence */}
             <p className="mt-8 sm:mt-12 md:mt-16 max-w-xl text-[0.95rem] sm:text-base md:text-lg text-ivory/85 leading-[1.75] md:leading-relaxed">
-              Seagull Band is one of the leading cultural bands in Carnival Calabar, bringing
-              together performers, artisans, creatives, and community members to celebrate the
-              heritage, creativity, and spirit of Cross River State on a global stage.
+              Seagull Band is a carnival band from Calabar. Every December our dancers, designers
+              and artisans bring Cross River State's colour, rhythm and heritage to the streets of
+              Carnival Calabar. Discover the costumes, the people and the story behind them.
             </p>
 
             {/* CTAs */}
@@ -221,14 +223,14 @@ function Home() {
                 to="/join"
                 className="group inline-flex items-center justify-center gap-3 rounded-full bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold"
               >
-                Join the Band
+                Join Seagull Band
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/vote"
-                className="group inline-flex items-center justify-center gap-3 rounded-full border border-ivory/50 px-9 py-4 text-sm font-medium tracking-wide text-ivory transition hover:bg-ivory/10"
+                to="/about"
+                className="group inline-flex items-center justify-center gap-2 px-4 py-4 text-sm font-medium tracking-wide text-ivory underline-offset-8 hover:underline hover:text-gold transition"
               >
-                Vote for Seagull
+                Discover Our Story
               </Link>
             </div>
           </div>
@@ -252,16 +254,25 @@ function Home() {
             </div>
             <div className="md:col-span-5 md:col-start-8">
               <p className="text-foreground/75 leading-relaxed">
-                Seagull Band is a carnival band from Calabar, Cross River State. Every year, over{" "}
-                {MEMBERSHIP_COUNT} members of dancers, designers, artisans and volunteers come together to
-                create costumes, choreography and a procession for Carnival Calabar. Beyond December,
-                we keep that creativity alive through performances and community work.
+                New to Seagull? Here is the short version, and the full story lives on our About page.
               </p>
-              <Link to="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
-                Read our story <ArrowRight className="h-4 w-4" />
-              </Link>
             </div>
           </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {[
+              { t: "The festival", b: "Carnival Calabar is held every December in Calabar, Cross River State, with bands competing in a street procession." },
+              { t: "The band", b: "Seagull Band has taken part since 2004, presenting a new theme, costumes and choreography each season." },
+              { t: "The people", b: `Over ${MEMBERSHIP_COUNT} members: dancers, designers, artisans and volunteers who make the procession and keep creating beyond December.` },
+            ].map((c) => (
+              <div key={c.t} className="border-t-2 border-carnival pt-6">
+                <h3 className="font-display text-2xl text-crimson">{c.t}</h3>
+                <p className="mt-3 text-foreground/75 leading-relaxed">{c.b}</p>
+              </div>
+            ))}
+          </div>
+          <Link to="/about" className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
+            Discover Our Story <ArrowRight className="h-4 w-4" />
+          </Link>
           <div className="mt-16 grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-6">
             {quickFacts.map((fact, i) => (
               <QuickFactCard key={fact.label} fact={fact} index={i} />
@@ -322,7 +333,7 @@ function Home() {
               Explore the Gallery <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/carnival-experience" className="text-sm font-medium text-carnival hover:text-crimson">
-              Discover the carnival experience →
+              Explore the Carnival →
             </Link>
           </div>
         </div>
@@ -370,9 +381,9 @@ function Home() {
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {[
-              { eyebrow: "Members", title: "Join the band", body: "Dance, design or volunteer with the band for the Carnival Calabar season, at home or from the diaspora.", cta: "Become a member", to: "/join" as const },
-              { eyebrow: "Organisations", title: "Partner with us", body: "Explore sponsorship and cultural collaboration opportunities, and request our partnership proposal.", cta: "Explore partnership opportunities", to: "/sponsorship" as const },
-              { eyebrow: "Everyone", title: "Vote and follow", body: "Support Seagull when public voting opens and follow the band's journey to December.", cta: "Vote for Seagull", to: "/vote" as const },
+              { eyebrow: "Members", title: "Join the band", body: "Dance, design or volunteer with the band for the Carnival Calabar season, at home or from the diaspora.", cta: "Join Seagull Band", to: "/join" as const },
+              { eyebrow: "Organisations", title: "Partner with us", body: "Explore sponsorship and cultural collaboration opportunities, and request our partnership proposal.", cta: "Discuss a Partnership", to: "/sponsorship" as const },
+              { eyebrow: "Everyone", title: "Vote and follow", body: "Voting has not opened yet. Ask to be notified when it does, and follow the band's journey to December.", cta: "Get voting updates", to: "/vote" as const },
             ].map((c) => (
               <div key={c.title} className="flex flex-col rounded-2xl border border-border/70 bg-background p-8">
                 <div className="eyebrow">{c.eyebrow}</div>
@@ -440,10 +451,10 @@ function Home() {
             </p>
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-5">
               <Link to="/join" className="inline-flex items-center justify-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition">
-                Join the Band <ArrowRight className="h-4 w-4" />
+                Join Seagull Band <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link to="/contact" className="text-sm font-medium text-ivory hover:text-gold">
-                Talk to us about partnership →
+              <Link to="/sponsorship" className="text-sm font-medium text-ivory hover:text-gold">
+                Discuss a Partnership →
               </Link>
             </div>
           </div>
