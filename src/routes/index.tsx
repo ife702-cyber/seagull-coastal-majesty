@@ -240,10 +240,29 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ QUICK FACTS ============ */}
+      {/* ============ 2. INTRODUCTION ============ */}
       <section className="border-b border-border/50 bg-ivory">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-6">
+          <div className="grid gap-10 md:grid-cols-12 items-end">
+            <div className="md:col-span-6">
+              <div className="eyebrow">Who we are</div>
+              <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+                A community that carries Calabar's culture.
+              </h2>
+            </div>
+            <div className="md:col-span-5 md:col-start-8">
+              <p className="text-foreground/75 leading-relaxed">
+                Seagull Band is a carnival band from Calabar, Cross River State. Every year, over{" "}
+                {MEMBERSHIP_COUNT} members of dancers, designers, artisans and volunteers come together to
+                create costumes, choreography and a procession for Carnival Calabar. Beyond December,
+                we keep that creativity alive through performances and community work.
+              </p>
+              <Link to="/about" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
+                Read our story <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+          <div className="mt-16 grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-6">
             {quickFacts.map((fact, i) => (
               <QuickFactCard key={fact.label} fact={fact} index={i} />
             ))}
@@ -251,22 +270,8 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ LIVE COUNTDOWN ============ */}
-      <section className="border-b border-border/50 bg-[color:var(--ivory-deep)]">
-        <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
-          <CarnivalCountdown />
-        </div>
-      </section>
-
-      {/* ============ LAST WEEK AT SEAGULL ============ */}
-      <ThisWeekSection />
-
-
-
-
-      {/* ============ CINEMATIC BREAK ============ */}
+      {/* ============ 3. EXPERIENCE ============ */}
       <section className="relative h-[75vh] min-h-[520px] md:h-[60vh] md:min-h-[440px] overflow-hidden">
-
         <img
           src={img.parade2026Three}
           alt="Seagull Band procession in crimson and gold carnival costumes"
@@ -283,94 +288,54 @@ function Home() {
         <div className="relative z-10 h-full flex items-center px-6 md:px-14">
           <div className="mx-auto max-w-7xl w-full">
             <div className="max-w-2xl">
-              <div className="eyebrow !text-gold">On the streets of Calabar</div>
+              <div className="eyebrow !text-gold">Feel the carnival</div>
               <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-tight text-balance">
                 Africa's Biggest Street Party, and we bring the tide.
               </h2>
               <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:gap-6">
-                <a
-                  href="https://youtu.be/WzOsWq3Tk1Q?si=XifLGKVZjbfyFFVw"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/40 group-hover:border-gold">
-                    <Play className="h-4 w-4" />
-                  </span>
-                  Experience the 2025 procession
+                <a href="https://youtu.be/WzOsWq3Tk1Q?si=XifLGKVZjbfyFFVw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium">
+                  <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/40"><Play className="h-4 w-4" /></span>
+                  Watch the 2025 procession (YouTube)
                 </a>
-                <a
-                  href="https://youtu.be/mZFZ95mVim4?si=a6HBlpuaicTsj8mF"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium"
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/40 group-hover:border-gold">
-                    <Play className="h-4 w-4" />
-                  </span>
-                  Experience the 2024 procession
+                <a href="https://youtu.be/mZFZ95mVim4?si=a6HBlpuaicTsj8mF" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-ivory hover:text-gold transition text-sm font-medium">
+                  <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/40"><Play className="h-4 w-4" /></span>
+                  Watch the 2024 procession (YouTube)
                 </a>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-
-
-
-      {/* ============ UPCOMING EVENTS ============ */}
-      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-          <div className="grid gap-10 md:grid-cols-12 items-end">
-            <div className="md:col-span-6">
-              <div className="eyebrow">Upcoming Events</div>
-              <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-                The road to the parade.
-              </h2>
-            </div>
-            <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-              Rehearsals, open studios and the December procession, mark your calendar for the
-              2026 Seagull season.
-            </p>
-          </div>
-
-          <div className="mt-14 divide-y divide-border/70 border-y border-border/70">
-            {events.map((e) => (
-              <div
-                key={e.title}
-                className="grid grid-cols-12 gap-6 items-center py-6 md:py-8 group hover:bg-ivory transition px-2"
-              >
-                <div className="col-span-12 md:col-span-3 font-display text-2xl md:text-3xl text-crimson">
-                  {e.date}
-                </div>
-                <div className="col-span-12 md:col-span-6 font-display text-xl md:text-2xl text-foreground">
-                  {e.title}
-                </div>
-                <div className="col-span-12 md:col-span-3 text-sm text-foreground/70 md:text-right">
-                  {e.place}
-                </div>
-              </div>
+      <section className="bg-ivory border-b border-border/60">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 py-16 md:py-24">
+          <div className="grid grid-cols-3 gap-3 md:gap-6">
+            {[
+              { src: img.parade2026One, alt: "Seagull Band dancers in the Carnival Calabar procession" },
+              { src: img.parade2026Five, alt: "Seagull Band costumes on the parade route" },
+              { src: img.parade2026Seven, alt: "Seagull Band performers in the procession" },
+            ].map((p) => (
+              <img key={p.alt} src={p.src} alt={p.alt} loading="lazy" className="aspect-[4/5] w-full object-cover rounded-2xl" />
             ))}
           </div>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+            <Link to="/gallery" className="inline-flex items-center gap-3 rounded-full bg-crimson px-9 py-4 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition">
+              Explore the Gallery <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link to="/carnival-experience" className="text-sm font-medium text-carnival hover:text-crimson">
+              Discover the carnival experience →
+            </Link>
+          </div>
         </div>
       </section>
 
-
-      {/* ============ LEADERSHIP ============ */}
+      {/* ============ 4. TRUST: LEADERSHIP ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-          <figure className="flex justify-center">
-            <img
-              src={img.sen2Two}
-              alt="Senator Florence Ita-Giwa"
-              loading="lazy"
-              className="w-full max-w-md aspect-[4/5] object-cover rounded-[2rem] ring-1 ring-border/40 shadow-lg"
-            />
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:grid-cols-12 items-center">
+          <figure className="md:col-span-5 flex justify-center">
+            <img src={img.sen2Two} alt="Senator Florence Ita-Giwa" loading="lazy" className="w-full max-w-md aspect-[4/5] object-cover rounded-[2rem] ring-1 ring-border/40 shadow-lg" />
           </figure>
-          <div className="mt-14 md:mt-16 grid gap-12 md:gap-16 md:grid-cols-12 items-center">
-          <div className="md:col-span-8">
-            <div className="eyebrow">Leadership</div>
+          <div className="md:col-span-6 md:col-start-7">
+            <div className="eyebrow">Leadership and legacy</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
               Senator <em className="not-italic text-carnival">Florence Ita-Giwa.</em>
             </h2>
@@ -381,131 +346,113 @@ function Home() {
               Calabar.
             </p>
             <div className="mt-10 grid grid-cols-3 gap-6 max-w-md">
-              <div>
-                <div className="font-display text-4xl text-crimson">20+</div>
-                <div className="eyebrow mt-1">Years leading</div>
-              </div>
-              <div>
-                <div className="font-display text-4xl text-crimson">500+</div>
-                <div className="eyebrow mt-1">Members</div>
-              </div>
-              <div>
-                <div className="font-display text-4xl text-crimson">5</div>
-                <div className="eyebrow mt-1">Major awards</div>
-              </div>
+              <div><div className="font-display text-4xl text-crimson">20+</div><div className="eyebrow mt-1">Years leading</div></div>
+              <div><div className="font-display text-4xl text-crimson">{MEMBERSHIP_COUNT}+</div><div className="eyebrow mt-1">Members</div></div>
+              <div><div className="font-display text-4xl text-crimson">5</div><div className="eyebrow mt-1">Major awards</div></div>
             </div>
-            <Link
-              to="/leadership"
-              className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson"
-            >
-              Meet the leadership <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium">
+              <Link to="/leadership" className="inline-flex items-center gap-2 text-carnival hover:text-crimson">Meet our leadership <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/history" className="text-foreground/70 hover:text-crimson">Our history</Link>
+              <Link to="/awards" className="text-foreground/70 hover:text-crimson">Awards and recognition</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ============ SPOTLIGHTS ============ */}
-      <SpotlightsSection />
+      {/* ============ 5. GET INVOLVED ============ */}
+      <section className="bg-ivory">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <div className="max-w-2xl">
+            <div className="eyebrow">Get involved</div>
+            <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+              Three ways to be part of Seagull.
+            </h2>
+          </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {[
+              { eyebrow: "Members", title: "Join the band", body: "Dance, design or volunteer with the band for the Carnival Calabar season, at home or from the diaspora.", cta: "Become a member", to: "/join" as const },
+              { eyebrow: "Organisations", title: "Partner with us", body: "Explore sponsorship and cultural collaboration opportunities, and request our partnership proposal.", cta: "Explore partnership opportunities", to: "/sponsorship" as const },
+              { eyebrow: "Everyone", title: "Vote and follow", body: "Support Seagull when public voting opens and follow the band's journey to December.", cta: "Vote for Seagull", to: "/vote" as const },
+            ].map((c) => (
+              <div key={c.title} className="flex flex-col rounded-2xl border border-border/70 bg-background p-8">
+                <div className="eyebrow">{c.eyebrow}</div>
+                <h3 className="mt-4 font-display text-3xl text-crimson">{c.title}</h3>
+                <p className="mt-4 flex-1 text-foreground/75 leading-relaxed">{c.body}</p>
+                <Link to={c.to} className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
+                  {c.cta} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* ============ GALLERY PREVIEW ============ */}
+      {/* ============ 6. RECENT ACTIVITY ============ */}
+      <ThisWeekSection />
+
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 py-20 md:py-32 text-center">
-          <div className="eyebrow">Gallery</div>
-          <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-            Moments from the parade.
-          </h2>
-          <p className="mt-6 max-w-2xl mx-auto text-foreground/70 leading-relaxed">
-            A curated visual archive of costumes, processions, and the people who bring the Seagull story to life each December.
-          </p>
-
-
-
-          <Link
-            to="/gallery"
-            className="mt-10 inline-flex items-center gap-3 rounded-full bg-crimson px-9 py-4 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition"
-          >
-            View Gallery
-            <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <div className="grid gap-10 md:grid-cols-12 items-end">
+            <div className="md:col-span-6">
+              <div className="eyebrow">Upcoming</div>
+              <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+                The road to the parade.
+              </h2>
+            </div>
+            <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
+              Rehearsals, open studios and the December procession, mark your calendar for the
+              2026 Seagull season.
+            </p>
+          </div>
+          <div className="mt-14">
+            <CarnivalCountdown />
+          </div>
+          <div className="mt-14 divide-y divide-border/70 border-y border-border/70">
+            {events.map((e) => (
+              <div key={e.title} className="grid grid-cols-12 gap-6 items-center py-6 md:py-8 hover:bg-ivory transition px-2">
+                <div className="col-span-12 md:col-span-3 font-display text-2xl md:text-3xl text-crimson">{e.date}</div>
+                <div className="col-span-12 md:col-span-6 font-display text-xl md:text-2xl text-foreground">{e.title}</div>
+                <div className="col-span-12 md:col-span-3 text-sm text-foreground/70 md:text-right">{e.place}</div>
+              </div>
+            ))}
+          </div>
+          <Link to="/news" className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
+            Read all news <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
 
-
-      {/* ============ CONTACT MINI ============ */}
-      <section className="relative overflow-hidden bg-crimson text-ivory">
-        <div className="absolute inset-0 bg-gradient-to-r from-crimson via-crimson/95 to-crimson/70" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid gap-10 md:grid-cols-12 items-center">
-          <div className="md:col-span-6">
-            <div className="eyebrow !text-gold">Contact Us</div>
-            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-5xl text-ivory leading-[1.08] text-balance">
-              Let's talk carnival.
-            </h2>
-            <p className="mt-5 max-w-xl text-ivory/85 leading-relaxed">
-              Enquiries about joining the band, sponsorship, media or bookings? Our team is happy
-              to hear from you.
-            </p>
-            <Link
-              to="/contact"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition"
-            >
-              Get in touch <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="md:col-span-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
-              <Mail className="h-5 w-5 text-gold" />
-              <div className="mt-4 text-[11px] tracking-[0.28em] uppercase text-ivory/75">Email</div>
-              <a
-                href="mailto:info@seagullband.org"
-                className="mt-2 block break-words text-ivory hover:text-gold transition"
-              >
-                info@seagullband.org
-              </a>
-            </div>
-            <div className="rounded-sm border border-gold/30 bg-crimson/40 backdrop-blur p-6">
-              <MapPin className="h-5 w-5 text-gold" />
-              <div className="mt-4 text-[11px] tracking-[0.28em] uppercase text-ivory/75">Visit</div>
-              <p className="mt-2 text-ivory/90 leading-relaxed">
-                Big Qua Shopping Mall, Calabar, Cross River State, Nigeria
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      {/* ============ SOCIAL ============ */}
+      <SpotlightsSection />
       <SocialConnect />
 
-      {/* ============ PARTNERSHIP INVITATION ============ */}
-      <section className="border-y border-border/60 bg-ivory">
-        <div className="mx-auto max-w-7xl px-6 py-16">
-          <div className="flex items-center justify-between flex-wrap gap-6">
-            <div>
-              <div className="eyebrow">Partnership Opportunities</div>
-              <h2 className="mt-4 font-display text-3xl md:text-4xl text-crimson">Be part of the Seagull journey.</h2>
-              <p className="mt-4 max-w-2xl text-foreground/75 leading-relaxed">We invite organisations to explore sponsorship and cultural collaboration with Seagull Band.</p>
+      {/* ============ 7. FINAL CTA ============ */}
+      <section className="relative overflow-hidden bg-crimson text-ivory">
+        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid gap-12 md:grid-cols-12 items-start">
+          <div className="md:col-span-6">
+            <div className="eyebrow !text-gold">Your next step</div>
+            <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-5xl text-ivory leading-[1.08] text-balance">
+              Take your place in the procession.
+            </h2>
+            <p className="mt-5 max-w-xl text-ivory/85 leading-relaxed">
+              Register as a member for the coming season. For sponsorship, media or bookings, write to{" "}
+              <a href="mailto:info@seagullband.org" className="underline hover:text-gold">info@seagullband.org</a>{" "}
+              or visit us at Big Qua Shopping Mall, Calabar.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-5">
+              <Link to="/join" className="inline-flex items-center justify-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-medium text-crimson hover:bg-ivory transition">
+                Join the Band <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/contact" className="text-sm font-medium text-ivory hover:text-gold">
+                Talk to us about partnership →
+              </Link>
             </div>
-            <Link to="/sponsorship" className="text-sm text-carnival hover:text-crimson font-medium">
-              Explore partnership opportunities →
-            </Link>
+          </div>
+          <div className="md:col-span-5 md:col-start-8">
+            <div className="flex items-center gap-2 text-[11px] tracking-[0.28em] uppercase text-gold"><Mail className="h-4 w-4" /> Monthly updates</div>
+            <p className="mt-3 text-ivory/85 leading-relaxed">Studio updates, rehearsal previews and the season calendar, once a month.</p>
+            <div className="text-foreground"><NewsletterForm source="home" /></div>
           </div>
         </div>
-      </section>
-
-      {/* ============ NEWSLETTER ============ */}
-      <section className="mx-auto max-w-5xl px-6 py-24 md:py-32 text-center">
-        <div className="eyebrow">Newsletter</div>
-        <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-          Follow the road to Carnival 2026.
-        </h2>
-        <p className="mt-6 max-w-xl mx-auto text-foreground/70 leading-relaxed">
-          Studio updates, rehearsal previews and the definitive Seagull season calendar, sent
-          once a month, never more.
-        </p>
-        <NewsletterForm source="home" />
-
       </section>
 
       </main>

@@ -11,7 +11,7 @@ export function Footer() {
       <div className="absolute inset-0 opacity-30" style={{ background: "radial-gradient(circle at 20% 0%, var(--carnival), transparent 60%)" }} />
       <div className="relative mx-auto max-w-7xl px-6 py-20 grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
-          <SeagullLogo tone="light" showTagline={false} />
+          <div className="inline-flex rounded-2xl bg-ivory px-4 py-3 shadow-sm"><SeagullLogo tone="dark" showTagline={false} /></div>
           <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory leading-tight">
             The rhythm of the coast, <br /> the grace of a nation.
           </h3>
@@ -37,11 +37,17 @@ export function Footer() {
           </ul>
         </div>
         <div className="md:col-span-2">
-          <div className="eyebrow !text-gold">Beyond December</div>
+          <div className="eyebrow !text-gold">Get Involved</div>
           <ul className="mt-4 space-y-2 text-ivory/80 text-sm">
+            <li><Link to="/join" className="hover:text-gold transition">Join the Band</Link></li>
+            <li><Link to="/sponsorship" className="hover:text-gold transition">Partner with Us</Link></li>
             <li><Link to="/beyond/gull-nest" className="hover:text-gold transition">The Gull Nest</Link></li>
-            <li><Link to="/beyond/touring-exhibition" className="hover:text-gold transition">Touring Exhibition</Link></li>
+            <li><Link to="/contact" className="hover:text-gold transition">Contact</Link></li>
           </ul>
+          <div className="mt-6 text-sm text-ivory/80">
+            <a href="mailto:info@seagullband.org" className="hover:text-gold transition break-words">info@seagullband.org</a>
+            <p className="mt-2 text-ivory/70">Big Qua Shopping Mall, Calabar</p>
+          </div>
         </div>
         <div className="md:col-span-3">
           <div className="eyebrow !text-gold">Archive</div>
