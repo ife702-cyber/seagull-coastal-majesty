@@ -207,7 +207,7 @@ function Home() {
           <div className="reveal flex w-full flex-col items-start max-w-3xl">
             <div className="eyebrow !text-gold-bright">Carnival Calabar · Cross River State · Since 2004</div>
             {/* Headline */}
-            <h1 className="mt-6 font-display text-[clamp(2.5rem,7vw,7rem)] leading-[1.02] md:leading-[0.95] text-ivory text-balance max-w-[16ch]">
+            <h1 className="mt-6 font-display font-medium text-[clamp(2.5rem,7vw,7rem)] leading-[1.02] md:leading-[0.95] text-ivory text-balance max-w-[16ch]">
               Calabar's carnival, carried in <em className="not-italic inline-block text-gold-hero">crimson.</em>
 
             </h1>
