@@ -107,7 +107,7 @@ function Sponsorship() {
 
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="gold"
         eyebrow="Strategic Partnerships"
         title="Partner with a living cultural institution."
         intro="Seagull Band is one of Africa's foremost carnival institutions. We invite corporations, foundations and government agencies to join us as strategic partners in preserving, producing and exporting Calabar's cultural heritage to the world."

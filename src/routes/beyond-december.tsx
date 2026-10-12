@@ -34,7 +34,7 @@ const hubs = [
 function BeyondDecember() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="lagoon"
         eyebrow="Year-round work"
         title="Culture doesn't wait for December. Neither do we."
         intro="Beyond December, Seagull Band is a living cultural institution, teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."

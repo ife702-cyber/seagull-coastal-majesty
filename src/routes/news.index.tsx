@@ -62,7 +62,7 @@ function NewsArchive() {
 
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="ink"
         eyebrow="News & Stories"
         title="Seagull in the News."
         intro="Procession announcements, studio reports, community updates and verified press coverage, published as the season unfolds."

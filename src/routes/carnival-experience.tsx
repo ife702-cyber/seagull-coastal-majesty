@@ -29,7 +29,7 @@ const pillars = [
 function CarnivalExperience() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="sunset"
         eyebrow="Carnival Calabar"
         title="A carnival, staged as a story."
         intro="From studio to parade, the Seagull Carnival Experience is a year-long crescendo. This is how the 2026 theme, Rethinking Our Collective Destiny, is being brought to life."

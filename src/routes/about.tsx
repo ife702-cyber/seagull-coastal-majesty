@@ -27,7 +27,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="crimson"
         eyebrow="About the band"
         title="One band. 500+ members. A living carnival."
         intro="Founded in 2004 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival, renowned for spectacular costumes, energetic performances, and a tradition of excellence."

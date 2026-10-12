@@ -275,7 +275,7 @@ function Membership() {
 
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="palm"
         eyebrow="Registration 2026"
         title="Belong to the band."
         intro="Two ways to walk with Seagull. Choose your membership, complete the registration form, and secure your place on the road."

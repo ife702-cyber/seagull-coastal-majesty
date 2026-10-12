@@ -33,7 +33,7 @@ const shows = [
 function Performances() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="sunset"
         eyebrow="Performances"
         title="Four acts. One coast."
         intro="Signature shows that make Seagull Band unmistakable, each one an act of storytelling, precision and pride."

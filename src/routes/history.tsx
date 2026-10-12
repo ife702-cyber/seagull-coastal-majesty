@@ -29,7 +29,7 @@ const timeline = [
 function History() {
   return (
     <PageShell>
-      <PageHeader
+      <PageHeader tone="crimson"
         eyebrow="Our story · 2004, Today"
         title="Twenty-two years of coastal glory."
         intro="A living timeline of a band that turned a coastal metaphor into carnival royalty."
