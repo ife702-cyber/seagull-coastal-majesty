@@ -296,3 +296,6 @@ footer a:focus-visible {
   .ken-burns, .carnival-dots, .text-gold-hero { animation: none !important; }
   :is(button, a):active { transform: none !important; }
 }
+
+.marquee-track { animation: marquee 38s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }

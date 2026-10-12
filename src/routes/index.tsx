@@ -259,6 +259,13 @@ function Home() {
         <CarnivalRibbon className="absolute inset-x-0 -bottom-px z-10" />
       </section>
 
+      {/* Procession strip */}
+      <div aria-hidden="true" className="overflow-hidden bg-crimson py-4 text-ivory">
+        <div className="marquee-track flex w-max whitespace-nowrap font-display text-2xl italic md:text-3xl">
+          <span className="mx-8 inline-flex items-center gap-8">Costume<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Rhythm<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Procession<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Heritage<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Cross River<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Calabar<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Since 2004<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Seagull<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Costume<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Rhythm<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Procession<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Heritage<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Cross River<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Calabar<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Since 2004<span className="text-gold-bright" aria-hidden="true">✦</span></span><span className="mx-8 inline-flex items-center gap-8">Seagull<span className="text-gold-bright" aria-hidden="true">✦</span></span>
+        </div>
+      </div>
+
       {/* ============ 2. INTRODUCTION ============ */}
       <section className="border-b border-border/50 bg-ivory">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
