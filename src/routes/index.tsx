@@ -221,23 +221,36 @@ function Home() {
             </p>
 
             {/* CTAs */}
-            <div className="mt-10 sm:mt-14 md:mt-20 flex w-full flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+            <div className="mt-10 sm:mt-12 md:mt-14 flex w-full flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 to="/join"
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)] transition hover:bg-gold-bright"
               >
                 Join Seagull Band
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/about"
-                className="group inline-flex items-center justify-center gap-2 px-4 py-4 text-sm font-medium tracking-wide text-ivory underline-offset-8 hover:underline hover:text-gold transition"
+                to="/carnival-experience"
+                className="group inline-flex items-center justify-center gap-2 rounded-full border border-ivory/50 px-7 py-4 text-sm font-medium tracking-wide text-ivory backdrop-blur-sm transition hover:border-gold-bright hover:text-gold-bright"
               >
-                Discover Our Story
+                Explore the Carnival
               </Link>
             </div>
+            <Link to="/vote" className="mt-6 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-gold-bright underline-offset-8 hover:underline">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold-bright animate-pulse" aria-hidden="true" /> Voting opens soon · How it works
+            </Link>
           </div>
+
+          {/* Layered portrait: a second authentic frame for depth on large screens */}
+          <figure className="pointer-events-none absolute right-10 top-1/2 hidden w-[22vw] max-w-[340px] -translate-y-1/2 rotate-[3deg] lg:block xl:right-24" aria-hidden="true">
+            <div className="overflow-hidden rounded-[1.75rem] ring-4 ring-gold-bright/80 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.85)]">
+              <img src={img.carnival2023One} alt="" className="aspect-[3/4] w-full object-cover" />
+            </div>
+            <figcaption className="mt-4 -rotate-[3deg] text-right text-[10px] uppercase tracking-[0.35em] text-ivory/80">Parade of the Bands</figcaption>
+          </figure>
         </div>
+
+        <div aria-hidden="true" className="absolute left-4 top-1/2 hidden -translate-y-1/2 -rotate-90 origin-left text-[10px] uppercase tracking-[0.6em] text-ivory/60 md:block">Africa's Biggest Street Party</div>
 
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-ivory/80 text-[10px] tracking-[0.5em] uppercase">
           Scroll
@@ -343,6 +356,44 @@ function Home() {
         </div>
       </section>
 
+      {/* ============ 6. RECENT ACTIVITY ============ */}
+      <ThisWeekSection />
+
+      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
+        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+          <div className="grid gap-10 md:grid-cols-12 items-end">
+            <div className="md:col-span-6">
+              <div className="eyebrow">Upcoming</div>
+              <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
+                The road to the parade.
+              </h2>
+            </div>
+            <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
+              Rehearsals, open studios and the December procession, mark your calendar for the
+              2026 Seagull season.
+            </p>
+          </div>
+          <div className="mt-14">
+            <CarnivalCountdown />
+          </div>
+          <div className="mt-14 divide-y divide-border/70 border-y border-border/70">
+            {events.map((e) => (
+              <div key={e.title} className="grid grid-cols-12 gap-6 items-center py-6 md:py-8 hover:bg-ivory transition px-2">
+                <div className="col-span-12 md:col-span-3 font-display text-2xl md:text-3xl text-crimson">{e.date}</div>
+                <div className="col-span-12 md:col-span-6 font-display text-xl md:text-2xl text-foreground">{e.title}</div>
+                <div className="col-span-12 md:col-span-3 text-sm text-foreground/70 md:text-right">{e.place}</div>
+              </div>
+            ))}
+          </div>
+          <Link to="/news" className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
+            Read all news <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      <SpotlightsSection />
+      <SocialConnect />
+
       {/* ============ 4. TRUST: LEADERSHIP ============ */}
       <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
         <div className="mx-auto max-w-7xl px-6 py-24 md:py-32 grid gap-12 md:grid-cols-12 items-center">
@@ -440,44 +491,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {/* ============ 6. RECENT ACTIVITY ============ */}
-      <ThisWeekSection />
-
-      <section className="bg-[color:var(--ivory-deep)] border-y border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-          <div className="grid gap-10 md:grid-cols-12 items-end">
-            <div className="md:col-span-6">
-              <div className="eyebrow">Upcoming</div>
-              <h2 className="mt-4 font-display text-4xl md:text-6xl text-crimson leading-[1.05] text-balance">
-                The road to the parade.
-              </h2>
-            </div>
-            <p className="md:col-span-5 md:col-start-8 text-foreground/70 leading-relaxed">
-              Rehearsals, open studios and the December procession, mark your calendar for the
-              2026 Seagull season.
-            </p>
-          </div>
-          <div className="mt-14">
-            <CarnivalCountdown />
-          </div>
-          <div className="mt-14 divide-y divide-border/70 border-y border-border/70">
-            {events.map((e) => (
-              <div key={e.title} className="grid grid-cols-12 gap-6 items-center py-6 md:py-8 hover:bg-ivory transition px-2">
-                <div className="col-span-12 md:col-span-3 font-display text-2xl md:text-3xl text-crimson">{e.date}</div>
-                <div className="col-span-12 md:col-span-6 font-display text-xl md:text-2xl text-foreground">{e.title}</div>
-                <div className="col-span-12 md:col-span-3 text-sm text-foreground/70 md:text-right">{e.place}</div>
-              </div>
-            ))}
-          </div>
-          <Link to="/news" className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
-            Read all news <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
-
-      <SpotlightsSection />
-      <SocialConnect />
 
       {/* ============ 7. FINAL CTA ============ */}
       <section className="relative overflow-hidden bg-crimson text-ivory">
