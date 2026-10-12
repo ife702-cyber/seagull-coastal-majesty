@@ -15,6 +15,7 @@ import { img } from "@/assets/images";
 import { MEMBERSHIP_COUNT } from "@/content/membership";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { CarnivalRibbon } from "@/components/site/CarnivalRibbon";
 import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { SocialConnect } from "@/components/site/SocialConnect";
 import { CountUp, useInView } from "@/components/site/CountUp";
@@ -242,6 +243,7 @@ function Home() {
           Scroll
           <span className="mt-3 block h-8 w-px bg-ivory/30 animate-pulse" />
         </div>
+        <CarnivalRibbon className="absolute inset-x-0 -bottom-px z-10" />
       </section>
 
       {/* ============ 2. INTRODUCTION ============ */}
@@ -374,7 +376,8 @@ function Home() {
 
       {/* ============ VOTING EXPLAINER ============ */}
       <section aria-labelledby="vote-explainer" className="relative overflow-hidden bg-crimson">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-12 md:items-center md:gap-14 md:py-28">
+        <div aria-hidden="true" className="carnival-dots pointer-events-none absolute inset-0 opacity-40" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-12 md:items-center md:gap-14 md:py-28">
           <div className="md:col-span-5">
             <div className="overflow-hidden rounded-2xl">
               <img src={img.gxLine} alt="Seagull Band front line moving as one in matching crimson plumes" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
@@ -507,6 +510,7 @@ function Home() {
       </section>
 
       </main>
+      <CarnivalRibbon className="-mb-px" />
       <Footer />
     </div>
   );

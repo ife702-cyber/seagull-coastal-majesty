@@ -1,12 +1,14 @@
 import type { ReactNode } from "react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
+import { CarnivalRibbon } from "./CarnivalRibbon";
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <Nav />
       <main>{children}</main>
+      <CarnivalRibbon className="-mb-px" />
       <Footer />
     </div>
   );
@@ -43,6 +45,7 @@ export function PageHeader({
           )}
         </div>
       </div>
+      <CarnivalRibbon className="absolute inset-x-0 -bottom-px" />
     </section>
   );
 }
