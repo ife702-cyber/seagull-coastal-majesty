@@ -253,3 +253,16 @@
     main :is(img, video) { transition: none !important; transform: none !important; }
   }
 }
+
+/* Gold buttons: deep ink instead of crimson so labels read clearly (both themes). */
+[class~="bg-gold"][class~="text-crimson"] { color: #2A0910; }
+
+/* Logo plate keeps its ivory in both themes so the official crimson logo always has contrast. */
+.logo-plate { background-color: #FAF8F5 !important; }
+
+/* Visible keyboard focus for footer links and icons. */
+footer a:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
