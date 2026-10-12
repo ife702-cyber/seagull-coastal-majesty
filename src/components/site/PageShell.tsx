@@ -8,7 +8,7 @@ export function PageShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen overflow-x-hidden bg-background">
       <Nav />
       <main>{children}</main>
-      <CarnivalRibbon flip className="-mb-px" />
+      <CarnivalRibbon className="-mb-px" />
       <Footer />
     </div>
   );
