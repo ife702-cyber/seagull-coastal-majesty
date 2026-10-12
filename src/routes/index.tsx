@@ -180,8 +180,9 @@ function Home() {
       <section className="relative h-dvh min-h-[720px] w-full overflow-hidden">
         <HeroMedia />
 
-        {/* 50% dark overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20" />
+        {/* 50% dark overlay for readability, stronger on small screens */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40 md:from-black/75 md:via-black/45 md:to-black/20" />
+
 
         {/* subtle bottom vignette */}
         <div
@@ -204,10 +205,11 @@ function Home() {
         {/* content, left-aligned, editorial, generous whitespace */}
         <div className="relative z-10 flex h-full items-center px-6 sm:px-8 md:px-16 lg:px-24">
           <div className="reveal flex w-full flex-col items-start max-w-3xl">
-            <div className="eyebrow !text-gold">Carnival Calabar · Cross River State · Since 2004</div>
+            <div className="eyebrow !text-gold-bright">Carnival Calabar · Cross River State · Since 2004</div>
             {/* Headline */}
             <h1 className="mt-6 font-display text-[clamp(2.5rem,7vw,7rem)] leading-[1.02] md:leading-[0.95] text-ivory text-balance max-w-[16ch]">
-              Calabar's carnival, carried in <em className="not-italic text-gold-shimmer">crimson.</em>
+              Calabar's carnival, carried in <em className="not-italic inline-block text-gold-hero">crimson.</em>
+
             </h1>
 
             {/* Supporting sentence */}
