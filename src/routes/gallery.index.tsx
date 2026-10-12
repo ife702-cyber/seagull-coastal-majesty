@@ -211,7 +211,7 @@ function Gallery() {
                 <img src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt={`Thumbnail for ${film.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 grid place-items-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-ivory/95 text-crimson shadow-lg"><Play className="h-6 w-6 fill-current" /></span></span>
               </div>
-              <div className="flex items-center justify-between gap-4 p-5">
+              <div className="flex flex-col items-start justify-between gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">
                 <div>
                   <div className="font-display text-2xl text-foreground">{film.title}</div>
                   <div className="mt-1 text-xs uppercase tracking-[0.2em] text-muted-foreground">Third-party footage · YouTube</div>
