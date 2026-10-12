@@ -60,7 +60,7 @@ export function Footer() {
         </div>
       </div>
       <div className="relative border-t border-gold/20">
-        <div className="mx-auto max-w-7xl px-6 pt-6 pb-24 md:pb-6 flex flex-col md:flex-row justify-between gap-3 text-xs text-ivory/80">
+        <div className="mx-auto max-w-7xl px-6 pt-6 pb-24 flex flex-col md:flex-row justify-between gap-3 text-xs text-ivory/80">
           <div>© {new Date().getFullYear()} Seagull Band. Cross River State, Nigeria.</div>
           <div className="tracking-[0.3em] uppercase text-gold-bright/80">Carnival Calabar · Since 2004</div>
         </div>
