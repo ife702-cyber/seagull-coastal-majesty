@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
+import { MEMBERSHIP_COUNT } from "@/content/membership";
 const { parade, g1, g3, g4, hero } = img;
 import { Play } from "lucide-react";
 
@@ -12,6 +13,10 @@ export const Route = createFileRoute("/performances")({
       { name: "description", content: "Coastal Majesty Display, Grace and Power Show, Elegant Coastal Performance and the Seagull Finale, signature performances of Seagull Band." },
       { property: "og:title", content: "Performances: Seagull Band" },
       { property: "og:description", content: "Signature shows that define the Seagull stage." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: parade },
+      { name: "twitter:image", content: parade },
     ],
     links: [{ rel: "canonical", href: "https://seagullband.org/performances" }],
   }),
@@ -22,7 +27,7 @@ const shows = [
   { name: "Coastal Majesty Display", img: hero, tag: "Signature", desc: "The band's flagship set, a living portrait of the coast in motion, told in feathers, tide and fire.", link: "https://share.google/oliEsP0G0qtBPZ9m7" },
   { name: "Grace and Power Show", img: g4, tag: "Award-winning", desc: "Refinement meets raw energy, the performance that earned the Grace and Power Award.", link: "https://www.tiktok.com/@calabargist/video/7589396046233505044?is_from_webapp=1&sender_device=pc" },
   { name: "Elegant Coastal Performance", img: g1, tag: "Choreography", desc: "A study in poise, precision choreography wrapped in crimson silk and gold.", link: "https://www.facebook.com/joseph.okache.31/videos/seagull-bandcarnival-calabar-2025/660427227001647/" },
-  { name: "Seagull Finale", img: g3, tag: "Closing act", desc: "The final flourish, all 190 members, one sweeping crescendo that closes the parade." },
+  { name: "Seagull Finale", img: g3, tag: "Closing act", desc: `The final flourish, ${MEMBERSHIP_COUNT}+ members, one sweeping crescendo that closes the parade.` },
 ];
 
 function Performances() {

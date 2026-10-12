@@ -13,3 +13,5 @@
 
 - The "Ask Seagull" visitor assistant builds its knowledge from the site's own page and content source files at request time, so answers stay in sync with published content without a separate knowledge store.
 - Assistant conversations are stored server-side only (no public read access); visitors are identified by a random conversation ID kept in their browser.
+- Keep unconfirmed partnership records in a dedicated non-public content module, never imported by public pages or assistant knowledge, so records survive removal without leaking claims into answers.
+- Public membership counters use the shared membership constant so verified count corrections stay consistent.
