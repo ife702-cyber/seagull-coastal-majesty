@@ -55,7 +55,12 @@
   --carnival-bright: #A8283A; /* Brighter crimson hover */
   --gold: #B08542;            /* Muted antique gold accent */
   --gold-soft: #E8E8E8;       /* Light Gray for borders/dividers */
-  --gold-bright: #F0CE86;     /* Bright gold for text over photography */
+  --gold-bright: #F0CE86;
+  /* Carnival mood colours drawn from Seagull costumes, used only for page washes */
+  --sunset: #B4531C;
+  --lagoon: #0E4F5C;
+  --violet: #4F2466;
+  --palm: #1F5E3B;     /* Bright gold for text over photography */
 
   --charcoal: #2F2F2F;        /* Text, Charcoal */
 
