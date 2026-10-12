@@ -246,7 +246,7 @@ function Home() {
             <div className="overflow-hidden rounded-[1.75rem] ring-4 ring-gold-bright/80 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.85)]">
               <img src={img.carnival2023One} alt="" className="aspect-[3/4] w-full object-cover" />
             </div>
-            <figcaption className="mt-4 -rotate-[3deg] text-right text-[10px] uppercase tracking-[0.35em] text-ivory/80">Parade of the Bands</figcaption>
+            <figcaption className="mt-4 -rotate-[3deg] text-right text-[10px] uppercase tracking-[0.35em] text-ivory/80">Carnival Calabar 2023</figcaption>
           </figure>
         </div>
 
