@@ -1,5 +1,9 @@
 # Gallery update roadmap
 
+## Membership photo stack
+- [ ] Replace the numbered membership grid with a tactile full-collection photo deck while preserving the journey copy and links.
+- [ ] Verify click, drag, swipe, keyboard cycling and uncropped photographs on desktop and mobile.
+
 ## Growing original-photo collection
 - [x] Append this batch of unique originals without replacing earlier photos.
 - [x] Share the complete uncapped collection between homepage slider and Gallery; discover new collection records automatically.
