@@ -222,10 +222,15 @@ function Home() {
             A community that carries Calabar's culture into the street.
           </h2>
           <div className="mt-14 grid gap-10 md:grid-cols-12 md:gap-14 md:items-start">
-            <figure className="md:col-span-7">
-              <img src={carnivalOriginals.armsOut.src} alt={carnivalOriginals.armsOut.alt} width={1600} height={1068} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
-            </figure>
-            <div className="md:col-span-5 md:pt-6 space-y-6 text-lg leading-relaxed text-foreground/80">
+            <div className="md:col-span-8 flex flex-col gap-6 md:gap-8">
+              <figure>
+                <img src={carnivalOriginals.armsOut.src} alt={carnivalOriginals.armsOut.alt} width={1600} height={1068} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
+              </figure>
+              <figure>
+                <img src={ourStorySecond.url} alt="Children's Carnival 2023 performers in purple costumes and red feathered headdresses" width={1920} height={1281} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
+              </figure>
+            </div>
+            <div className="md:col-span-4 md:pt-6 space-y-6 text-lg leading-relaxed text-foreground/80">
               <p>
                 Carnival Calabar is held every December in Cross River State, with bands competing in a
                 street procession. Seagull Band has taken part since 2004, presenting a new theme,
