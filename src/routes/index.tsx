@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { img, heroSlides } from "@/assets/images";
-import { MEMBERSHIP_COUNT } from "@/content/membership";
+import { MEMBERSHIP_COUNT, MEMBERSHIP_LABEL } from "@/content/membership";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { CarnivalRibbon } from "@/components/site/CarnivalRibbon";
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "For over 20 years, Seagull Band has led the Calabar Carnival. 500+ members, award-winning performances, and a cultural legacy reaching millions.",
+          "For over 20 years, Seagull Band has led the Calabar Carnival. 5,000+ members, award-winning performances, and a cultural legacy reaching millions.",
       },
       { property: "og:title", content: "Seagull Band: Africa's Biggest Street Party" },
       {
@@ -135,7 +135,7 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
         }`}
       >
         {endValue !== null ? (
-          <CountUp end={endValue} suffix={suffix} duration={2000} />
+          <CountUp end={endValue} suffix={suffix} duration={2000} grouped={endValue >= 1000 && fact.label === "Members"} />
         ) : (
           fact.value
         )}
@@ -259,7 +259,7 @@ function Home() {
           </h2>
           <div className="mt-14 grid gap-10 md:grid-cols-12 md:gap-14 md:items-start">
             <figure className="md:col-span-7">
-              <img src={img.gxPlume} alt="Seagull Band performer in full crimson plume regalia" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+              <img src={img.gxJoy} alt="Smiling Seagull Band performer in a winged crimson feather costume" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
             </figure>
             <div className="md:col-span-5 md:pt-6 space-y-6 text-lg leading-relaxed text-foreground/80">
               <p>
@@ -304,7 +304,7 @@ function Home() {
       <section className="bg-[color:var(--ivory-deep)]">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-32 grid gap-12 md:grid-cols-12 items-center">
           <figure className="md:col-span-5">
-            <img src={img.sen5} alt="Senator Florence Ita-Giwa" loading="lazy" className="w-full aspect-[4/5] object-cover" />
+            <img src={img.sen8} alt="Senator Florence Ita-Giwa receiving a plaque of recognition" loading="lazy" className="w-full aspect-[4/5] object-cover object-[28%_center]" />
           </figure>
           <div className="md:col-span-6 md:col-start-7">
             <Chapter n="05" title="The Culture" />
@@ -320,7 +320,7 @@ function Home() {
             </p>
             <div className="mt-10 grid grid-cols-3 gap-6 max-w-md border-t border-border pt-6">
               <div><div className="font-display text-4xl text-crimson">20+</div><div className="eyebrow mt-1">Years leading</div></div>
-              <div><div className="font-display text-4xl text-crimson">{MEMBERSHIP_COUNT}+</div><div className="eyebrow mt-1">Members</div></div>
+              <div><div className="font-display text-4xl text-crimson">{MEMBERSHIP_LABEL}</div><div className="eyebrow mt-1">Members</div></div>
               <div><div className="font-display text-4xl text-crimson">5</div><div className="eyebrow mt-1">Major awards</div></div>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-medium">
@@ -334,7 +334,7 @@ function Home() {
 
       {/* ============ 06 2026 THEME MOMENT ============ */}
       <section aria-labelledby="theme-2026" className="relative overflow-hidden bg-[color:var(--burgundy)] text-ivory">
-        <img src={img.gxStage} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+        <img src={img.hero} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--burgundy)]/40 via-[color:var(--burgundy)]/70 to-[color:var(--burgundy)]" />
         <div className="relative mx-auto max-w-6xl px-6 py-28 md:py-44 text-center">
           <div className="flex justify-center"><Chapter n="06" title="Carnival Calabar 2026" light /></div>
@@ -354,7 +354,7 @@ function Home() {
       <section aria-labelledby="vote-explainer" className="relative overflow-hidden bg-crimson">
         <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-20 md:grid-cols-12 md:items-center md:gap-14 md:py-28">
           <div className="md:col-span-5">
-            <img src={img.gxLine} alt="Seagull Band front line moving as one in matching crimson plumes" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+            <img src={img.parade2026Two} alt="Seagull Band performer in crimson plumes on the parade route" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
           </div>
           <div className="md:col-span-7">
             <span className="eyebrow !text-gold-bright">Voting opens soon</span>

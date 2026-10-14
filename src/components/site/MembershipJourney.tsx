@@ -45,7 +45,7 @@ const steps = [
   {
     n: "08",
     title: "Carnival Experience",
-    body: "Take the road with 500+ members on the biggest street party in Africa.",
+    body: "Take the road with 5,000+ members on the biggest street party in Africa.",
     href: "/carnival-experience",
     label: "See the experience",
   },

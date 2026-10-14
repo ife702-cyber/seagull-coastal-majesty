@@ -8,8 +8,8 @@ import { Button } from "@/components/ui/button";
 
 const {
   parade, g1, g3, g4, history, awards: awardsImg,
-  gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume,
-  gxGala, gxJoy, gxLine, gxStage, gxMasks, gxGold, carnival2023One,
+  gFloat, gLineup, vParade, gxPlume,
+  gxGala, gxJoy, carnival2023One,
   carnival2023Two, carnival2023Three, carnival2023Four, carnival2023Five,
   carnival2023Six, carnival2023Seven,
 } = img;
@@ -54,9 +54,7 @@ const sections: Section[] = [
     title: "Night & Stage",
     items: [
       { type: "video", src: vParade, poster: gFloat, alt: "Seagull Band parade float in motion", caption: "The illuminated Seagull float rolls down the parade route on carnival night.", credit: "Video: Seagull Band Media Team, 2025", span: "col-span-2 row-span-2" },
-      { type: "image", src: gxStage, alt: "Dancers performing on stage in white and red plumes", caption: "An indoor stage set in white and red plumes.", credit: "Photo: Seagull Band Archives", span: "" },
       { type: "image", src: gFloat, alt: "Illuminated Seagull float on parade night", caption: "The signature Seagull float, Indelible Imprints, lit against the Calabar night.", credit: "Photo: Seagull Band Media Team, 2025", span: "" },
-      { type: "video", src: vStage, poster: gAward, alt: "Awards ceremony highlights", caption: "Highlights from the awards night honouring Seagull Band's 2025 season.", credit: "Video: Seagull Band Media Team, 2025", span: "col-span-2" },
     ],
   },
   {
@@ -79,12 +77,10 @@ const sections: Section[] = [
     title: "Regalia & Portraits",
     items: [
       { type: "image", src: g4, alt: "Solo performer", caption: "A solo performer strikes a pose in full carnival regalia.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-      { type: "image", src: gxGold, alt: "Members in gold and crimson costumes posing together", caption: "Gold and crimson, a portrait taken before the route.", credit: "Photo: Seagull Band Archives", span: "" },
       { type: "image", src: gxJoy, alt: "Smiling performer in winged red feather costume", caption: "Joy on the route, winged feathers catching the afternoon light.", credit: "Photo: Seagull Band Archives", span: "" },
       { type: "image", src: gxGala, alt: "Senator Florence Ita-Giwa in headdress seated with band members", caption: "Senator Florence Ita-Giwa in ceremonial headdress at a band gathering.", credit: "Photo: Seagull Band Archives", span: "" },
       { type: "image", src: gxPlume, alt: "Dancer in full red plume headdress and boots", caption: "Full plume regalia, crimson from crown to boot.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
       { type: "image", src: g1, alt: "Dancer mid-performance", caption: "A lead dancer captured mid-step during the Coastal Majesty presentation.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-      { type: "image", src: gxMasks, alt: "Oversized carnival head sculptures beside performers", caption: "Oversized head sculptures wait to join the procession.", credit: "Photo: Seagull Band Media Team", span: "row-span-2" },
     ],
   },
   {
@@ -92,11 +88,8 @@ const sections: Section[] = [
     eyebrow: "The Archive",
     title: "Seasons Past",
     items: [
-      { type: "image", src: gxRoyal, alt: "Band leaders in red rose gown and gold cape on the parade route", caption: "The band's leading couple opens the route in a rose gown and gold cape.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
-      { type: "image", src: gxLine, alt: "Line of dancers in matching red feather costumes", caption: "The front line moves as one in matching crimson plumes.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
       { type: "image", src: g3, alt: "Group of performers", caption: "Members of Seagull Band gathered before taking the parade route.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
       { type: "image", src: parade, alt: "Parade at dusk", caption: "The Seagull contingent moves along the parade route as the sun sets.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
-      { type: "image", src: gAward, alt: "Senator Florence Ita-Giwa receiving recognition on stage", caption: "Senator Florence Ita-Giwa receives a plaque of recognition on the Carnival stage.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "" },
       { type: "image", src: gLineup, alt: "Seagull Band leadership and guests on stage", caption: "Senator Florence Ita-Giwa with dignitaries at the Carnival Calabar gala.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "col-span-2" },
       { type: "image", src: history, alt: "Archival photograph", caption: "From the archives: an early Seagull Band presentation.", credit: "Photo: Seagull Band Historical Archive", span: "" },
       { type: "image", src: awardsImg, alt: "Award trophy", caption: "One of many Band of the Year honours won by Seagull Band.", credit: "Photo: Seagull Band Archives", span: "" },
@@ -108,8 +101,8 @@ const allItems = sections.flatMap((section) => section.items);
 
 // Third-party procession films hosted on YouTube. Not produced by Seagull Band.
 const externalFilms = [
-  { id: "WzOsWq3Tk1Q", url: "https://youtu.be/WzOsWq3Tk1Q", title: "Carnival Calabar 2025 procession" },
-  { id: "mZFZ95mVim4", url: "https://youtu.be/mZFZ95mVim4", title: "Carnival Calabar 2024 procession" },
+  { id: "WzOsWq3Tk1Q", thumb: "sddefault", url: "https://youtu.be/WzOsWq3Tk1Q", title: "Carnival Calabar 2025 procession" },
+  { id: "mZFZ95mVim4", thumb: "maxresdefault", url: "https://youtu.be/mZFZ95mVim4", title: "Carnival Calabar 2024 procession" },
 ];
 
 function Gallery() {
@@ -154,8 +147,9 @@ function Gallery() {
           <span className="h-px flex-1 bg-border" />
         </div>
         <div className="group relative min-h-[38rem] overflow-hidden bg-charcoal md:min-h-[44rem]">
-          <img src={biporalMedia.hero} alt="Seagull Band King and Queen at BIPORAL in Banana Island" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.02]" />
+          <img src={biporalMedia.hero} alt="Seagull Band King and Queen at BIPORAL in Banana Island" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.02] md:left-auto md:w-1/2" />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/35 to-charcoal/10" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 hidden w-1/4 bg-gradient-to-r from-charcoal to-transparent md:block" style={{ left: "50%" }} />
           <div className="relative flex min-h-[38rem] flex-col justify-end p-6 sm:p-10 md:min-h-[44rem] md:p-14">
             <div className="eyebrow !text-gold">Featured</div>
             <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.95] text-ivory sm:text-6xl lg:text-8xl">BIPORAL × SEAGULL BAND</h1>
@@ -204,7 +198,7 @@ function Gallery() {
           {externalFilms.map((film) => (
             <a key={film.id} href={film.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-sm bg-card ring-1 ring-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson">
               <div className="relative aspect-video overflow-hidden bg-charcoal">
-                <img src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt={`Thumbnail for ${film.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={`https://i.ytimg.com/vi/${film.id}/${film.thumb}.jpg`} alt={`Thumbnail for ${film.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 grid place-items-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-ivory/95 text-crimson shadow-lg"><Play className="h-6 w-6 fill-current" /></span></span>
               </div>
               <div className="flex flex-col items-start justify-between gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">

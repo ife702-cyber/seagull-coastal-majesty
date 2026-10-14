@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
-const history = img.history;
+const history = img.hero;
 
 export const Route = createFileRoute("/history")({
   head: () => ({

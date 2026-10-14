@@ -4,7 +4,7 @@ const profile = {
   name: "Seagull Band",
   home: "Calabar, Cross River State, Nigeria",
   founded: 2004,
-  members: "500+ active members",
+  members: "5,000+ active members",
   leader: "Senator Florence Ita-Giwa",
   event: "Carnival Calabar",
   website: "https://seagullband.org",

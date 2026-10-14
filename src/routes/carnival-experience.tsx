@@ -80,7 +80,7 @@ function CarnivalExperience() {
 
       {/* CINEMATIC BANNER */}
       <section className="relative h-[70vh] min-h-[500px] overflow-hidden">
-        <img src={img.g3} alt="Seagull Band on parade" className="absolute inset-0 h-full w-full object-cover ken-burns" />
+        <img src={img.parade2026Four} alt="Seagull Band on parade" className="absolute inset-0 h-full w-full object-cover ken-burns" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(15,30,45,0.4) 0%, rgba(15,30,45,0.75) 100%)" }} />
         <div className="relative z-10 h-full flex items-end px-6 md:px-16 pb-16">
           <div className="max-w-3xl">

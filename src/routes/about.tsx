@@ -3,7 +3,7 @@ import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { CountUp } from "@/components/site/CountUp";
 import { img } from "@/assets/images";
 import { MEMBERSHIP_COUNT } from "@/content/membership";
-const { about, g3 } = img;
+const { gxPlume: about, parade2026Nine: g3 } = img;
 import { Users, Calendar, Star, Palette } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/about")({
     meta: [
       { property: "og:url", content: "https://seagullband.org/about" },
       { title: "About: Seagull Band" },
-      { name: "description", content: "The story of Seagull Band at Carnival Calabar. Founded in 2004 by Senator Florence Ita-Giwa, now 500+ members strong." },
+      { name: "description", content: "The story of Seagull Band at Carnival Calabar. Founded in 2004 by Senator Florence Ita-Giwa, now 5,000+ members strong." },
       { property: "og:title", content: "About Seagull Band" },
       { property: "og:description", content: "One of the largest and most celebrated bands of Carnival Calabar." },
       { property: "og:type", content: "website" },
@@ -29,7 +29,7 @@ function About() {
     <PageShell>
       <PageHeader tone="crimson"
         eyebrow="About the band"
-        title="One band. 500+ members. A living carnival."
+        title="One band. 5,000+ members. A living carnival."
         intro="Founded in 2004 under the leadership of Senator Florence Ita-Giwa, Seagull Band has grown into one of the largest and most celebrated bands in the Calabar Carnival, renowned for spectacular costumes, energetic performances, and a tradition of excellence."
         image={g3}
       />
@@ -45,7 +45,7 @@ function About() {
               Creativity, culture, and community, on a scale few can match.
             </h2>
             <p>
-              With <em className="not-italic text-carnival">over 500 members</em>, Seagull Band brings craft, choreography, and pageantry together in one of the carnival's most ambitious performances, a living, moving portrait of Cross River State.
+              With <em className="not-italic text-carnival">over 5,000 members</em>, Seagull Band brings craft, choreography, and pageantry together in one of the carnival's most ambitious performances, a living, moving portrait of Cross River State.
             </p>
             <p>
               For the 2026 edition, we carry the theme <em className="not-italic text-carnival">Rethinking Our Collective Destiny</em> to the streets of Calabar, an invitation to imagine, together, what comes next.
@@ -60,7 +60,7 @@ function About() {
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-ivory">A legacy in figures.</h2>
           <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { icon: Users, top: <><CountUp end={MEMBERSHIP_COUNT} />+</>, label: "Members" },
+              { icon: Users, top: <><CountUp end={MEMBERSHIP_COUNT} grouped />+</>, label: "Members" },
               { icon: Calendar, top: <CountUp end={2004} />, label: "Established" },
               { icon: Star, top: <>4.<CountUp end={7} /></>, label: "Rating" },
               { icon: Palette, top: "Calabar", label: "Home" },

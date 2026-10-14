@@ -11,8 +11,8 @@ export const Route = createFileRoute("/shop")({
       { name: "description", content: "The official Seagull Band merchandise store is coming soon. Premium apparel, accessories, and collectibles." },
       { property: "og:title", content: "Seagull Band Official Shop" },
       { property: "og:description", content: "Premium merchandise, apparel, and collectibles from the coast." },
-      { property: "og:image", content: img.carnival2023Four },
-      { name: "twitter:image", content: img.carnival2023Four },
+      { property: "og:image", content: img.parade2026One },
+      { name: "twitter:image", content: img.parade2026One },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -37,7 +37,7 @@ function Shop() {
         eyebrow="Official Shop"
         title="Wear the coast."
         intro="Our premium merchandise collection is on its way. Browse the upcoming range and be the first to know when the store opens."
-        image={img.carnival2023Four}
+        image={img.parade2026One}
       />
 
       {/* Coming soon showcase */}

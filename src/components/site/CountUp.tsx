@@ -21,7 +21,7 @@ export function useInView<T extends HTMLElement>(threshold = 0.2) {
   return { ref, inView };
 }
 
-export function CountUp({ end, duration = 1800, suffix = "" }: { end: number; duration?: number; suffix?: string }) {
+export function CountUp({ end, duration = 1800, suffix = "", grouped = false }: { end: number; duration?: number; suffix?: string; grouped?: boolean }) {
   const { ref, inView } = useInView<HTMLSpanElement>(0.4);
   const [n, setN] = useState(0);
   useEffect(() => {
@@ -37,5 +37,5 @@ export function CountUp({ end, duration = 1800, suffix = "" }: { end: number; du
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, end, duration]);
-  return <span ref={ref}>{n}{suffix}</span>;
+  return <span ref={ref}>{grouped ? n.toLocaleString("en-US") : n}{suffix}</span>;
 }

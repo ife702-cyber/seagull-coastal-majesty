@@ -11,8 +11,8 @@ export const Route = createFileRoute("/beyond-december")({
       { name: "description", content: "Seagull Band's year-round work: cultural education, community outreach, artisan development, and international ambassadorship, carrying the coastal spirit far beyond Carnival Calabar." },
       { property: "og:title", content: "Beyond December, Year-round with Seagull Band" },
       { property: "og:description", content: "Education, community, craft and international ambassadorship." },
-      { property: "og:image", content: img.sen9 },
-      { name: "twitter:image", content: img.sen9 },
+      { property: "og:image", content: img.parade2026Six },
+      { name: "twitter:image", content: img.parade2026Six },
     ],
     links: [{ rel: "canonical", href: "https://seagullband.org/beyond-december" }],
   }),
@@ -38,7 +38,7 @@ function BeyondDecember() {
         eyebrow="Year-round work"
         title="Culture doesn't wait for December. Neither do we."
         intro="Beyond December, Seagull Band is a living cultural institution, teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."
-        image={img.sen9}
+        image={img.parade2026Six}
       />
 
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
@@ -88,7 +88,7 @@ function BeyondDecember() {
       </section>
 
       <section className="relative overflow-hidden">
-        <img src={img.stage} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={img.news1} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-crimson/85 mix-blend-multiply" />
         <div className="relative mx-auto max-w-5xl px-6 py-24 md:py-32 text-center">
           <div className="eyebrow !text-gold-bright">A cultural institution</div>

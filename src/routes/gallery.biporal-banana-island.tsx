@@ -46,8 +46,9 @@ function BiporalGallery() {
     <PageShell>
       <main>
         <header className="relative min-h-[86svh] overflow-hidden bg-charcoal">
-          <img src={biporalMedia.hero} alt="Seagull Band King and Queen at BIPORAL in Banana Island" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+          <img src={biporalMedia.hero} alt="Seagull Band King and Queen at BIPORAL in Banana Island" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top md:left-auto md:w-[55%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-charcoal/15" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 hidden w-1/4 bg-gradient-to-r from-charcoal to-transparent md:block" style={{ left: "45%" }} />
           <div className="relative mx-auto flex min-h-[86svh] max-w-7xl flex-col justify-end px-5 pb-14 pt-32 sm:px-6 md:pb-20">
             <Link to="/gallery" className="mb-auto inline-flex w-fit items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-ivory/80 transition hover:text-gold"><ArrowLeft className="h-3 w-3" /> Gallery</Link>
             <div className="max-w-5xl reveal">

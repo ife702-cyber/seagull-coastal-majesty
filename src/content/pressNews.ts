@@ -53,7 +53,7 @@ export const pressNews: PressItem[] = [
     date: "2026-02-19",
     source: "Eteteonline",
     url: "https://eteteonline.com/lifestyle/phenomenal-woman-florence-ita-giwa-at-80-celebrating-an-amazon/",
-    image: img.leader,
+    image: img.sen8,
   },
   {
     headline:
