@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import ourStorySecond from "@/assets/carnival-collection/children-purple-costumes.jpg.asset.json";
 import {
   Users,
   ArrowRight,
