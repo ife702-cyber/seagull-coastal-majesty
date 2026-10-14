@@ -1,8 +1,8 @@
 # Gallery update roadmap
 
-## Membership photo stack
-- [x] Replace the numbered membership grid with a tactile full-collection photo deck while preserving the journey copy and links.
-- [x] Verify click, drag, swipe, keyboard cycling and uncropped photographs on desktop and mobile.
+## Membership informational card stack
+- [ ] Replace the mistaken photo deck with the eight existing registration information cards, preserving all text and links.
+- [ ] Verify ordered cycling from 01 through 08 back to 01, click, drag, keyboard and mobile swipe.
 
 ## Growing original-photo collection
 - [x] Append this batch of unique originals without replacing earlier photos.
