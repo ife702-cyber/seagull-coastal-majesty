@@ -304,7 +304,7 @@ function Home() {
       <section className="bg-[color:var(--ivory-deep)]">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-32 grid gap-12 md:grid-cols-12 items-center">
           <figure className="md:col-span-5">
-            <img src={img.sen2Two} alt="Senator Florence Ita-Giwa" loading="lazy" className="w-full aspect-[4/5] object-cover" />
+            <img src={img.sen5} alt="Senator Florence Ita-Giwa" loading="lazy" className="w-full aspect-[4/5] object-cover" />
           </figure>
           <div className="md:col-span-6 md:col-start-7">
             <Chapter n="05" title="The Culture" />

@@ -18,8 +18,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Get in touch with Seagull Band: Band House address, phone, email, WhatsApp, social channels, media, partnership and general enquiries." },
       { property: "og:title", content: "Contact: Seagull Band" },
       { property: "og:description", content: "Reach the team behind Carnival Calabar's leading band." },
-      { property: "og:image", content: img.g2 },
-      { name: "twitter:image", content: img.g2 },
+      { property: "og:image", content: img.parade2026Five },
+      { name: "twitter:image", content: img.parade2026Five },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -74,7 +74,7 @@ function Contact() {
         eyebrow="Contact"
         title="Speak with the coast."
         intro="For bookings, media, partnerships and membership enquiries, the Seagull team would love to hear from you."
-        image={img.g2}
+        image={img.parade2026Five}
       />
 
       {/* Quick contact cards */}
