@@ -313,7 +313,7 @@ export function FeaturedRotator() {
 const defaultExperience = [
   {
     title: "Meet the Band",
-    body: "Five hundred dancers, drummers, designers and stewards who turn a street into a stage.",
+    body: "Five thousand dancers, drummers, designers and stewards who turn a street into a stage.",
     link_url: "/about",
     link_label: "Meet us",
   },
