@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Play, X } from "lucide-react";
 import { biporalMedia } from "@/assets/biporal";
 import { img } from "@/assets/images";
+import { carnivalOriginals, originalGalleryPhotos } from "@/assets/carnival-originals";
 import { PageHeader, PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 
 const {
-  parade, g1, g3, g4, history, awards: awardsImg,
-  gFloat, gLineup, vParade, gxPlume,
-  gxGala, gxJoy, carnival2023One,
+  awards: awardsImg,
+  gFloat, gLineup, vParade, carnival2023One,
   carnival2023Two, carnival2023Three, carnival2023Four, carnival2023Five,
   carnival2023Six, carnival2023Seven,
 } = img;
@@ -38,6 +38,9 @@ type Item = {
   caption: string;
   credit: string;
   span: string;
+  width?: number;
+  height?: number;
+  original?: boolean;
 };
 
 type Section = {
@@ -48,6 +51,16 @@ type Section = {
 };
 
 const sections: Section[] = [
+  {
+    group: "Carnival Calabar",
+    eyebrow: "Seagull Band",
+    title: "Colour on the Route",
+    items: originalGalleryPhotos.map((photo, index) => ({
+      type: "image", src: photo.src, alt: photo.alt, caption: photo.alt,
+      credit: "Seagull Band photo collection", width: photo.width, height: photo.height,
+      original: true, span: index === 0 || index === 5 ? "col-span-2 row-span-2" : "col-span-2",
+    })),
+  },
   {
     group: "Carnival Calabar",
     eyebrow: "After Dark",
@@ -73,25 +86,10 @@ const sections: Section[] = [
   },
   {
     group: "Seagull Moments",
-    eyebrow: "Up Close",
-    title: "Regalia & Portraits",
-    items: [
-      { type: "image", src: g4, alt: "Solo performer", caption: "A solo performer strikes a pose in full carnival regalia.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-      { type: "image", src: gxJoy, alt: "Smiling performer in winged red feather costume", caption: "Joy on the route, winged feathers catching the afternoon light.", credit: "Photo: Seagull Band Archives", span: "" },
-      { type: "image", src: gxGala, alt: "Senator Florence Ita-Giwa in headdress seated with band members", caption: "Senator Florence Ita-Giwa in ceremonial headdress at a band gathering.", credit: "Photo: Seagull Band Archives", span: "" },
-      { type: "image", src: gxPlume, alt: "Dancer in full red plume headdress and boots", caption: "Full plume regalia, crimson from crown to boot.", credit: "Photo: Seagull Band Archives", span: "col-span-2 row-span-2" },
-      { type: "image", src: g1, alt: "Dancer mid-performance", caption: "A lead dancer captured mid-step during the Coastal Majesty presentation.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-    ],
-  },
-  {
-    group: "Seagull Moments",
     eyebrow: "The Archive",
     title: "Seasons Past",
     items: [
-      { type: "image", src: g3, alt: "Group of performers", caption: "Members of Seagull Band gathered before taking the parade route.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
-      { type: "image", src: parade, alt: "Parade at dusk", caption: "The Seagull contingent moves along the parade route as the sun sets.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
       { type: "image", src: gLineup, alt: "Seagull Band leadership and guests on stage", caption: "Senator Florence Ita-Giwa with dignitaries at the Carnival Calabar gala.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "col-span-2" },
-      { type: "image", src: history, alt: "Archival photograph", caption: "From the archives: an early Seagull Band presentation.", credit: "Photo: Seagull Band Historical Archive", span: "" },
       { type: "image", src: awardsImg, alt: "Award trophy", caption: "One of many Band of the Year honours won by Seagull Band.", credit: "Photo: Seagull Band Archives", span: "" },
     ],
   },
@@ -139,7 +137,7 @@ function Gallery() {
 
   return (
     <PageShell>
-      <PageHeader tone="violet" eyebrow="Gallery" title="Frames of Coastal Majesty." intro="A visual record of the performances, people and cultural moments that shape Seagull Band." image={gFloat} />
+      <PageHeader tone="violet" eyebrow="Gallery" title="Frames of Coastal Majesty." intro="A visual record of the performances, people and cultural moments that shape Seagull Band." image={carnivalOriginals.formation.src} />
 
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-6 md:py-24">
         <div className="mb-7 flex items-center gap-4">
@@ -173,12 +171,12 @@ function Gallery() {
               <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{section.eyebrow}</div>
               <h2 className="mt-2 font-display text-4xl leading-tight text-crimson md:text-5xl">{section.title}</h2>
             </div>
-            <div className="grid grid-flow-row-dense auto-rows-[160px] sm:auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4 md:gap-4">
+            <div className={section.items[0]?.original ? "grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4" : "grid grid-flow-row-dense auto-rows-[160px] sm:auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4 md:gap-4"}>
               {section.items.map((item) => {
                 const itemIndex = allItems.indexOf(item);
                 return (
-                  <Button key={itemIndex} variant="ghost" onClick={() => openAt(itemIndex)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.caption}`} className={`group relative h-auto overflow-hidden rounded-sm p-0 focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 ${item.span}`}>
-                    <img src={item.type === "video" ? item.poster : item.src} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  <Button key={itemIndex} variant="ghost" onClick={() => openAt(itemIndex)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.caption}`} className={`group relative h-auto overflow-hidden rounded-sm p-0 focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 ${item.original ? "aspect-[1600/1068]" : item.span}`}>
+                    <img src={item.type === "video" ? item.poster : item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" className={`h-full w-full ${item.original ? "object-contain" : "object-cover"} transition duration-700 group-hover:scale-[1.02]`} />
                     <span className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80 md:opacity-0 md:transition md:group-hover:opacity-100 md:group-focus-visible:opacity-100" />
                     {item.type === "video" && <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-crimson"><Play className="h-4 w-4 fill-current" /></span>}
                     <span className="absolute inset-x-0 bottom-0 p-3 text-left text-xs leading-snug text-ivory md:translate-y-2 md:opacity-0 md:transition md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">{item.caption}</span>
@@ -198,7 +196,7 @@ function Gallery() {
           {externalFilms.map((film) => (
             <a key={film.id} href={film.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-sm bg-card ring-1 ring-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson">
               <div className="relative aspect-video overflow-hidden bg-charcoal">
-                <img src={`https://i.ytimg.com/vi/${film.id}/${film.thumb}.jpg`} alt={`Thumbnail for ${film.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={film.id === "WzOsWq3Tk1Q" ? carnivalOriginals.formation.src : carnivalOriginals.cultural.src} alt="Seagull Band carnival archive photograph" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="absolute inset-0 grid place-items-center"><span className="grid h-16 w-16 place-items-center rounded-full bg-ivory/95 text-crimson shadow-lg"><Play className="h-6 w-6 fill-current" /></span></span>
               </div>
               <div className="flex flex-col items-start justify-between gap-3 p-5 sm:flex-row sm:items-center sm:gap-4">

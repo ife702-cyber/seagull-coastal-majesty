@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { img, heroSlides } from "@/assets/images";
+import { carnivalOriginals } from "@/assets/carnival-originals";
 import { MEMBERSHIP_COUNT, MEMBERSHIP_LABEL } from "@/content/membership";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -40,8 +41,6 @@ export const Route = createFileRoute("/")({
         content:
           "Two decades of cultural excellence. Join the band, sponsor the movement, or explore Seagull's cultural journey.",
       },
-      { property: "og:image", content: img.hero },
-      { name: "twitter:image", content: img.hero },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -259,7 +258,7 @@ function Home() {
           </h2>
           <div className="mt-14 grid gap-10 md:grid-cols-12 md:gap-14 md:items-start">
             <figure className="md:col-span-7">
-              <img src={img.gxJoy} alt="Smiling Seagull Band performer in a winged crimson feather costume" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+              <img src={carnivalOriginals.armsOut.src} alt={carnivalOriginals.armsOut.alt} width={1600} height={1068} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
             </figure>
             <div className="md:col-span-5 md:pt-6 space-y-6 text-lg leading-relaxed text-foreground/80">
               <p>
@@ -304,7 +303,7 @@ function Home() {
       <section className="bg-[color:var(--ivory-deep)]">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-32 grid gap-12 md:grid-cols-12 items-center">
           <figure className="md:col-span-5">
-            <img src={img.sen8} alt="Senator Florence Ita-Giwa receiving a plaque of recognition" loading="lazy" className="w-full aspect-[4/5] object-cover object-[28%_center]" />
+            <img src={carnivalOriginals.dance.src} alt={carnivalOriginals.dance.alt} width={1600} height={1068} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover object-[55%_center]" />
           </figure>
           <div className="md:col-span-6 md:col-start-7">
             <Chapter n="05" title="The Culture" />
