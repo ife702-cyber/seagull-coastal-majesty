@@ -17,4 +17,4 @@
 - Keep unconfirmed partnership records in a dedicated non-public content module, never imported by public pages or assistant knowledge, so records survive removal without leaking claims into answers.
 - Public membership counters use the shared membership constant so verified count corrections stay consistent.
 - Inner pages set their mood via the PageHeader `tone` prop (costume-colour tokens in styles.css); keep shared typography, ribbon and layout so the brand stays cohesive.
-- The membership photo deck reads the complete shared original collection and mounts only neighbouring prints; this keeps future additions automatic without loading the full archive at once.
+- The membership journey deck cycles its eight existing informational steps independently of all image collections; keeping the step text and links on the cards preserves the registration workflow.
