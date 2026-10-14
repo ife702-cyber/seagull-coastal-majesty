@@ -47,7 +47,7 @@ export function PageHeader({
   return (
     <section className="relative overflow-hidden" data-tone={tone}>
       <div className="absolute inset-0">
-        <img src={image} alt="" className="h-full w-full object-cover ken-burns" />
+        <img src={image} alt="" decoding="async" fetchPriority="high" className="h-full w-full object-cover object-[center_40%] ken-burns" />
         <div className="absolute inset-0" style={{ background: `linear-gradient(115deg, color-mix(in oklab, ${c} 82%, black) 0%, color-mix(in oklab, ${c} 50%, transparent) 50%, rgba(0,0,0,0.35) 100%)` }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 35%, transparent 70%, rgba(0,0,0,0.45) 100%)" }} />
       </div>

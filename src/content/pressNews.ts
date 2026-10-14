@@ -53,7 +53,7 @@ export const pressNews: PressItem[] = [
     date: "2026-02-19",
     source: "Eteteonline",
     url: "https://eteteonline.com/lifestyle/phenomenal-woman-florence-ita-giwa-at-80-celebrating-an-amazon/",
-    image: img.sen8,
+    image: img.leader,
   },
   {
     headline:
@@ -80,7 +80,7 @@ export const pressArchive: PressItem[] = [
     date: "2018-12-22",
     source: "The Nation",
     url: "https://thenationonlineng.net/2018-carnival-calabar-will-be-the-biggest-most-relevant-so-far-says-ita-giwa/",
-    image: img.history,
+    image: img.leader,
   },
   {
     headline: "Ita-Giwa takes Carnival Calabar Seagull Band on road show",
@@ -98,7 +98,7 @@ export const pressArchive: PressItem[] = [
     date: "2017-01-14",
     source: "Vanguard",
     url: "https://www.vanguardngr.com/2017/01/ita-giwas-calabar-carnival-seagull-band-storm-lagos/",
-    image: img.g2,
+    image: img.parade,
   },
 ];
 

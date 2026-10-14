@@ -1,5 +1,11 @@
 # Gallery update roadmap
 
+## Original-photo refresh
+- [ ] Upload all ten original photographs unchanged and centralize their references.
+- [ ] Replace weak homepage and site-wide images; use the exact arms-out photograph for Our Story.
+- [ ] Add the ten photographs to Gallery with uncropped full-size viewing.
+- [ ] Inspect every public image page and verify desktop/mobile slider, story and Gallery.
+
 ## Safe content corrections
 - [x] Standardise verified membership references to 500+.
 - [x] Hide unconfirmed sponsor/partner claims while preserving records and sponsorship opportunities.

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
-const awardsImg = img.sen8;
+const awardsImg = img.parade;
 import { Trophy } from "lucide-react";
 
 export const Route = createFileRoute("/awards")({
@@ -12,6 +12,8 @@ export const Route = createFileRoute("/awards")({
       { name: "description", content: "The awards and honours that define Seagull Band's journey at Carnival Calabar." },
       { property: "og:title", content: "Awards: Seagull Band" },
       { property: "og:description", content: "Excellence, elegance, grace and majesty, the honours of Seagull Band." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://seagullband.org/awards" }],
   }),

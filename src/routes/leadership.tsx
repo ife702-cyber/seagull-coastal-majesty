@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
+import { carnivalOriginals } from "@/assets/carnival-originals";
 const leader = img.gxGala;
-const portraits = [img.sen1, img.sen3, img.sen4];
+const portraits = [carnivalOriginals.dance, carnivalOriginals.greeting, carnivalOriginals.leadershipGroup];
 import { Quote } from "lucide-react";
 
 export const Route = createFileRoute("/leadership")({
@@ -13,6 +14,8 @@ export const Route = createFileRoute("/leadership")({
       { name: "description", content: "Seagull Band is led by Senator Florence Ita-Giwa, whose vision has shaped its identity and success." },
       { property: "og:title", content: "Leadership: Seagull Band" },
       { property: "og:description", content: "Meet the leader behind Coastal Majesty." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://seagullband.org/leadership" }],
   }),
@@ -53,9 +56,9 @@ function Leadership() {
             <img
               src={leader}
               alt="Senator Florence Ita-Giwa in ceremonial headdress with band members"
-              width={420}
-              height={729}
-              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[58%_center] rounded-sm"
+              width={1600}
+              height={1068}
+              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[52%_center] rounded-sm"
               style={{ boxShadow: "var(--shadow-elegant)" }}
             />
             <div className="absolute -bottom-6 left-6 md:left-16 bg-crimson text-ivory px-6 py-4 rounded-sm">
@@ -73,17 +76,15 @@ function Leadership() {
             A life in <em className="not-italic text-carnival">colour.</em>
           </h2>
           <div className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 md:max-w-4xl">
-            {[
-              { src: portraits[0], alt: "Senator Florence Ita-Giwa in a purple fringed gown" },
-              { src: portraits[1], alt: "Senator Florence Ita-Giwa in red at an Echoes of Calabar event" },
-              { src: portraits[2], alt: "Senator Florence Ita-Giwa in a turquoise embroidered gown" },
-            ].map((p) => (
+            {portraits.map((p) => (
               <figure key={p.src} className="group overflow-hidden rounded-sm" style={{ boxShadow: "var(--shadow-elegant)" }}>
                 <img
                   src={p.src}
                   alt={p.alt}
                   loading="lazy"
-                  className="w-full aspect-[3/4] object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  width={p.width}
+                  height={p.height}
+                  className="w-full aspect-[3/4] object-cover object-[52%_center] transition-transform duration-700 group-hover:scale-105"
                 />
               </figure>
             ))}

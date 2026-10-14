@@ -75,7 +75,7 @@ export const articles: Article[] = [
     excerpt:
       "Young dancers, drummers and makers from across Cross River State join the largest academy intake in the band's history.",
     image: img.g4,
-    imageAlt: "Young performers rehearsing in carnival costume",
+    imageAlt: "Seagull Band performers in carnival costume",
     publication: "Seagull Band Newsroom",
   },
   {
@@ -113,7 +113,7 @@ export const articles: Article[] = [
     excerpt:
       "BusinessDay's review of the 2025 festival covers Seagull Band's street presentation and the scale of its costumed sections.",
     image: img.parade2026Nine,
-    imageAlt: "Seagull Band street presentation at Carnival Calabar 2025",
+    imageAlt: "Seagull Band street presentation from the carnival photo collection",
     publication: "BusinessDay Nigeria",
     externalUrl:
       "https://businessday.ng/life-arts/article/carnival-calabar-enthralling-peak-wrap-up-of-2025-nigerian-tourism-calendar/",
