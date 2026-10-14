@@ -293,3 +293,13 @@ footer a:focus-visible {
 
 .marquee-track { animation: marquee 70s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Homepage hero film: slow crossfade with a restrained drift */
+.hero-frame { opacity: 0; transform: scale(1.04); transition: opacity 2.2s ease, transform 9s ease-out; }
+.hero-frame.is-active { opacity: 1; transform: scale(1.1); }
+@keyframes hero-progress { from { width: 0; } to { width: 100%; } }
+.hero-progress { animation: hero-progress 7s linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame { transition: none; transform: none !important; }
+  .hero-progress { animation: none; width: 100%; }
+}
