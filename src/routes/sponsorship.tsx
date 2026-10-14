@@ -149,7 +149,7 @@ function Sponsorship() {
 
       {/* Editorial image band */}
       <section className="relative h-[50vh] min-h-[420px] overflow-hidden">
-        <img src={img.g3} alt="Seagull Band procession" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={img.parade2026Seven} alt="Seagull Band procession" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-crimson/85" />
         <div className="relative z-10 mx-auto flex h-full max-w-5xl flex-col justify-center px-6 text-center">
           <div className="eyebrow !text-gold">A Cultural Institution</div>

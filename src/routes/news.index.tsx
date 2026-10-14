@@ -21,8 +21,8 @@ export const Route = createFileRoute("/news/")({
         property: "og:description",
         content: "Stories, announcements and press coverage from Seagull Band, Calabar.",
       },
-      { property: "og:image", content: img.history },
-      { name: "twitter:image", content: img.history },
+      { property: "og:image", content: img.parade2026Eight },
+      { name: "twitter:image", content: img.parade2026Eight },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -66,7 +66,7 @@ function NewsArchive() {
         eyebrow="News & Stories"
         title="Seagull in the News."
         intro="Procession announcements, studio reports, community updates and verified press coverage, published as the season unfolds."
-        image={img.history}
+        image={img.parade2026Eight}
       />
 
       <section className="border-b border-border/60 bg-[color:var(--ivory-deep)]">

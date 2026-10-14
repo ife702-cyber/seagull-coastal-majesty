@@ -78,9 +78,10 @@ function BiporalStory() {
             alt="Seagull Band King and Queen in red and gold at BIPORAL in Banana Island"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-top"
+            className="absolute inset-0 h-full w-full object-cover object-top md:left-auto md:w-[55%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-charcoal/25" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 hidden w-1/4 bg-gradient-to-r from-charcoal to-transparent md:block" style={{ left: "45%" }} />
           <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-end px-5 pb-14 pt-32 sm:px-6 md:pb-20">
             <nav aria-label="Breadcrumb" className="mb-auto flex items-center gap-2 pt-2 text-[10px] uppercase tracking-[0.2em] text-ivory/75">
               <Link to="/news" className="transition hover:text-gold">Stories</Link>

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
-const leader = img.leader;
-const portraits = [img.sen1, img.sen2, img.sen3, img.sen4, img.sen5, img.sen8, img.sen9];
+const leader = img.gxGala;
+const portraits = [img.sen1, img.sen3, img.sen4];
 import { Quote } from "lucide-react";
 
 export const Route = createFileRoute("/leadership")({
@@ -39,7 +39,7 @@ function Leadership() {
                 <div className="eyebrow mt-1">Years leading</div>
               </div>
               <div>
-                <div className="font-display text-4xl text-crimson">190+</div>
+                <div className="font-display text-4xl text-crimson">5,000+</div>
                 <div className="eyebrow mt-1">Members</div>
               </div>
               <div>
@@ -52,10 +52,10 @@ function Leadership() {
             <div className="absolute -inset-6 bg-gradient-to-br from-gold/30 via-transparent to-carnival/20 blur-2xl" />
             <img
               src={leader}
-              alt="Senator Florence Ita-Giwa"
+              alt="Senator Florence Ita-Giwa in ceremonial headdress with band members"
               width={420}
               height={729}
-              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[center_20%] rounded-sm"
+              className="relative w-full max-w-md mx-auto aspect-[3/5] object-cover object-[58%_center] rounded-sm"
               style={{ boxShadow: "var(--shadow-elegant)" }}
             />
             <div className="absolute -bottom-6 left-6 md:left-16 bg-crimson text-ivory px-6 py-4 rounded-sm">
@@ -72,12 +72,11 @@ function Leadership() {
           <h2 className="mt-3 font-display text-3xl md:text-5xl text-crimson">
             A life in <em className="not-italic text-carnival">colour.</em>
           </h2>
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 md:max-w-4xl">
             {[
               { src: portraits[0], alt: "Senator Florence Ita-Giwa in a purple fringed gown" },
-              { src: portraits[1], alt: "Senator Florence Ita-Giwa in a red floral gown" },
-              { src: portraits[2], alt: "Senator Florence Ita-Giwa in red at an Echoes of Calabar event" },
-              { src: portraits[3], alt: "Senator Florence Ita-Giwa in a turquoise embroidered gown" },
+              { src: portraits[1], alt: "Senator Florence Ita-Giwa in red at an Echoes of Calabar event" },
+              { src: portraits[2], alt: "Senator Florence Ita-Giwa in a turquoise embroidered gown" },
             ].map((p) => (
               <figure key={p.src} className="group overflow-hidden rounded-sm" style={{ boxShadow: "var(--shadow-elegant)" }}>
                 <img

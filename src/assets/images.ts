@@ -118,8 +118,8 @@ export const img = {
 export const heroSlides: { src: string; focus: string; alt: string }[] = [
   { src: img.parade, focus: "60% center", alt: "Seagull Band dancers in the Carnival Calabar procession" },
   { src: img.parade2026Three, focus: "50% 35%", alt: "Seagull Band procession in crimson and gold costumes" },
-  { src: img.gxLine, focus: "50% 30%", alt: "Seagull Band front line in matching crimson plumes" },
   { src: img.parade2026One, focus: "50% 30%", alt: "Seagull Band dancers on the parade route" },
-  { src: img.gxRoyal, focus: "50% 30%", alt: "Seagull Band costume in the procession" },
+  { src: img.hero, focus: "50% 30%", alt: "Seagull Band performer in a crimson feathered headdress" },
+  { src: img.parade2026Six, focus: "50% 35%", alt: "Seagull Band performers on the parade route" },
 ];
 

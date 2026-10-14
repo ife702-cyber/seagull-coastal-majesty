@@ -63,7 +63,7 @@ export const articles: Article[] = [
     date: "2026-10-05",
     excerpt:
       "A look inside the Calabar studio where the frontline costumes are built, one feather, bead and wire frame at a time.",
-    image: img.about,
+    image: img.gxPlume,
     imageAlt: "Portrait of a Seagull performer in a feathered headdress",
     publication: "Seagull Band Newsroom",
   },
@@ -112,7 +112,7 @@ export const articles: Article[] = [
     dateLabel: "2025",
     excerpt:
       "BusinessDay's review of the 2025 festival covers Seagull Band's street presentation and the scale of its costumed sections.",
-    image: img.g3,
+    image: img.parade2026Nine,
     imageAlt: "Seagull Band street presentation at Carnival Calabar 2025",
     publication: "BusinessDay Nigeria",
     externalUrl:
