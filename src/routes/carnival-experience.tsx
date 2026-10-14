@@ -22,7 +22,7 @@ export const Route = createFileRoute("/carnival-experience")({
 const pillars = [
   { icon: Sparkles, title: "The Theme", body: "Each carnival, Seagull interprets the year's official theme through a bold visual language. 2026 brings Rethinking Our Collective Destiny, a meditation on unity and imagination." },
   { icon: Crown, title: "The Costumes", body: "Months of design, feather-work, beading and tailoring in the Seagull studio. Every silhouette is drawn to move, catch light, and read from across the parade." },
-  { icon: Music, title: "The Choreography", body: "500+ performers rehearsed into a single, breathing formation. Sections rotate, solos ignite, and the whole band moves as one on the 12-kilometre route." },
+  { icon: Music, title: "The Choreography", body: "5,000+ performers rehearsed into a single, breathing formation. Sections rotate, solos ignite, and the whole band moves as one on the 12-kilometre route." },
   { icon: Flame, title: "The Road March", body: "December in Calabar. Africa's Biggest Street Party. Seagull takes the parade in crimson and gold, an unforgettable, cinematic procession." },
 ];
 
@@ -86,7 +86,7 @@ function CarnivalExperience() {
           <div className="max-w-3xl">
             <div className="eyebrow !text-gold">On the parade</div>
             <h2 className="mt-4 font-display text-4xl md:text-6xl text-ivory leading-tight text-balance">
-              Twelve kilometres. Five hundred performers. One breath.
+              Twelve kilometres. Five thousand performers. One breath.
             </h2>
             <Link to="/performances" className="mt-8 inline-flex items-center gap-3 rounded-full bg-gold px-7 py-4 text-sm font-medium text-crimson hover:bg-ivory transition">
               Signature performances <ArrowRight className="h-4 w-4" />
