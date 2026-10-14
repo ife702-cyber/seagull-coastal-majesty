@@ -8,6 +8,11 @@ import formation from "./original-crimson-formation.jpg.asset.json";
 import carnivalGroup from "./original-2023-carnival-group.jpg.asset.json";
 import blueDancers from "./original-2023-blue-dancers.jpg.asset.json";
 import butterflies from "./original-2023-butterfly-costumes.jpg.asset.json";
+import { completePhotoCollection } from "./photo-collection";
+
+// Each new upload adds a pointer and photo record here; no page code needs changing.
+const records = import.meta.glob<{ asset: string; width: number; height: number; alt: string }>("./carnival-collection/*.photo.json", { eager: true, import: "default" });
+const pointers = import.meta.glob<{ url: string }>("./carnival-collection/*.asset.json", { eager: true, import: "default" });
 
 // Originals are uploaded byte-for-byte. Never substitute thumbnail derivatives.
 export const carnivalOriginals = {
@@ -23,4 +28,10 @@ export const carnivalOriginals = {
   butterflies: { src: butterflies.url, width: 1920, height: 1277, alt: "Seagull Band performers with colourful butterfly wings at Carnival Calabar 2023" },
 } as const;
 
-export const originalGalleryPhotos = Object.values(carnivalOriginals);
+const additions = Object.entries(records).sort(([a], [b]) => a.localeCompare(b)).map(([path, photo]) => {
+  const pointer = pointers[path.substring(0, path.lastIndexOf("/") + 1) + photo.asset];
+  if (!pointer) throw new Error(`Missing original photo asset: ${photo.asset}`);
+  return { src: pointer.url, width: photo.width, height: photo.height, alt: photo.alt };
+});
+
+export const originalGalleryPhotos = completePhotoCollection(Object.values(carnivalOriginals), additions);
