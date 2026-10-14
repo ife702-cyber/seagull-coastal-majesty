@@ -11,8 +11,8 @@ export const Route = createFileRoute("/beyond-december")({
       { name: "description", content: "Seagull Band's year-round work: cultural education, community outreach, artisan development, and international ambassadorship, carrying the coastal spirit far beyond Carnival Calabar." },
       { property: "og:title", content: "Beyond December, Year-round with Seagull Band" },
       { property: "og:description", content: "Education, community, craft and international ambassadorship." },
-      { property: "og:image", content: img.about },
-      { name: "twitter:image", content: img.about },
+      { property: "og:image", content: img.sen9 },
+      { name: "twitter:image", content: img.sen9 },
     ],
     links: [{ rel: "canonical", href: "https://seagullband.org/beyond-december" }],
   }),
@@ -38,7 +38,7 @@ function BeyondDecember() {
         eyebrow="Year-round work"
         title="Culture doesn't wait for December. Neither do we."
         intro="Beyond December, Seagull Band is a living cultural institution, teaching, training, employing artisans, and representing the coastal identity of Cross River State on stages around the world."
-        image={img.about}
+        image={img.sen9}
       />
 
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">

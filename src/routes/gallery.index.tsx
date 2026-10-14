@@ -7,8 +7,8 @@ import { PageHeader, PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 
 const {
-  about, parade, g1, g2, g3, g4, history, awards: awardsImg, gPeacock,
-  gTroupe, gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume,
+  parade, g1, g3, g4, history, awards: awardsImg,
+  gFloat, gLineup, gAward, vParade, vStage, gxRoyal, gxPlume,
   gxGala, gxJoy, gxLine, gxStage, gxMasks, gxGold, carnival2023One,
   carnival2023Two, carnival2023Three, carnival2023Four, carnival2023Five,
   carnival2023Six, carnival2023Seven,
@@ -78,10 +78,7 @@ const sections: Section[] = [
     eyebrow: "Up Close",
     title: "Regalia & Portraits",
     items: [
-      { type: "image", src: about, alt: "Portrait in headdress", caption: "Portrait of a Seagull performer in full ceremonial headdress.", credit: "Photo: Seagull Band Archives, 2025", span: "col-span-2 row-span-2" },
       { type: "image", src: g4, alt: "Solo performer", caption: "A solo performer strikes a pose in full carnival regalia.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-      { type: "image", src: gPeacock, alt: "Young performer in peacock costume", caption: "A young performer in a peacock-inspired costume with drum motifs.", credit: "Photo: Seagull Band Archives, 2025", span: "row-span-2" },
-      { type: "image", src: g2, alt: "Costume detail", caption: "Beadwork and feather detail from the Coastal Majesty costume line.", credit: "Photo: Seagull Band Design Studio, 2025", span: "" },
       { type: "image", src: gxGold, alt: "Members in gold and crimson costumes posing together", caption: "Gold and crimson, a portrait taken before the route.", credit: "Photo: Seagull Band Archives", span: "" },
       { type: "image", src: gxJoy, alt: "Smiling performer in winged red feather costume", caption: "Joy on the route, winged feathers catching the afternoon light.", credit: "Photo: Seagull Band Archives", span: "" },
       { type: "image", src: gxGala, alt: "Senator Florence Ita-Giwa in headdress seated with band members", caption: "Senator Florence Ita-Giwa in ceremonial headdress at a band gathering.", credit: "Photo: Seagull Band Archives", span: "" },
@@ -99,7 +96,6 @@ const sections: Section[] = [
       { type: "image", src: gxLine, alt: "Line of dancers in matching red feather costumes", caption: "The front line moves as one in matching crimson plumes.", credit: "Photo: Seagull Band Archives", span: "row-span-2" },
       { type: "image", src: g3, alt: "Group of performers", caption: "Members of Seagull Band gathered before taking the parade route.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
       { type: "image", src: parade, alt: "Parade at dusk", caption: "The Seagull contingent moves along the parade route as the sun sets.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
-      { type: "image", src: gTroupe, alt: "Troupe portrait in feathers and sequins", caption: "Members of Seagull Band pose in feathered and sequined costumes.", credit: "Photo: Seagull Band Archives, 2025", span: "" },
       { type: "image", src: gAward, alt: "Senator Florence Ita-Giwa receiving recognition on stage", caption: "Senator Florence Ita-Giwa receives a plaque of recognition on the Carnival stage.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "" },
       { type: "image", src: gLineup, alt: "Seagull Band leadership and guests on stage", caption: "Senator Florence Ita-Giwa with dignitaries at the Carnival Calabar gala.", credit: "Photo: Cross River State Carnival Commission, 2025", span: "col-span-2" },
       { type: "image", src: history, alt: "Archival photograph", caption: "From the archives: an early Seagull Band presentation.", credit: "Photo: Seagull Band Historical Archive", span: "" },
