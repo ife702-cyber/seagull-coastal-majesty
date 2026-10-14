@@ -101,9 +101,9 @@ export const Route = createFileRoute("/")({
 
 const quickFacts = [
   { value: "2004", label: "Founded", icon: Calendar },
-  { value: "500+", label: "Members", icon: Users },
+  { value: `${MEMBERSHIP_COUNT}+`, label: "Members", icon: Users },
   { value: "Calabar, Cross River State, Nigeria", label: "Location", icon: MapPin, wide: true },
-  { value: "20+", label: "Years of Carnival Excellence", icon: Sparkles },
+  { value: "21", label: "Years of Carnival Excellence", icon: Sparkles },
 ];
 
 
