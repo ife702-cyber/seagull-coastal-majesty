@@ -113,3 +113,13 @@ export const img = {
   biporalHero: biporalMedia.hero,
 };
 
+/* Homepage hero film sequence. Add new Seagull photographs here (with a focal
+   point for mobile crops) and the hero picks them up automatically. */
+export const heroSlides: { src: string; focus: string; alt: string }[] = [
+  { src: img.parade, focus: "60% center", alt: "Seagull Band dancers in the Carnival Calabar procession" },
+  { src: img.parade2026Three, focus: "50% 35%", alt: "Seagull Band procession in crimson and gold costumes" },
+  { src: img.gxLine, focus: "50% 30%", alt: "Seagull Band front line in matching crimson plumes" },
+  { src: img.parade2026One, focus: "50% 30%", alt: "Seagull Band dancers on the parade route" },
+  { src: img.gxRoyal, focus: "50% 30%", alt: "Seagull Band costume in the procession" },
+];
+
