@@ -228,7 +228,7 @@ function Home() {
                 <img src={carnivalOriginals.armsOut.src} alt={carnivalOriginals.armsOut.alt} width={1600} height={1068} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
               </figure>
               <figure>
-                <img src={ourStorySecond.url} alt="Children's Carnival 2023 performers in purple costumes and red feathered headdresses" width={1920} height={1281} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
+                <img src={ourStorySecond.url} alt="Carnival dancer in a red and blue feathered costume smiling on the route" width={1920} height={1281} loading="lazy" decoding="async" className="h-auto w-full object-contain" />
               </figure>
             </div>
             <div className="md:col-span-4 md:pt-6 space-y-6 text-lg leading-relaxed text-foreground/80">
