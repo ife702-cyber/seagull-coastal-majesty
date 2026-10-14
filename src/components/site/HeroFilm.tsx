@@ -62,7 +62,7 @@ export function HeroFilm() {
         className={`hero-frame absolute inset-0 h-full w-full object-cover ${index === active ? "is-active" : ""}`}
       />)}
     </div>
-    <div className="absolute bottom-6 right-6 md:right-16 z-20 flex items-center gap-3 text-ivory">
+    <div className="absolute bottom-6 right-20 md:right-56 z-20 flex items-center gap-3 text-ivory">
       <Button variant="ghost" size="icon" className="rounded-none text-ivory hover:bg-ivory/10 hover:text-gold-bright" aria-label="Previous carnival photo" title="Previous photo" onClick={() => move(-1)}><ChevronLeft /></Button>
       <div role="status" aria-label="Carnival photo position" className="flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-ivory/75">
         <span className="font-display text-sm tracking-normal text-ivory">{String(active + 1).padStart(2, "0")}</span>
