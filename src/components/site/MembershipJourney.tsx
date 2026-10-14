@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { PhotoStack } from "@/components/site/PhotoStack";
 
 const steps = [
   {
@@ -51,13 +52,10 @@ const steps = [
   },
 ];
 
-/**
- * Visual eight step timeline that frames the registration form as one stage of
- * a guided membership journey.
- */
+/** Membership copy remains intact alongside the full original-photo deck. */
 export function MembershipJourney() {
   return (
-    <section className="border-b border-border/60">
+    <section className="overflow-hidden border-b border-border/60">
       <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
         <div className="max-w-2xl">
           <div className="eyebrow">Your membership journey</div>
@@ -69,19 +67,14 @@ export function MembershipJourney() {
           </p>
         </div>
 
-        <ol className="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.n} className="relative">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-crimson font-display text-base text-ivory">
-                  {s.n}
-                </span>
-                <span
-                  aria-hidden
-                  className={`h-px flex-1 bg-border ${i === steps.length - 1 ? "opacity-0" : ""}`}
-                />
-              </div>
-              <h3 className="mt-5 font-display text-2xl text-foreground leading-snug text-balance">
+        <div className="mt-14 grid items-start gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-20">
+          <div className="min-w-0 lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1">
+            <PhotoStack />
+          </div>
+          <ol className="min-w-0 space-y-7 lg:col-start-1 lg:row-start-1">
+          {steps.map((s) => (
+            <li key={s.n}>
+              <h3 className="font-display text-2xl text-foreground leading-snug text-balance">
                 {s.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
@@ -104,6 +97,7 @@ export function MembershipJourney() {
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );

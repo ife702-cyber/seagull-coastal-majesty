@@ -85,6 +85,7 @@
   --gradient-ivory: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-deep) 100%);
   --shadow-elegant: 0 30px 80px -30px color-mix(in oklab, var(--crimson) 35%, transparent);
   --shadow-gold: 0 20px 60px -20px color-mix(in oklab, var(--gold) 55%, transparent);
+  --shadow-photo-print: 0 3px 8px -3px color-mix(in oklab, var(--charcoal) 18%, transparent), 0 22px 45px -18px color-mix(in oklab, var(--charcoal) 30%, transparent);
 }
 
 
@@ -302,4 +303,21 @@ footer a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hero-frame { transition: none; transform: none !important; }
   .hero-progress { animation: none; width: 100%; }
+}
+
+/* Printed photographs: native proportions, quiet paper borders and tactile depth. */
+.photo-stack-wrap { width: 100%; max-width: 720px; margin-inline: auto; }
+.photo-stack { position: relative; width: calc(100% - 36px); margin-inline: auto; isolation: isolate; }
+.photo-print {
+  position: absolute; inset: 0 auto auto 0; display: block; width: 100%; height: auto;
+  padding: 12px 12px 22px; border: 1px solid var(--border); border-radius: 2px;
+  background: var(--card); color: var(--card-foreground); box-shadow: var(--shadow-photo-print);
+  cursor: grab; touch-action: pan-y; transform-origin: 50% 75%; user-select: none;
+  white-space: normal;
+}
+.photo-print:hover { background: var(--card); }
+.photo-print:active { cursor: grabbing; }
+.photo-print-image { display: block; width: 100%; height: auto; pointer-events: none; border-radius: 0; }
+@media (max-width: 639px) {
+  .photo-print { padding: 8px 8px 16px; }
 }
