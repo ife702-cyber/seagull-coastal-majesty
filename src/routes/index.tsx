@@ -175,10 +175,9 @@ function HeroFilm({ onIndex }: { onIndex: (i: number) => void }) {
   );
 }
 
-function Chapter({ n, title, light = false }: { n: string; title: string; light?: boolean }) {
+function Chapter({ title, light = false }: { n?: string; title: string; light?: boolean }) {
   return (
     <div className={`flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.4em] ${light ? "text-gold-bright" : "text-carnival"}`}>
-      <span className="font-display text-base tracking-normal">{n}</span>
       <span className={`h-px w-12 ${light ? "bg-gold-bright/60" : "bg-carnival/50"}`} />
       {title}
     </div>
@@ -243,123 +242,57 @@ function Home() {
       </section>
 
       {/* Campaign signature */}
-      <div className="bg-charcoal text-ivory/80">
+      <div className="border-b border-border/60 bg-[color:var(--ivory-deep)] text-foreground/70">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-[10px] sm:text-[11px] uppercase tracking-[0.4em]">
-          <span className="text-ivory">Seagull <span className="text-gold-bright">— For Show</span></span>
+          <span className="text-crimson">Seagull <span className="text-carnival">— For Show</span></span>
           <span className="hidden sm:inline">Carnival Calabar · 2026</span>
           <span>Since 2004</span>
         </div>
       </div>
 
-      {/* ============ 01 SEAGULL ============ */}
+      {/* ============ OUR STORY: one editorial story ============ */}
       <section id="seagull" className="scroll-mt-20 bg-ivory">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-32">
-          <Chapter n="01" title="Seagull" />
-          <div className="mt-10 grid gap-10 md:grid-cols-12 items-end">
-            <h2 className="md:col-span-8 font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] text-crimson text-balance">
-              A community that carries Calabar's culture into the street.
-            </h2>
-            <div className="md:col-span-4 text-foreground/75 leading-relaxed">
-              Carnival Calabar is held every December in Cross River State, with bands competing in a
-              street procession. Seagull Band has taken part since 2004, presenting a new theme,
-              costumes and choreography each season.
-              <Link to="/about" className="mt-6 flex items-center gap-2 text-sm font-medium text-carnival hover:text-crimson">
-                Discover our story <ArrowRight className="h-4 w-4" />
-              </Link>
+          <Chapter title="Our Story" />
+          <h2 className="mt-10 max-w-5xl font-display text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.98] text-crimson text-balance">
+            A community that carries Calabar's culture into the street.
+          </h2>
+          <div className="mt-14 grid gap-10 md:grid-cols-12 md:gap-14 md:items-start">
+            <figure className="md:col-span-7">
+              <img src={img.gxPlume} alt="Seagull Band performer in full crimson plume regalia" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+            </figure>
+            <div className="md:col-span-5 md:pt-6 space-y-6 text-lg leading-relaxed text-foreground/80">
+              <p>
+                Carnival Calabar is held every December in Cross River State, with bands competing in a
+                street procession. Seagull Band has taken part since 2004, presenting a new theme,
+                costumes and choreography each season.
+              </p>
+              <p>
+                Dancers, designers, artisans and volunteers make the procession, and keep creating long
+                after December. Before the procession comes the studio: costumes, headpieces and
+                finishing, prepared by Seagull's designers and artisans for each season's theme.
+              </p>
+              <div className="h-px w-16 bg-gold" />
+              <div className="flex flex-col gap-4 text-sm font-medium">
+                <a href="https://youtu.be/WzOsWq3Tk1Q?si=XifLGKVZjbfyFFVw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-carnival hover:text-crimson">
+                  <Play className="h-4 w-4" /> Watch the 2025 procession on YouTube<span className="sr-only"> (third-party footage, opens in a new tab)</span>
+                </a>
+                <a href="https://youtu.be/mZFZ95mVim4?si=a6HBlpuaicTsj8mF" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-carnival hover:text-crimson">
+                  <Play className="h-4 w-4" /> Watch the 2024 procession on YouTube<span className="sr-only"> (third-party footage, opens in a new tab)</span>
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+                <Link to="/about" className="inline-flex items-center gap-3 bg-crimson px-8 py-4 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition">
+                  Discover our story <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link to="/gallery" className="text-sm font-medium text-carnival hover:text-crimson">Explore the Gallery →</Link>
+              </div>
             </div>
           </div>
           <div className="mt-20 grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-6">
             {quickFacts.map((fact, i) => (
               <QuickFactCard key={fact.label} fact={fact} index={i} />
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 02 THE PEOPLE ============ */}
-      <section className="relative bg-ivory pb-20 md:pb-32">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-            <img src={img.gTroupe} alt="Seagull Band members together in costume" loading="lazy" className="md:col-span-7 aspect-[4/5] md:aspect-[5/6] w-full object-cover" />
-            <div className="md:col-span-5 flex flex-col justify-end">
-              <Chapter n="02" title="The People" />
-              <h2 className="mt-6 font-display text-4xl md:text-6xl leading-[1.02] text-crimson text-balance">
-                Over {MEMBERSHIP_COUNT} people move as one.
-              </h2>
-              <p className="mt-6 text-foreground/75 leading-relaxed">
-                Dancers, designers, artisans and volunteers make the procession, and keep creating
-                long after December.
-              </p>
-              <img src={img.gxJoy} alt="Seagull Band performers smiling on the parade route" loading="lazy" className="mt-10 aspect-[4/3] w-full object-cover md:w-4/5 md:self-end" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 03 THE CRAFT ============ */}
-      <section className="bg-charcoal text-ivory">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:py-32">
-          <div className="grid gap-12 md:grid-cols-12 md:items-center">
-            <div className="md:col-span-4 md:order-2">
-              <Chapter n="03" title="The Craft" light />
-              <h2 className="mt-6 font-display text-4xl md:text-6xl leading-[1.02] text-ivory text-balance">
-                Every feather is placed by hand.
-              </h2>
-              <p className="mt-6 text-ivory/80 leading-relaxed">
-                Before the procession comes the studio: costumes, headpieces and finishing,
-                prepared by Seagull's designers and artisans for each season's theme.
-              </p>
-            </div>
-            <div className="md:col-span-8 md:order-1 relative grid grid-cols-6 gap-4">
-              <img src={img.gxPlume} alt="Detail of a plumed Seagull costume" loading="lazy" className="col-span-4 aspect-[3/4] w-full object-cover" />
-              <div className="col-span-2 flex flex-col gap-4 pt-16 md:pt-28">
-                <img src={img.gxMasks} alt="Seagull masked costume detail" loading="lazy" className="aspect-[3/4] w-full object-cover" />
-                <img src={img.gxGold} alt="Gold Seagull costume detail" loading="lazy" className="aspect-square w-full object-cover" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 04 THE PROCESSION ============ */}
-      <section className="relative h-[85vh] min-h-[560px] overflow-hidden">
-        <img src={img.parade2026Three} alt="Seagull Band procession in crimson and gold carnival costumes" loading="lazy" className="absolute inset-0 h-full w-full object-cover ken-burns" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-        <div className="relative z-10 flex h-full items-end px-6 pb-16 md:px-16 md:pb-24">
-          <div className="mx-auto w-full max-w-7xl">
-            <Chapter n="04" title="The Procession" light />
-            <h2 className="mt-6 max-w-4xl font-display text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.95] text-ivory text-balance">
-              Africa's Biggest Street Party, and we bring the tide.
-            </h2>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 sm:gap-10">
-              <a href="https://youtu.be/WzOsWq3Tk1Q?si=XifLGKVZjbfyFFVw" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-ivory hover:text-gold-bright transition text-sm font-medium">
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/50"><Play className="h-4 w-4" /></span>
-                Watch the 2025 procession on YouTube<span className="sr-only"> (third-party footage, opens in a new tab)</span>
-              </a>
-              <a href="https://youtu.be/mZFZ95mVim4?si=a6HBlpuaicTsj8mF" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 text-ivory hover:text-gold-bright transition text-sm font-medium">
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-ivory/50"><Play className="h-4 w-4" /></span>
-                Watch the 2024 procession on YouTube<span className="sr-only"> (third-party footage, opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="bg-ivory">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 py-16 md:py-24">
-          <div className="grid grid-cols-12 gap-3 md:gap-6 items-start">
-            <img src={img.parade2026One} alt="Seagull Band dancers in the Carnival Calabar procession" loading="lazy" className="col-span-7 aspect-[4/5] w-full object-cover" />
-            <div className="col-span-5 flex flex-col gap-3 md:gap-6 pt-10 md:pt-24">
-              <img src={img.parade2026Five} alt="Seagull Band costumes on the parade route" loading="lazy" className="aspect-square w-full object-cover" />
-              <img src={img.parade2026Seven} alt="Seagull Band performers in the procession" loading="lazy" className="aspect-[4/5] w-full object-cover" />
-            </div>
-          </div>
-          <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-10">
-            <Link to="/gallery" className="inline-flex items-center gap-3 bg-crimson px-9 py-4 text-sm font-medium text-ivory hover:bg-[color:var(--carnival-bright)] transition">
-              Explore the Gallery <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link to="/carnival-experience" className="text-sm font-medium text-carnival hover:text-crimson">
-              Explore the Carnival →
-            </Link>
           </div>
         </div>
       </section>
