@@ -34,7 +34,7 @@ import carnival2023Five from "./carnival-2023-05.jpg";
 import carnival2023Six from "./carnival-2023-06.jpg";
 import carnival2023Seven from "./carnival-2023-07.jpg";
 import { biporalMedia } from "./biporal";
-import { carnivalOriginals as originals } from "./carnival-originals";
+import { carnivalOriginals as originals, originalGalleryPhotos } from "./carnival-originals";
 
 export const img = {
   hero: originals.procession.src,
@@ -96,13 +96,6 @@ export const img = {
   biporalHero: biporalMedia.hero,
 };
 
-/* Homepage hero film sequence. Add new Seagull photographs here (with a focal
-   point for mobile crops) and the hero picks them up automatically. */
-export const heroSlides: { src: string; focus: string; alt: string }[] = [
-  { src: originals.procession.src, focus: "50% 45%", alt: originals.procession.alt },
-  { src: originals.cultural.src, focus: "50% 45%", alt: originals.cultural.alt },
-  { src: originals.blueDancers.src, focus: "65% 40%", alt: originals.blueDancers.alt },
-  { src: originals.butterflies.src, focus: "50% 45%", alt: originals.butterflies.alt },
-  { src: originals.formation.src, focus: "50% 45%", alt: originals.formation.alt },
-];
+// Homepage and Gallery always read the same complete, growing collection.
+export const heroSlides = originalGalleryPhotos.map((photo) => ({ ...photo, focus: "50% 45%" }));
 

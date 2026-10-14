@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import {
   Users,
   ArrowRight,
@@ -10,7 +9,8 @@ import {
   Mail,
 } from "lucide-react";
 
-import { img, heroSlides } from "@/assets/images";
+import { img } from "@/assets/images";
+import { HeroFilm } from "@/components/site/HeroFilm";
 import { carnivalOriginals } from "@/assets/carnival-originals";
 import { MEMBERSHIP_COUNT, MEMBERSHIP_LABEL } from "@/content/membership";
 import { Nav } from "@/components/site/Nav";
@@ -146,34 +146,6 @@ function QuickFactCard({ fact, index }: { fact: typeof quickFacts[0]; index: num
   );
 }
 
-// ---- HERO film sequence: slow crossfades with a restrained drift, no controls ----
-function HeroFilm({ onIndex }: { onIndex: (i: number) => void }) {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    if (heroSlides.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setActive((i) => (i + 1) % heroSlides.length), 7000);
-    return () => window.clearInterval(t);
-  }, []);
-  useEffect(() => onIndex(active), [active, onIndex]);
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-charcoal" aria-hidden="true">
-      {heroSlides.map((s, i) => (
-        <img
-          key={s.src}
-          src={s.src}
-          alt=""
-          fetchPriority={i === 0 ? "high" : "low"}
-          loading={i === 0 ? "eager" : "lazy"}
-          decoding="async"
-          style={{ objectPosition: s.focus }}
-          className={`hero-frame absolute inset-0 h-full w-full object-cover ${i === active ? "is-active" : ""}`}
-        />
-      ))}
-    </div>
-  );
-}
-
 function Chapter({ title, light = false }: { n?: string; title: string; light?: boolean }) {
   return (
     <div className={`flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.4em] ${light ? "text-gold-bright" : "text-carnival"}`}>
@@ -184,8 +156,6 @@ function Chapter({ title, light = false }: { n?: string; title: string; light?: 
 }
 
 function Home() {
-  const [slide, setSlide] = useState(0);
-  const pad = (n: number) => String(n).padStart(2, "0");
   return (
     <div className="overflow-x-hidden bg-background">
       <Nav />
@@ -193,7 +163,7 @@ function Home() {
 
       {/* ============ HERO CAMPAIGN ============ */}
       <section className="relative h-dvh min-h-[680px] w-full overflow-hidden">
-        <HeroFilm onIndex={setSlide} />
+        <HeroFilm />
         {/* Strategic gradients: dark only where the type sits, photography stays vivid */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
@@ -230,11 +200,6 @@ function Home() {
           </div>
         </div>
 
-        <div aria-hidden="true" className="absolute bottom-8 right-6 md:right-16 z-10 flex items-center gap-4 text-[10px] uppercase tracking-[0.4em] text-ivory/75">
-          <span className="font-display text-sm tracking-normal text-ivory">{pad(slide + 1)}</span>
-          <span className="relative h-px w-16 bg-ivory/30 overflow-hidden"><span key={slide} className="hero-progress absolute inset-y-0 left-0 bg-gold-bright" /></span>
-          <span>{pad(heroSlides.length)}</span>
-        </div>
         <Link to="/vote" className="absolute bottom-8 left-6 md:left-16 lg:left-24 z-10 hidden md:inline-flex text-[10px] uppercase tracking-[0.35em] text-ivory/75 hover:text-gold-bright">
           Voting opens soon
         </Link>
