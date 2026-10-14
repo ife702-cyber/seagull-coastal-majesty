@@ -1,5 +1,11 @@
 # Gallery update roadmap
 
+## Growing original-photo collection
+- [ ] Append this batch of unique originals without replacing earlier photos.
+- [ ] Share the complete uncapped collection between homepage slider and Gallery; discover new collection records automatically.
+- [ ] Add arrows and swipe navigation while retaining slideshow and existing design.
+- [ ] Test collection growth and verify the full navigation flow on desktop and mobile.
+
 ## Original-photo refresh
 - [x] Upload all ten original photographs unchanged and centralize their references.
 - [x] Replace weak homepage and site-wide images; use the exact arms-out photograph for Our Story.
