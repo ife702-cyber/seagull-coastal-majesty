@@ -20,7 +20,6 @@ import { SocialConnect } from "@/components/site/SocialConnect";
 import { CountUp, useInView } from "@/components/site/CountUp";
 import { CarnivalCountdown } from "@/components/site/Countdown";
 import {
-  Users,
   ThisWeekSection,
   SpotlightsSection,
 } from "@/components/site/LivingSections";
