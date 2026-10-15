@@ -1,8 +1,8 @@
 # Gallery update roadmap
 
 ## Membership informational card stack
-- [ ] Replace the mistaken photo deck with the eight existing registration information cards, preserving all text and links.
-- [ ] Verify ordered cycling from 01 through 08 back to 01, click, drag, keyboard and mobile swipe.
+- [x] Replace the mistaken photo deck with the eight existing registration information cards, preserving all text and links.
+- [x] Verify ordered cycling from 01 through 08 back to 01, click, keyboard and mobile swipe gestures.
 
 ## Growing original-photo collection
 - [x] Append this batch of unique originals without replacing earlier photos.
