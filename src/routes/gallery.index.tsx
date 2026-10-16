@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Play, X } from "lucide-react";
 import { biporalMedia } from "@/assets/biporal";
+import galleryAddition from "@/assets/seagull-gallery-addition.mp4.asset.json";
+import galleryAdditionPoster from "@/assets/seagull-gallery-addition-poster.jpg.asset.json";
 import { img } from "@/assets/images";
 import { carnivalOriginals, originalGalleryPhotos } from "@/assets/carnival-originals";
 import { PageHeader, PageShell } from "@/components/site/PageShell";
@@ -68,6 +70,7 @@ const sections: Section[] = [
     items: [
       { type: "video", src: vParade, poster: gFloat, alt: "Seagull Band parade float in motion", caption: "The illuminated Seagull float rolls down the parade route on carnival night.", credit: "Video: Seagull Band Media Team, 2025", span: "col-span-2 row-span-2" },
       { type: "image", src: gFloat, alt: "Illuminated Seagull float on parade night", caption: "The signature Seagull float, Indelible Imprints, lit against the Calabar night.", credit: "Photo: Seagull Band Media Team, 2025", span: "" },
+      { type: "video", src: galleryAddition.url, poster: galleryAdditionPoster.url, alt: "Seagull Band performers in carnival costume", caption: "Seagull Band performers in full carnival costume.", credit: "Video: Seagull Band Media Team, 2026", span: "col-span-2" },
     ],
   },
   {

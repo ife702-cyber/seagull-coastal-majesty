@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook } from "lucide-react";
+import { Instagram, Facebook, Youtube } from "lucide-react";
 import { socialLinks } from "@/lib/social";
 import { SeagullLogo } from "./Logo";
 import { TikTokIcon } from "./TikTokIcon";
+import { XIcon } from "./XIcon";
 
 
 export function Footer() {
