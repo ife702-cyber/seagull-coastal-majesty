@@ -165,12 +165,12 @@ const emptyForm: RegistrationInput = {
   full_name: "",
   email: "",
   phone: "",
-  gender: "Female",
+  gender: "" as RegistrationInput["gender"],
   date_of_birth: "",
   address: "",
-  city: "Calabar",
-  country: "Nigeria",
-  participation_role: "Dancer",
+  city: "",
+  country: "",
+  participation_role: "" as RegistrationInput["participation_role"],
   tier: "Souvenir Membership",
   costume_size: undefined,
   emergency_contact_name: "",
@@ -388,28 +388,29 @@ function Membership() {
             ) : (
             <form onSubmit={onSubmit} noValidate className="mt-10 grid gap-5 md:grid-cols-2">
               <Field label="Full name" required error={errors.full_name}>
-                <input type="text" aria-label="Full name" maxLength={120} className="input" placeholder="Ada Effiom"
+                <input type="text" aria-label="Full name" maxLength={120} className="input" placeholder="Enter your full name"
                   value={form.full_name} onChange={(e) => set("full_name", e.target.value)} />
               </Field>
               <Field label="Email address" required error={errors.email}>
-                <input type="email" aria-label="Email address" maxLength={255} className="input" placeholder="you@email.com"
+                <input type="email" aria-label="Email address" maxLength={255} className="input" placeholder="Enter your email address"
                   value={form.email} onChange={(e) => set("email", e.target.value)} />
               </Field>
               <Field label="Phone number" required error={errors.phone}>
-                <input type="tel" aria-label="Phone number" maxLength={30} className="input" placeholder="+234 800 000 0000"
+                <input type="tel" aria-label="Phone number" maxLength={30} className="input" placeholder="Enter your phone number"
                   value={form.phone} onChange={(e) => set("phone", e.target.value)} />
               </Field>
               <Field label="Country" error={errors.country}>
-                <input type="text" aria-label="Country" maxLength={60} className="input" placeholder="Nigeria"
+                <input type="text" aria-label="Country" maxLength={60} className="input" placeholder="Enter your country"
                   value={form.country ?? ""} onChange={(e) => set("country", e.target.value)} />
               </Field>
               <Field label="City" error={errors.city}>
-                <input type="text" aria-label="City" maxLength={60} className="input" placeholder="Calabar"
+                <input type="text" aria-label="City" maxLength={60} className="input" placeholder="Enter your city"
                   value={form.city ?? ""} onChange={(e) => set("city", e.target.value)} />
               </Field>
               <Field label="Gender" required error={errors.gender}>
                 <select aria-label="Gender" className="input" value={form.gender}
                   onChange={(e) => set("gender", e.target.value as RegistrationInput["gender"])}>
+                  <option value="" disabled>Select…</option>
                   {genders.map((g) => (
                     <option key={g} value={g}>{g}</option>
                   ))}
@@ -422,22 +423,23 @@ function Membership() {
               <Field label="Role in the band" required error={errors.participation_role}>
                 <select aria-label="Role in the band" className="input" value={form.participation_role}
                   onChange={(e) => set("participation_role", e.target.value as RegistrationInput["participation_role"])}>
+                  <option value="" disabled>Select…</option>
                   {participationRoles.map((r) => (
                     <option key={r} value={r}>{r}</option>
                   ))}
                 </select>
               </Field>
               <Field label="Emergency contact name" required error={errors.emergency_contact_name}>
-                <input type="text" aria-label="Emergency contact name" maxLength={120} className="input" placeholder="Full name"
+                <input type="text" aria-label="Emergency contact name" maxLength={120} className="input" placeholder="Enter contact's full name"
                   value={form.emergency_contact_name} onChange={(e) => set("emergency_contact_name", e.target.value)} />
               </Field>
               <Field label="Emergency contact phone" required error={errors.emergency_contact_phone}>
-                <input type="tel" aria-label="Emergency contact phone" maxLength={30} className="input" placeholder="+234 800 000 0000"
+                <input type="tel" aria-label="Emergency contact phone" maxLength={30} className="input" placeholder="Enter contact's phone number"
                   value={form.emergency_contact_phone} onChange={(e) => set("emergency_contact_phone", e.target.value)} />
               </Field>
               <Field label="Preferred section" required error={errors.section}>
                 <select aria-label="Preferred section" className="input" value={section} onChange={(e) => setSection(e.target.value)}>
-                  <option value="" disabled>Select section</option>
+                  <option value="" disabled>Select…</option>
                   {sections.map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
@@ -461,7 +463,7 @@ function Membership() {
               </Field>
               <div className="md:col-span-2">
                 <Field label="Anything else we should know?">
-                  <textarea rows={3} aria-label="Additional notes" maxLength={1000} className="input resize-none"
+                  <textarea rows={3} aria-label="Additional notes" maxLength={1000} className="input resize-none" placeholder="Optional"
                     value={form.notes ?? ""} onChange={(e) => set("notes", e.target.value)} />
                 </Field>
               </div>
