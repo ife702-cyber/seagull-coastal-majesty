@@ -18,3 +18,4 @@
 - Public membership counters use the shared membership constant so verified count corrections stay consistent.
 - Inner pages set their mood via the PageHeader `tone` prop (costume-colour tokens in styles.css); keep shared typography, ribbon and layout so the brand stays cohesive.
 - The membership journey deck cycles its eight existing informational steps independently of all image collections; keeping the step text and links on the cards preserves the registration workflow.
+- Videos play through the shared QualityVideo player; extra resolutions are listed only for real lower renditions of full-HD originals, so the quality menu never shows a resolution the file doesn't have.
