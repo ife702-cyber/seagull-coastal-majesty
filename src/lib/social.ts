@@ -15,4 +15,14 @@ export const socialLinks = {
     handle: "@seagullband.calab",
     url: "https://www.tiktok.com/@seagullband.calab",
   },
+  youtube: {
+    label: "YouTube",
+    handle: "@seagullband-p8v",
+    url: "https://youtube.com/@seagullband-p8v",
+  },
+  x: {
+    label: "X",
+    handle: "@seagullban278",
+    url: "https://x.com/seagullban278",
+  },
 } as const;

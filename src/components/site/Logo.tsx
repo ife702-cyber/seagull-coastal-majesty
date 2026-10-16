@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/seagull-logo.png.asset.json";
+import logoAsset from "@/assets/seagull-official-logo.png.asset.json";
 
 type LogoProps = {
   className?: string;

@@ -5,9 +5,10 @@ import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { submitContactMessage } from "@/lib/engagement.functions";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { socialLinks } from "@/lib/social";
-import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Newspaper, Handshake, HelpCircle } from "lucide-react";
+import { Mail, MapPin, Phone, Send, MessageCircle, Instagram, Facebook, Newspaper, Handshake, HelpCircle, Youtube } from "lucide-react";
 import { img } from "@/assets/images";
 import { TikTokIcon } from "@/components/site/TikTokIcon";
+import { XIcon } from "@/components/site/XIcon";
 
 
 export const Route = createFileRoute("/contact")({
@@ -127,6 +128,9 @@ function Contact() {
                 { icon: Instagram, href: socialLinks.instagram.url, label: "Instagram" },
                 { icon: Facebook, href: socialLinks.facebook.url, label: "Facebook" },
                 { icon: TikTokIcon, href: socialLinks.tiktok.url, label: "TikTok" },
+                { icon: Youtube, href: socialLinks.youtube.url, label: "YouTube" },
+                { icon: XIcon, href: socialLinks.x.url, label: "X" },
+
 
                 { icon: MessageCircle, href: "https://wa.me/2348030000000", label: "WhatsApp" },
               ].map((s) => (

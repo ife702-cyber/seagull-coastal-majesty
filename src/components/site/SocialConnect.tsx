@@ -1,6 +1,7 @@
-import { Instagram, Facebook, ArrowUpRight } from "lucide-react";
+import { Instagram, Facebook, ArrowUpRight, Youtube } from "lucide-react";
 import { socialLinks } from "@/lib/social";
 import { TikTokIcon } from "./TikTokIcon";
+import { XIcon } from "./XIcon";
 
 /**
  * Premium "Connect With Us" section featuring the band's official
@@ -26,6 +27,18 @@ export function SocialConnect({ className = "" }: { className?: string }) {
       icon: TikTokIcon,
       cta: "Follow Us on TikTok",
       blurb: "Short-form video from the road, the studio and backstage.",
+    },
+    {
+      ...socialLinks.youtube,
+      icon: Youtube,
+      cta: "Watch Us on YouTube",
+      blurb: "Full performances, procession films and event highlights.",
+    },
+    {
+      ...socialLinks.x,
+      icon: XIcon,
+      cta: "Follow Us on X",
+      blurb: "News, announcements and carnival-season updates.",
     },
   ];
 
