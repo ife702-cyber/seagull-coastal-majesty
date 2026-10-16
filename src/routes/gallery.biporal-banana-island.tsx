@@ -1,3 +1,4 @@
+import { QualityVideo } from "@/components/site/QualityVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { biporalMedia } from "@/assets/biporal";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/gallery/biporal-banana-island")({
 function Film({ src, poster, label, className = "", orientation, muted = false }: { src: string; poster?: string; label: string; className?: string; orientation: "portrait" | "landscape"; muted?: boolean }) {
   return (
     <div className={`relative overflow-hidden bg-charcoal ${orientation === "portrait" ? "aspect-[9/16]" : "aspect-video"} ${className}`}>
-      <video src={src} poster={poster} controls playsInline preload="metadata" aria-label={label} muted={muted} onLoadedMetadata={(e) => { if (muted) e.currentTarget.muted = true; }} className="h-full w-full object-contain" />
+      <QualityVideo src={src} poster={poster} controls playsInline preload="metadata" aria-label={label} muted={muted} onLoadedMetadata={(e) => { if (muted) e.currentTarget.muted = true; }} className="h-full w-full object-contain" />
       <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 bg-charcoal/75 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-ivory backdrop-blur-sm"><Play className="h-3 w-3 fill-current" /> Film</span>
     </div>
   );
