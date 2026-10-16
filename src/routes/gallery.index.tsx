@@ -160,8 +160,17 @@ function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
-  const total = allItems.length;
-  const step = (d: number) => setOpen((i) => (i === null ? i : (i + d + total) % total));
+  // Photos page through all photos; videos page through all videos.
+  const seq = open === null ? [] : allItems.flatMap((it, i) => (it.type === allItems[open].type ? [i] : []));
+  const pos = open === null ? 0 : seq.indexOf(open);
+  const total = seq.length;
+  const step = (d: number) => setOpen((i) => {
+    if (i === null) return i;
+    const list = allItems.flatMap((it, k) => (it.type === allItems[i].type ? [k] : []));
+    return list[(list.indexOf(i) + d + list.length) % list.length];
+  });
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
 
   useEffect(() => {
     if (open === null) return;
@@ -265,12 +274,21 @@ function Gallery() {
       </section>
 
       {open !== null && allItems[open] && (
-        <div role="dialog" aria-modal="true" aria-label={`${allItems[open].type === "video" ? "Video" : "Photo"} ${open + 1} of ${total}`} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-crimson/95 p-5 backdrop-blur-sm" onClick={close}>
+        <div role="dialog" aria-modal="true" aria-label={`${allItems[open].type === "video" ? "Video" : "Photo"} ${pos + 1} of ${total}`} className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-crimson/95 p-5 backdrop-blur-sm" style={{ touchAction: "pan-y" }}
+          onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; swiped.current = false; }}
+          onTouchEnd={(e) => {
+            const t = touch.current; touch.current = null;
+            if (!t || (e.target as HTMLElement).closest("video, [role=menu]")) return;
+            const dx = e.changedTouches[0].clientX - t.x, dy = e.changedTouches[0].clientY - t.y;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped.current = true; step(dx < 0 ? 1 : -1); }
+          }}
+          onClick={() => { if (swiped.current) { swiped.current = false; return; } close(); }}>
           <Button ref={closeRef} variant="ghost" size="icon" onClick={close} aria-label="Close gallery" className="absolute right-5 top-5 h-11 w-11 border border-ivory/40 text-ivory hover:bg-ivory hover:text-crimson"><X /></Button>
           <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label="Previous" className="absolute left-2 top-1/2 z-10 h-12 w-12 -translate-y-1/2 rounded-full border border-ivory/40 bg-crimson/60 text-ivory hover:bg-ivory hover:text-crimson md:left-6"><ChevronLeft /></Button>
           <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label="Next" className="absolute right-2 top-1/2 z-10 h-12 w-12 -translate-y-1/2 rounded-full border border-ivory/40 bg-crimson/60 text-ivory hover:bg-ivory hover:text-crimson md:right-6"><ChevronRight /></Button>
-          {allItems[open].type === "video" ? <QualityVideo key={open} src={allItems[open].src} poster={allItems[open].poster} controls playsInline preload="metadata" wrapperClassName="relative max-w-full" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} /> : <img key={open} src={allItems[open].src} alt={allItems[open].alt} decoding="async" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} />}
-          <div className="mt-5 max-w-2xl px-10 text-center text-ivory" onClick={(event) => event.stopPropagation()}><p>{allItems[open].caption}</p><p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-ivory/75">{allItems[open].credit} · {open + 1} / {total}</p></div>
+          {allItems[open].type === "video" ? <QualityVideo key={open} src={allItems[open].src} poster={allItems[open].poster} controls playsInline preload="metadata" wrapperClassName="relative max-w-full" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} /> : <img key={open} src={allItems[open].src} alt={allItems[open].alt} decoding="async" draggable={false} className="max-h-[74vh] max-w-full select-none object-contain" onClick={(event) => event.stopPropagation()} />}
+          {allItems[open].type === "image" && [seq[(pos + 1) % total], seq[(pos - 1 + total) % total]].map((k) => <link key={k} rel="preload" as="image" href={allItems[k].src} />)}
+          <div className="mt-5 max-w-2xl px-10 text-center text-ivory" onClick={(event) => event.stopPropagation()}><p>{allItems[open].caption}</p><p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-ivory/75">{allItems[open].credit} · {pos + 1} / {total}</p></div>
         </div>
       )}
     </PageShell>
