@@ -23,6 +23,8 @@ export function Footer() {
             <a href={socialLinks.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Seagull Band on Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-gold-bright/50 text-ivory hover:bg-gold-bright hover:text-crimson transition"><Instagram className="h-4 w-4" /></a>
             <a href={socialLinks.facebook.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Seagull Band on Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-gold-bright/50 text-ivory hover:bg-gold-bright hover:text-crimson transition"><Facebook className="h-4 w-4" /></a>
             <a href={socialLinks.tiktok.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Seagull Band on TikTok" className="grid h-10 w-10 place-items-center rounded-full border border-gold-bright/50 text-ivory hover:bg-gold-bright hover:text-crimson transition"><TikTokIcon className="h-4 w-4" /></a>
+            <a href={socialLinks.youtube.url} target="_blank" rel="noopener noreferrer" aria-label="Watch Seagull Band on YouTube" className="grid h-10 w-10 place-items-center rounded-full border border-gold-bright/50 text-ivory hover:bg-gold-bright hover:text-crimson transition"><Youtube className="h-4 w-4" /></a>
+            <a href={socialLinks.x.url} target="_blank" rel="noopener noreferrer" aria-label="Follow Seagull Band on X" className="grid h-10 w-10 place-items-center rounded-full border border-gold-bright/50 text-ivory hover:bg-gold-bright hover:text-crimson transition"><XIcon className="h-4 w-4" /></a>
 
           </div>
         </div>
