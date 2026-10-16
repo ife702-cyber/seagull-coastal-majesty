@@ -1,3 +1,4 @@
+import { QualityVideo } from "@/components/site/QualityVideo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Instagram, Play } from "lucide-react";
 import { biporalMedia } from "@/assets/biporal";
@@ -52,7 +53,7 @@ export const Route = createFileRoute("/stories/biporal-banana-island")({
 function MediaVideo({ src, poster, label, className = "", orientation }: { src: string; poster?: string; label: string; className?: string; orientation: "portrait" | "landscape" }) {
   return (
     <div className={`relative overflow-hidden rounded-[1.75rem] bg-charcoal ${orientation === "portrait" ? "aspect-[9/16]" : "aspect-video"} ${className}`}>
-      <video
+      <QualityVideo
         src={src}
         poster={poster}
         controls

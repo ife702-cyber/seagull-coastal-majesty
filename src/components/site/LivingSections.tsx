@@ -1,3 +1,4 @@
+import { QualityVideo } from "@/components/site/QualityVideo";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Play, Quote, Sparkles } from "lucide-react";
@@ -70,7 +71,7 @@ export function ThisWeekSection() {
           <Dialog open={filmOpen} onOpenChange={setFilmOpen}>
             <DialogContent className="max-w-sm border-none bg-transparent p-0 shadow-none sm:max-w-md">
               <DialogTitle className="sr-only">King and Queen at BIPORAL</DialogTitle>
-              <video
+              <QualityVideo
                 src={biporalMedia.latest.kingQueenCandid.src}
                 poster={biporalMedia.latest.kingQueenCandid.poster}
                 controls

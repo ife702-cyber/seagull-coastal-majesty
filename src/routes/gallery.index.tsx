@@ -5,6 +5,14 @@ import { biporalMedia } from "@/assets/biporal";
 import galleryAddition from "@/assets/seagull-gallery-addition.mp4.asset.json";
 import galleryAdditionPoster from "@/assets/seagull-gallery-addition-poster.jpg.asset.json";
 import { img } from "@/assets/images";
+import { QualityVideo } from "@/components/site/QualityVideo";
+import kingPoster from "@/assets/biporal-king-poster.jpg.asset.json";
+import queenPoster from "@/assets/biporal-queen-poster.jpg.asset.json";
+import performancePoster from "@/assets/biporal-performance-poster.jpg.asset.json";
+import backstagePoster from "@/assets/biporal-backstage-poster.jpg.asset.json";
+import nightPoster from "@/assets/biporal-night-poster.jpg.asset.json";
+import wideOnePoster from "@/assets/biporal-wide-performance-01-poster.jpg.asset.json";
+import wideTwoPoster from "@/assets/biporal-wide-performance-02-poster.jpg.asset.json";
 import { carnivalOriginals, originalGalleryPhotos } from "@/assets/carnival-originals";
 import { PageHeader, PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
@@ -46,13 +54,13 @@ type Item = {
 };
 
 type Section = {
-  group: "Carnival Calabar" | "Seagull Moments";
+  group: "Carnival Calabar" | "BIPORAL × Seagull Band" | "Seagull Moments";
   eyebrow: string;
   title: string;
   items: Item[];
 };
 
-const sections: Section[] = [
+const baseSections: Section[] = [
   {
     group: "Carnival Calabar",
     eyebrow: "Seagull Band",
@@ -98,6 +106,48 @@ const sections: Section[] = [
   },
 ];
 
+const bp = biporalMedia;
+const bpCredit = "Seagull Band at BIPORAL, Banana Island, 2026";
+const bv = (src: string, poster: string, caption: string, span = "row-span-2"): Item => ({ type: "video", src, poster, alt: caption, caption, credit: `Video: ${bpCredit}`, span });
+const bi = (src: string, caption: string, span = "row-span-2"): Item => ({ type: "image", src, alt: caption, caption, credit: `Photo: ${bpCredit}`, span });
+
+const biporalSections: Section[] = [
+  {
+    group: "BIPORAL × Seagull Band",
+    eyebrow: "Banana Island, Lagos",
+    title: "BIPORAL Films",
+    items: [
+      bv(bp.featured, bp.featuredPoster, "The full Seagull Band performance at BIPORAL.", "col-span-2 row-span-2"),
+      ...bp.featureFilms.map((f, i) => bv(f.src, f.poster, `BIPORAL performance film ${i + 1}.`)),
+      bv(bp.latest.kingQueenCandid.src, bp.latest.kingQueenCandid.poster, "The Seagull King and Queen at BIPORAL."),
+      bv(bp.latest.queenBackstage.src, bp.latest.queenBackstage.poster, "The Seagull Queen backstage before the performance."),
+      bv(bp.latest.costumeDetail.src, bp.latest.costumeDetail.poster, "Costume details prepared for BIPORAL.", "col-span-2"),
+      bv(bp.latest.processionClose.src, bp.latest.processionClose.poster, "The Seagull procession up close."),
+      bv(bp.king, kingPoster.url, "The Seagull King at BIPORAL."),
+      bv(bp.queen, queenPoster.url, "The Seagull Queen at BIPORAL."),
+      bv(bp.performance, performancePoster.url, "Seagull Band performing at BIPORAL."),
+      bv(bp.backstageVideo, backstagePoster.url, "Backstage at BIPORAL."),
+      bv(bp.night, nightPoster.url, "Seagull Band on stage at night.", "col-span-2"),
+      bv(bp.widePerformanceOne, wideOnePoster.url, "A wide view of the Seagull performance.", "col-span-2"),
+      bv(bp.widePerformanceTwo, wideTwoPoster.url, "The Seagull performance from the crowd.", "col-span-2"),
+    ],
+  },
+  {
+    group: "BIPORAL × Seagull Band",
+    eyebrow: "Banana Island, Lagos",
+    title: "BIPORAL Photographs",
+    items: [
+      bi(bp.hero, "The Seagull King and Queen at BIPORAL.", "col-span-2 row-span-2"),
+      bi(bp.backstage, "A Seagull performer preparing backstage."),
+      bi(bp.performer, "A Seagull performer at BIPORAL."),
+      bi(bp.latest.queenGuest, "The Seagull Queen with a guest at BIPORAL."),
+      ...bp.stage.map((src, i) => bi(src, `Seagull Band on the BIPORAL stage, frame ${i + 1}.`, i % 3 === 0 ? "col-span-2" : "")),
+    ],
+  },
+];
+
+// BIPORAL media appended after Carnival Calabar, before the archive.
+const sections: Section[] = [...baseSections.slice(0, 3), ...biporalSections, ...baseSections.slice(3)];
 const allItems = sections.flatMap((section) => section.items);
 
 // Third-party procession films hosted on YouTube. Not produced by Seagull Band.
@@ -219,7 +269,7 @@ function Gallery() {
           <Button ref={closeRef} variant="ghost" size="icon" onClick={close} aria-label="Close gallery" className="absolute right-5 top-5 h-11 w-11 border border-ivory/40 text-ivory hover:bg-ivory hover:text-crimson"><X /></Button>
           <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); step(-1); }} aria-label="Previous" className="absolute left-2 top-1/2 z-10 h-12 w-12 -translate-y-1/2 rounded-full border border-ivory/40 bg-crimson/60 text-ivory hover:bg-ivory hover:text-crimson md:left-6"><ChevronLeft /></Button>
           <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label="Next" className="absolute right-2 top-1/2 z-10 h-12 w-12 -translate-y-1/2 rounded-full border border-ivory/40 bg-crimson/60 text-ivory hover:bg-ivory hover:text-crimson md:right-6"><ChevronRight /></Button>
-          {allItems[open].type === "video" ? <video key={open} src={allItems[open].src} poster={allItems[open].poster} controls playsInline preload="metadata" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} /> : <img key={open} src={allItems[open].src} alt={allItems[open].alt} decoding="async" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} />}
+          {allItems[open].type === "video" ? <QualityVideo key={open} src={allItems[open].src} poster={allItems[open].poster} controls playsInline preload="metadata" wrapperClassName="relative max-w-full" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} /> : <img key={open} src={allItems[open].src} alt={allItems[open].alt} decoding="async" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} />}
           <div className="mt-5 max-w-2xl px-10 text-center text-ivory" onClick={(event) => event.stopPropagation()}><p>{allItems[open].caption}</p><p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-ivory/75">{allItems[open].credit} · {open + 1} / {total}</p></div>
         </div>
       )}
