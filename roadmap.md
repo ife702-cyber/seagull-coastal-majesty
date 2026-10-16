@@ -42,3 +42,4 @@
 - [x] Add YouTube and X to all social-link sections (Connect, footer, Contact).
 - [x] Append the new video to the Gallery without altering existing items.
 - [x] Verify homepage, social sections and Gallery video on desktop and mobile.
+- [x] Reduce the hero wordmark again on desktop and mobile and lift it off busy photography.
