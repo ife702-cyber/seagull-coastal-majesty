@@ -207,6 +207,13 @@
 }
 
 
+/* Hero headline ivory: a soft dark halo, matching the gold hero line's
+   treatment, so the wordmark stays legible where the photography behind it
+   runs bright or busy. The lettering itself is unchanged. */
+@utility text-ivory-hero {
+  filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.7)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
+}
+
 @keyframes float-up {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }

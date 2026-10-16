@@ -175,7 +175,7 @@ function Home() {
               Carnival Calabar · Cross River State · Nigeria
             </div>
             <h1 className="mt-5 font-display font-medium leading-[0.88] text-ivory">
-<span className="block text-[clamp(1.95rem,6.6vw,5.4rem)] tracking-[-0.02em]">Seagull</span>
+<span className="block text-ivory-hero text-[clamp(1.95rem,6.6vw,5.4rem)] tracking-[-0.02em]">Seagull</span>
               <span className="mt-1 block text-[clamp(1rem,2.9vw,2.3rem)] italic text-gold-hero">— For Show</span>
             </h1>
             <div className="mt-8 md:mt-10 flex items-stretch gap-5 max-w-xl">
