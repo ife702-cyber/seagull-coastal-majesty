@@ -35,3 +35,10 @@
 - [x] Reorganize existing Gallery collections around real archived media.
 - [x] Update Gallery metadata and sitemap for the new collection.
 - [x] Verify Gallery and BIPORAL collection on desktop and mobile.
+
+## Brand and social updates (Oct 16)
+- [x] Reduce the homepage "Seagull — For Show" hero wordmark, especially on mobile.
+- [x] Replace the site logo everywhere with the new official Seagull emblem.
+- [x] Add YouTube and X to all social-link sections (Connect, footer, Contact).
+- [x] Append the new video to the Gallery without altering existing items.
+- [x] Verify homepage, social sections and Gallery video on desktop and mobile.
