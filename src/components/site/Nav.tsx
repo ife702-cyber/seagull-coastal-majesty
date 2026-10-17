@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { SeagullLogo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { SiteSearch } from "./SiteSearch";
+import { VOTING_LINK_PROPS } from "@/content/voting";
 
 const links = [
   { to: "/", label: "Home" },
@@ -46,6 +47,9 @@ export function Nav() {
 
         <nav className="hidden xl:flex items-center gap-6">
           {links.map((l) => (
+            l.to === "/vote" ? (
+              <a key={l.to} {...VOTING_LINK_PROPS} className={`relative text-[13px] tracking-wide transition-colors ${scrolled ? "text-foreground/80 hover:text-crimson" : "text-ivory/85 hover:text-ivory"}`}>VOTE</a>
+            ) : (
             <Link
               key={l.to}
               to={l.to}
@@ -57,6 +61,7 @@ export function Nav() {
             >
               {l.label}
             </Link>
+            )
           ))}
         </nav>
 
@@ -81,6 +86,9 @@ export function Nav() {
         <div className="xl:hidden bg-ivory border-t border-border max-h-[80vh] overflow-y-auto">
           <nav className="flex flex-col p-6 gap-1">
             {links.map((l) => (
+              l.to === "/vote" ? (
+                <a key={l.to} {...VOTING_LINK_PROPS} onClick={() => setOpen(false)} className="py-3 px-2 font-display text-xl text-foreground border-b border-border/50">VOTE</a>
+              ) : (
               <Link
                 key={l.to}
                 to={l.to}
@@ -91,6 +99,7 @@ export function Nav() {
               >
                 {l.label}
               </Link>
+              )
             ))}
           </nav>
         </div>

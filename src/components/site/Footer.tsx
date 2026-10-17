@@ -4,6 +4,7 @@ import { socialLinks } from "@/lib/social";
 import { SeagullLogo } from "./Logo";
 import { TikTokIcon } from "./TikTokIcon";
 import { XIcon } from "./XIcon";
+import { VOTING_LINK_PROPS } from "@/content/voting";
 
 
 export function Footer() {
@@ -36,7 +37,7 @@ export function Footer() {
             <li><Link to="/beyond-december" className="hover:text-gold-bright hover:underline underline-offset-4 transition">Beyond December</Link></li>
             <li><Link to="/gallery" className="hover:text-gold-bright hover:underline underline-offset-4 transition">Gallery</Link></li>
             <li><Link to="/news" className="hover:text-gold-bright hover:underline underline-offset-4 transition">News</Link></li>
-            <li><Link to="/vote" className="hover:text-gold-bright hover:underline underline-offset-4 transition">Vote Seagull</Link></li>
+            <li><a {...VOTING_LINK_PROPS} className="hover:text-gold-bright hover:underline underline-offset-4 transition">Vote Seagull</a></li>
           </ul>
         </div>
         <div className="md:col-span-2">

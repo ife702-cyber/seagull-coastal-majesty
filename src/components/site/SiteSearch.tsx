@@ -10,6 +10,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { sortedArticles, articleHref } from "@/content/articles";
+import { OFFICIAL_VOTING_URL } from "@/content/voting";
 
 const pages = [
   { to: "/", label: "Home", keywords: "start landing" },
@@ -24,7 +25,7 @@ const pages = [
   { to: "/gallery/biporal-banana-island", label: "BIPORAL Gallery", keywords: "banana island lagos" },
   { to: "/stories/biporal-banana-island", label: "BIPORAL Story", keywords: "banana island lagos" },
   { to: "/join", label: "Join the Band", keywords: "register membership costume" },
-  { to: "/vote", label: "Vote Seagull", keywords: "voting" },
+  { to: OFFICIAL_VOTING_URL, label: "Vote Seagull", keywords: "voting official Carnival Calabar" },
   { to: "/sponsorship", label: "Sponsorship", keywords: "partner proposal" },
   { to: "/shop", label: "Shop", keywords: "merch" },
   { to: "/news", label: "News", keywords: "press articles" },
@@ -48,7 +49,7 @@ export function SiteSearch({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
   const go = (href: string) => {
     setOpen(false);
-    if (/^https?:/.test(href)) window.open(href, "_blank", "noopener");
+    if (/^https?:/.test(href)) window.open(href, "_blank", "noopener,noreferrer");
     else navigate({ to: href });
   };
 
