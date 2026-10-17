@@ -12,6 +12,8 @@ export const Route = createFileRoute("/beyond/touring-exhibition")({
       { name: "description", content: "Seagull's touring exhibition of costume, photography and film, Lagos, Abuja, Accra, London and Atlanta." },
       { property: "og:title", content: "Seagull Touring Exhibition" },
       { property: "og:description", content: "Five cities. One coastal story. Book an inquiry." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: img.parade },
       { name: "twitter:image", content: img.parade },
     ],

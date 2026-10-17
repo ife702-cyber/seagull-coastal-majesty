@@ -11,6 +11,8 @@ export const Route = createFileRoute("/beyond-december")({
       { name: "description", content: "Seagull Band's year-round work: cultural education, community outreach, artisan development, and international ambassadorship, carrying the coastal spirit far beyond Carnival Calabar." },
       { property: "og:title", content: "Beyond December, Year-round with Seagull Band" },
       { property: "og:description", content: "Education, community, craft and international ambassadorship." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: img.parade2026Six },
       { name: "twitter:image", content: img.parade2026Six },
     ],
