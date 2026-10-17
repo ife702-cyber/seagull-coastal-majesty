@@ -193,8 +193,8 @@ function Home() {
               A Carnival Calabar band of performance, costume, culture and community. Since 2004.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <a href="#seagull" className="group inline-flex items-center justify-center gap-3 bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
-                Explore Seagull <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              <a {...VOTING_LINK_PROPS} className="group inline-flex items-center justify-center gap-3 bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
+                Vote for Seagull <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
               <Link to="/join" className="inline-flex items-center justify-center border border-ivory/60 px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:border-gold-bright hover:text-gold-bright">
                 Join the Band
