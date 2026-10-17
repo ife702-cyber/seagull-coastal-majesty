@@ -1,8 +1,8 @@
 # Gallery update roadmap
 
 ## Live official voting
-- [ ] Replace outdated public voting messages and connect all voting actions to the exact official URL.
-- [ ] Verify voting links, new-tab behavior, and the live voting page on desktop and mobile.
+- [x] Replace outdated public voting messages and connect all voting actions to the exact official URL.
+- [x] Verify voting links, new-tab behavior, and the live voting page on desktop and mobile.
 
 ## Membership informational card stack
 - [x] Replace the mistaken photo deck with the eight existing registration information cards, preserving all text and links.
