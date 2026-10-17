@@ -80,11 +80,11 @@ export type QuoteSettings = { quote: string; attribution: string };
 export const settingDefaults: Record<string, unknown> = {
   vote: {
     fee_naira: 100,
-    status: "open",
+    status: "coming_soon",
     platform_name: "the official Carnival Calabar platform",
     widget_embed_url: "",
     opens_note:
-      "Voting is live. Support Seagull Band on the official Carnival Calabar voting platform.",
+      "Voting hasn't started yet. When voting opens, the official voting link will be available on the Seagull voting page.",
   } satisfies VoteSettings,
   countdown: {
     label: "Carnival Calabar 2026",
