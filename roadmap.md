@@ -1,8 +1,10 @@
 # Gallery update roadmap
 
-## Live official voting
-- [x] Replace outdated public voting messages and connect all voting actions to the exact official URL.
-- [x] Verify voting links, new-tab behavior, and the live voting page on desktop and mobile.
+## Voting journey rework (Oct 17)
+- [x] Hero CTA "Vote for Seagull" now opens the internal /vote voting page.
+- [x] /vote page states voting hasn't started and carries the official voting link in a new tab.
+- [x] Remove "voting is live" / "vote now" wording across homepage, navigation, footer and site search.
+- [x] Verify the voting flow and responsiveness on desktop and mobile.
 
 ## Membership informational card stack
 - [x] Replace the mistaken photo deck with the eight existing registration information cards, preserving all text and links.
