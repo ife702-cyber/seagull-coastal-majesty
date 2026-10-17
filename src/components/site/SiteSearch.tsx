@@ -25,7 +25,7 @@ const pages = [
   { to: "/gallery/biporal-banana-island", label: "BIPORAL Gallery", keywords: "banana island lagos" },
   { to: "/stories/biporal-banana-island", label: "BIPORAL Story", keywords: "banana island lagos" },
   { to: "/join", label: "Join the Band", keywords: "register membership costume" },
-  { to: OFFICIAL_VOTING_URL, label: "Vote Seagull", keywords: "voting official Carnival Calabar" },
+  { to: "/vote", label: "Vote Seagull", keywords: "voting official Carnival Calabar voting page" },
   { to: "/sponsorship", label: "Sponsorship", keywords: "partner proposal" },
   { to: "/shop", label: "Shop", keywords: "merch" },
   { to: "/news", label: "News", keywords: "press articles" },
