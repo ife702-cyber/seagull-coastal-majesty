@@ -14,6 +14,8 @@ import { img } from "@/assets/images";
 import { HeroFilm } from "@/components/site/HeroFilm";
 import { carnivalOriginals } from "@/assets/carnival-originals";
 import { MEMBERSHIP_COUNT, MEMBERSHIP_LABEL } from "@/content/membership";
+import { OFFICIAL_VOTING_URL, VOTING_LINK_PROPS } from "@/content/voting";
+import { Button } from "@/components/ui/button";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { CarnivalRibbon } from "@/components/site/CarnivalRibbon";
@@ -201,9 +203,9 @@ function Home() {
           </div>
         </div>
 
-        <Link to="/vote" className="absolute bottom-8 left-6 md:left-16 lg:left-24 z-10 hidden md:inline-flex text-[10px] uppercase tracking-[0.35em] text-ivory/75 hover:text-gold-bright">
-          Voting opens soon
-        </Link>
+        <a {...VOTING_LINK_PROPS} className="absolute bottom-8 left-6 md:left-16 lg:left-24 z-10 hidden md:inline-flex text-[10px] uppercase tracking-[0.35em] text-ivory/75 hover:text-gold-bright">
+          Vote for Seagull Band
+        </a>
       </section>
 
       {/* Campaign signature */}
@@ -327,15 +329,15 @@ function Home() {
             <img src={img.parade2026Two} alt="Seagull Band performer in crimson plumes on the parade route" loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
           </div>
           <div className="md:col-span-7">
-            <span className="eyebrow !text-gold-bright">Voting opens soon</span>
+            <span className="eyebrow !text-gold-bright">Vote for Seagull Band</span>
             <h2 id="vote-explainer" className="mt-6 font-display text-4xl leading-[1.05] text-ivory text-balance md:text-6xl">
               Your vote can carry Seagull further.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/90 md:text-lg">
-              Seagull Band will take part in the Carnival Calabar Digital Voting initiative, where the public can show support for their band. Voting happens on the official Carnival Calabar platform, not on this website.
+              Support Seagull Band in the official Carnival Calabar digital voting. Voting is live on the official Carnival Calabar platform, not on this website.
             </p>
             <ol className="mt-8 grid gap-4 sm:grid-cols-3">
-              {["Get notified when voting opens", "Vote for Seagull Band on the official platform", "Share with friends and family"].map((s, i) => (
+              {["Open the official voting page", "Vote for Seagull Band on the official platform", "Share with friends and family"].map((s, i) => (
                 <li key={s} className="border-t border-ivory/30 pt-5">
                   <div className="font-display text-3xl text-gold-bright">0{i + 1}</div>
                   <p className="mt-2 text-sm leading-snug text-ivory">{s}</p>
@@ -343,9 +345,9 @@ function Home() {
               ))}
             </ol>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
-              <Link to="/vote" style={{ color: "#8B1E2D", backgroundColor: "#FAF8F5" }} className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-medium transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-crimson">
-                Get notified when voting opens <ArrowRight className="h-4 w-4" />
-              </Link>
+              <Button asChild className="h-auto whitespace-normal rounded-none bg-ivory px-8 py-4 text-crimson shadow-none hover:bg-ivory/90 focus-visible:ring-gold-bright">
+                <a {...VOTING_LINK_PROPS}>VOTE FOR SEAGULL <ArrowRight className="h-4 w-4" /></a>
+              </Button>
               <Link to="/about" className="inline-flex items-center gap-2 text-sm font-medium text-ivory underline-offset-4 hover:text-gold-bright hover:underline">
                 Discover our story <ArrowRight className="h-4 w-4" />
               </Link>
@@ -365,14 +367,23 @@ function Home() {
             {[
               { k: "Members", title: "Join the band", body: "Dance, design or volunteer for the Carnival Calabar season, at home or from the diaspora.", to: "/join" as const },
               { k: "Organisations", title: "Partner with us", body: "Explore sponsorship and cultural collaboration, and request our partnership proposal.", to: "/sponsorship" as const },
-              { k: "Everyone", title: "Vote and follow", body: "Voting has not opened yet. Ask to be notified when it does.", to: "/vote" as const },
+              { k: "Everyone", title: "Vote and follow", body: "Vote for Seagull Band on the official Carnival Calabar platform and follow our journey.", to: OFFICIAL_VOTING_URL },
             ].map((c) => (
+              c.to === OFFICIAL_VOTING_URL ? (
+              <a key={c.title} {...VOTING_LINK_PROPS} className="group grid grid-cols-12 items-center gap-4 py-8 md:py-10">
+                <span className="col-span-12 md:col-span-2 eyebrow">{c.k}</span>
+                <span className="col-span-10 md:col-span-4 font-display text-3xl md:text-5xl text-crimson transition group-hover:translate-x-2">{c.title}</span>
+                <span className="hidden md:block md:col-span-5 text-foreground/70 leading-relaxed">{c.body}</span>
+                <ArrowRight className="col-span-2 md:col-span-1 justify-self-end h-6 w-6 text-carnival transition group-hover:translate-x-1" />
+              </a>
+              ) : (
               <Link key={c.title} to={c.to} className="group grid grid-cols-12 items-center gap-4 py-8 md:py-10">
                 <span className="col-span-12 md:col-span-2 eyebrow">{c.k}</span>
                 <span className="col-span-10 md:col-span-4 font-display text-3xl md:text-5xl text-crimson transition group-hover:translate-x-2">{c.title}</span>
                 <span className="hidden md:block md:col-span-5 text-foreground/70 leading-relaxed">{c.body}</span>
                 <ArrowRight className="col-span-2 md:col-span-1 justify-self-end h-6 w-6 text-carnival transition group-hover:translate-x-1" />
               </Link>
+              )
             ))}
           </div>
         </div>

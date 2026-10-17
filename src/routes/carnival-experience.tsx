@@ -11,6 +11,8 @@ export const Route = createFileRoute("/carnival-experience")({
       { name: "description", content: "Inside Seagull Band's Carnival Calabar experience: the 2026 theme Rethinking Our Collective Destiny, costume studios, choreography, and the road march that turns Calabar into Africa's Biggest Street Party." },
       { property: "og:title", content: "Carnival Experience: Seagull Band" },
       { property: "og:description", content: "The 2026 theme, the costumes, the choreography, and the road march." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: img.parade },
       { name: "twitter:image", content: img.parade },
     ],

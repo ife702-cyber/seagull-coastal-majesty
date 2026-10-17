@@ -16,6 +16,7 @@
 - Assistant conversations are stored server-side only (no public read access); visitors are identified by a random conversation ID kept in their browser.
 - Keep unconfirmed partnership records in a dedicated non-public content module, never imported by public pages or assistant knowledge, so records survive removal without leaking claims into answers.
 - Public membership counters use the shared membership constant so verified count corrections stay consistent.
+- Public voting actions use shared voting link constants from the content module so every location has one exact destination and consistent new-tab behavior.
 - Inner pages set their mood via the PageHeader `tone` prop (costume-colour tokens in styles.css); keep shared typography, ribbon and layout so the brand stays cohesive.
 - The membership journey deck cycles its eight existing informational steps independently of all image collections; keeping the step text and links on the cards preserves the registration workflow.
 - Videos play through the shared QualityVideo player; extra resolutions are listed only for real lower renditions of full-HD originals, so the quality menu never shows a resolution the file doesn't have.

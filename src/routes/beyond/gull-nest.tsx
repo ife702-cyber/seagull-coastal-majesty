@@ -11,6 +11,8 @@ export const Route = createFileRoute("/beyond/gull-nest")({
       { name: "description", content: "A youth-led incubator for costume design, float building, digital storytelling and AR/VR, mentored by Seagull's masters." },
       { property: "og:title", content: "The Gull Nest Creative Incubator" },
       { property: "og:description", content: "Costume, floats, digital storytelling, AR/VR and youth mentorship." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: img.parade2026Three },
       { name: "twitter:image", content: img.parade2026Three },
     ],
