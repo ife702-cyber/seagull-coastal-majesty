@@ -4,7 +4,7 @@
 - [x] Hero CTA "Vote for Seagull" now opens the internal /vote voting page.
 - [x] /vote page states voting hasn't started and carries the official voting link in a new tab.
 - [x] Remove "voting is live" / "vote now" wording across homepage, navigation, footer and site search.
-- [ ] Verify the voting flow and responsiveness on desktop and mobile.
+- [x] Verify the voting flow and responsiveness on desktop and mobile.
 
 ## Membership informational card stack
 - [x] Replace the mistaken photo deck with the eight existing registration information cards, preserving all text and links.
