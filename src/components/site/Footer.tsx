@@ -4,7 +4,6 @@ import { socialLinks } from "@/lib/social";
 import { SeagullLogo } from "./Logo";
 import { TikTokIcon } from "./TikTokIcon";
 import { XIcon } from "./XIcon";
-import { VOTING_LINK_PROPS } from "@/content/voting";
 
 
 export function Footer() {

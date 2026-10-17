@@ -10,7 +10,6 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { sortedArticles, articleHref } from "@/content/articles";
-import { OFFICIAL_VOTING_URL } from "@/content/voting";
 
 const pages = [
   { to: "/", label: "Home", keywords: "start landing" },
