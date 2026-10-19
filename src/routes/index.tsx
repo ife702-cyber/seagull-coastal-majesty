@@ -166,9 +166,9 @@ function Home() {
       {/* ============ HERO CAMPAIGN ============ */}
       <section className="relative flex w-full flex-col overflow-hidden bg-charcoal md:block md:h-dvh md:min-h-[680px]">
         {/* Phone: one continuous photograph — the copy overlays its lower area */}
-        <div className="relative h-[calc(68svh+18rem)] min-h-[700px] max-h-[1050px] w-full md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-0">
+        <div className="relative h-[620px] min-h-[540px] max-h-[88svh] w-full md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-0">
           <HeroFilm />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] bg-gradient-to-t from-black/80 via-black/45 to-transparent md:hidden" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-black/75 via-black/35 to-transparent md:hidden" />
         </div>
         {/* Strategic gradients: dark only where the type sits, photography stays vivid */}
         <div className="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
