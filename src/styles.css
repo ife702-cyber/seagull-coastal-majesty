@@ -216,8 +216,9 @@
 
 /* Soft halo so phone hero copy stays readable over bright photography. */
 @utility text-hero-shadow {
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.7);
 }
+
 
 
 @keyframes float-up {

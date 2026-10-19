@@ -168,7 +168,7 @@ function Home() {
         {/* Phone: one continuous photograph — the copy overlays its lower area */}
         <div className="relative h-[68svh] min-h-[420px] max-h-[760px] w-full md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-0">
           <HeroFilm />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[80%] bg-gradient-to-t from-black/70 via-black/35 to-transparent md:hidden" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] bg-gradient-to-t from-black/80 via-black/45 to-transparent md:hidden" />
         </div>
         {/* Strategic gradients: dark only where the type sits, photography stays vivid */}
         <div className="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
