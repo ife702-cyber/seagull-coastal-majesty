@@ -164,42 +164,44 @@ function Home() {
       <main>
 
       {/* ============ HERO CAMPAIGN ============ */}
-      <section className="relative h-dvh min-h-[680px] w-full overflow-hidden">
-        <HeroFilm />
+      <section className="relative flex w-full flex-col overflow-hidden bg-charcoal md:block md:h-dvh md:min-h-[680px]">
+        {/* Phone: the photograph gets its own uncovered frame; text sits beneath it */}
+        <div className="relative h-[68svh] min-h-[420px] max-h-[760px] w-full md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-0">
+          <HeroFilm />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-charcoal to-transparent md:hidden" />
+        </div>
         {/* Strategic gradients: dark only where the type sits, photography stays vivid */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-40 bg-gradient-to-b from-black/45 to-transparent" />
 
-        <div className="relative z-10 flex h-full items-end pb-24 md:items-center md:pb-0 px-6 sm:px-8 md:px-16 lg:px-24">
+        <div className="relative z-10 flex items-end px-5 pb-9 pt-1 sm:px-8 md:h-full md:items-center md:pb-0 md:pt-0 md:px-16 lg:px-24">
           <div className="reveal w-full max-w-4xl">
-            <div className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.35em] text-ivory/85">
-              Carnival Calabar · Cross River State · Nigeria
-            </div>
-            <h1 className="mt-5 font-display font-medium leading-[0.88] text-ivory">
-<span className="block text-ivory-hero text-[clamp(1.95rem,6.6vw,5.4rem)] tracking-[-0.02em]">Seagull</span>
-              <span className="mt-1 block text-[clamp(1rem,2.9vw,2.3rem)] italic text-gold-hero">— For Show</span>
+            <h1 className="font-display font-medium leading-[0.9] text-ivory">
+              <span className="block text-ivory-hero text-[1.85rem] sm:text-[clamp(1.95rem,6.6vw,5.4rem)] tracking-[-0.02em]">Seagull</span>
+              <span className="mt-0.5 block text-[0.95rem] sm:text-[clamp(1rem,2.9vw,2.3rem)] italic text-gold-hero">— For Show</span>
             </h1>
-            <div className="mt-8 md:mt-10 flex items-stretch gap-5 max-w-xl">
+            <div className="mt-4 md:mt-10 flex items-stretch gap-3 md:gap-5 max-w-xl">
               <span className="w-px bg-gold-bright" />
               <div>
-                <div className="text-[10px] uppercase tracking-[0.4em] text-gold-bright">The 2026 Theme</div>
-                <p className="mt-2 font-display text-2xl sm:text-3xl md:text-4xl leading-tight text-ivory text-balance">
+                <div className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] md:tracking-[0.4em] text-gold-bright">The 2026 Theme</div>
+                <p className="mt-1 md:mt-2 font-display text-lg sm:text-3xl md:text-4xl leading-snug md:leading-tight text-ivory text-balance">
                   Rethinking Our Collective Destiny
                 </p>
               </div>
             </div>
-            <p className="mt-6 max-w-md text-sm md:text-base text-ivory/85 leading-relaxed">
+            <p className="mt-3 md:mt-6 max-w-[19rem] md:max-w-md text-[13px] md:text-base text-ivory/75 md:text-ivory/85 leading-normal md:leading-relaxed">
               A Carnival Calabar band of performance, costume, culture and community. Since 2004.
             </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Link to="/vote" className="group inline-flex items-center justify-center gap-3 bg-ivory px-9 py-4 text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
+            <div className="mt-5 md:mt-8 flex flex-row gap-2.5 sm:gap-4">
+              <Link to="/vote" className="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 bg-ivory px-4 py-3 text-[13px] md:flex-none md:gap-3 md:px-9 md:py-4 md:text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
                 Vote for Seagull <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
-              <Link to="/join" className="inline-flex items-center justify-center border border-ivory/60 px-8 py-4 text-sm font-medium tracking-wide text-ivory transition hover:border-gold-bright hover:text-gold-bright">
+              <Link to="/join" className="inline-flex min-h-11 flex-1 items-center justify-center border border-ivory/60 px-4 py-3 text-[13px] md:flex-none md:px-8 md:py-4 md:text-sm font-medium tracking-wide text-ivory transition hover:border-gold-bright hover:text-gold-bright">
                 Join the Band
               </Link>
             </div>
           </div>
+        </div>
         </div>
 
         <Link to="/vote" className="absolute bottom-8 left-6 md:left-16 lg:left-24 z-10 hidden md:inline-flex text-[10px] uppercase tracking-[0.35em] text-ivory/75 hover:text-gold-bright">
