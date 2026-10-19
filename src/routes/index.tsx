@@ -174,7 +174,7 @@ function Home() {
         <div className="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-40 bg-gradient-to-b from-black/45 to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-0 z-10 flex items-end px-5 pb-[5.25rem] pt-1 sm:px-8 md:inset-auto md:relative md:h-full md:items-center md:px-16 md:pb-0 md:pt-0 lg:px-24">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end px-5 pb-[5.25rem] pt-1 sm:px-8 md:inset-auto md:relative md:h-full md:items-center md:px-16 md:pb-0 md:pt-0 lg:px-24">
           <div className="reveal w-full max-w-4xl">
             <h1 className="font-display font-medium leading-[0.9] text-ivory">
               <span className="block text-ivory-hero text-[1.85rem] sm:text-[clamp(1.95rem,6.6vw,5.4rem)] tracking-[-0.02em]">Seagull</span>
@@ -193,10 +193,10 @@ function Home() {
               A Carnival Calabar band of performance, costume, culture and community. Since 2004.
             </p>
             <div className="mt-5 md:mt-8 flex flex-row gap-2.5 sm:gap-4">
-              <Link to="/vote" className="group inline-flex min-h-11 flex-1 items-center justify-center gap-2 bg-ivory px-4 py-3 text-[13px] md:flex-none md:gap-3 md:px-9 md:py-4 md:text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
+              <Link to="/vote" className="pointer-events-auto group inline-flex min-h-11 flex-1 items-center justify-center gap-2 bg-ivory px-4 py-3 text-[13px] md:flex-none md:gap-3 md:px-9 md:py-4 md:text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
                 Vote for Seagull <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
-              <Link to="/join" className="inline-flex min-h-11 flex-1 items-center justify-center border border-ivory/60 px-4 py-3 text-[13px] md:flex-none md:px-8 md:py-4 md:text-sm font-medium tracking-wide text-ivory transition hover:border-gold-bright hover:text-gold-bright">
+              <Link to="/join" className="pointer-events-auto inline-flex min-h-11 flex-1 items-center justify-center border border-ivory/60 px-4 py-3 text-[13px] md:flex-none md:px-8 md:py-4 md:text-sm font-medium tracking-wide text-ivory transition hover:border-gold-bright hover:text-gold-bright">
                 Join the Band
               </Link>
             </div>
