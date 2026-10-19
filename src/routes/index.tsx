@@ -165,16 +165,16 @@ function Home() {
 
       {/* ============ HERO CAMPAIGN ============ */}
       <section className="relative flex w-full flex-col overflow-hidden bg-charcoal md:block md:h-dvh md:min-h-[680px]">
-        {/* Phone: the photograph gets its own uncovered frame; text sits beneath it */}
+        {/* Phone: one continuous photograph — the copy overlays its lower area */}
         <div className="relative h-[68svh] min-h-[420px] max-h-[760px] w-full md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-0">
           <HeroFilm />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-charcoal to-transparent md:hidden" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/60 via-black/25 to-transparent md:hidden" />
         </div>
         {/* Strategic gradients: dark only where the type sits, photography stays vivid */}
         <div className="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-40 bg-gradient-to-b from-black/45 to-transparent" />
 
-        <div className="relative z-10 flex items-end px-5 pb-9 pt-1 sm:px-8 md:h-full md:items-center md:pb-0 md:pt-0 md:px-16 lg:px-24">
+        <div className="absolute inset-x-0 bottom-0 z-10 flex items-end px-5 pb-[5.25rem] pt-1 sm:px-8 md:inset-auto md:relative md:h-full md:items-center md:px-16 md:pb-0 md:pt-0 lg:px-24">
           <div className="reveal w-full max-w-4xl">
             <h1 className="font-display font-medium leading-[0.9] text-ivory">
               <span className="block text-ivory-hero text-[1.85rem] sm:text-[clamp(1.95rem,6.6vw,5.4rem)] tracking-[-0.02em]">Seagull</span>
@@ -208,14 +208,6 @@ function Home() {
         </Link>
       </section>
 
-      {/* Campaign signature */}
-      <div className="border-b border-border/60 bg-[color:var(--ivory-deep)] text-foreground/70">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-[10px] sm:text-[11px] uppercase tracking-[0.4em]">
-          <span className="text-crimson">Seagull <span className="text-carnival">— For Show</span></span>
-          <span className="hidden sm:inline">Carnival Calabar · 2026</span>
-          <span>Since 2004</span>
-        </div>
-      </div>
 
       {/* ============ OUR STORY: one editorial story ============ */}
       <section id="seagull" className="scroll-mt-20 bg-ivory">

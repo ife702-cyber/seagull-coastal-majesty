@@ -30,7 +30,7 @@ function ExternalOrInternal({
   );
 }
 
-/** Last Week at Seagull: the latest featured update, told as an editorial story. */
+/** This Week at Seagull: the latest featured update, told as an editorial story. */
 export function ThisWeekSection() {
   const { data: updates } = useSiteContent("weekly_update");
   const { data: quote } = useSiteSetting<QuoteSettings>("quote_of_the_week");
@@ -38,7 +38,7 @@ export function ThisWeekSection() {
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-      <div className="eyebrow">Last Week at Seagull</div>
+      <div className="eyebrow">This Week at Seagull</div>
       <h2 className="mt-4 font-display text-[2rem] sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance max-w-3xl">
         What the band was up to.
       </h2>
