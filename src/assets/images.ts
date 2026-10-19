@@ -97,5 +97,5 @@ export const img = {
 };
 
 // Homepage and Gallery always read the same complete, growing collection.
-export const heroSlides = originalGalleryPhotos.map((photo) => ({ ...photo, focus: "50% 45%" }));
+export const heroSlides = originalGalleryPhotos.map((photo) => ({ ...photo, focus: photo.height > photo.width ? "50% 28%" : "50% 40%" }));
 
