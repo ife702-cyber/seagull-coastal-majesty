@@ -49,3 +49,9 @@
 - [x] Append the new video to the Gallery without altering existing items.
 - [x] Verify homepage, social sections and Gallery video on desktop and mobile.
 - [x] Reduce the hero wordmark again on desktop and mobile and lift it off busy photography.
+
+## Phone hero cleanup (Oct 19)
+- [x] Let the photograph run behind the hero copy on phones; swap the solid charcoal block for a subtle transparent gradient plus a soft text halo.
+- [x] Remove the SEAGULL — FOR SHOW / CARNIVAL CALABAR · 2026 / SINCE 2004 strip so the homepage flows straight from hero into Our Story.
+- [x] Rename "Last Week at Seagull" to "This Week at Seagull" on the homepage and in the editor labels.
+- [x] Keep the hero CTA on the internal /vote page; verify swipe, arrows, buttons, legibility and overflow at 320/375/390 and desktop.
