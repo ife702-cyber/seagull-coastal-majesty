@@ -202,7 +202,6 @@ function Home() {
             </div>
           </div>
         </div>
-        </div>
 
         <Link to="/vote" className="absolute bottom-8 left-6 md:left-16 lg:left-24 z-10 hidden md:inline-flex text-[10px] uppercase tracking-[0.35em] text-ivory/75 hover:text-gold-bright">
           Vote for Seagull Band
