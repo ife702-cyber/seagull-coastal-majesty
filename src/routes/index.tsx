@@ -168,7 +168,7 @@ function Home() {
         {/* Phone: one continuous photograph — the copy overlays its lower area */}
         <div className="relative h-[68svh] min-h-[420px] max-h-[760px] w-full md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-0">
           <HeroFilm />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/60 via-black/25 to-transparent md:hidden" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[80%] bg-gradient-to-t from-black/70 via-black/35 to-transparent md:hidden" />
         </div>
         {/* Strategic gradients: dark only where the type sits, photography stays vivid */}
         <div className="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-r md:from-black/75 md:via-black/30 md:to-transparent" />
@@ -183,13 +183,13 @@ function Home() {
             <div className="mt-4 md:mt-10 flex items-stretch gap-3 md:gap-5 max-w-xl">
               <span className="w-px bg-gold-bright" />
               <div>
-                <div className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] md:tracking-[0.4em] text-gold-bright">The 2026 Theme</div>
-                <p className="mt-1 md:mt-2 font-display text-lg sm:text-3xl md:text-4xl leading-snug md:leading-tight text-ivory text-balance">
+                <div className="text-hero-shadow md:[text-shadow:none] text-[9px] md:text-[10px] uppercase tracking-[0.3em] md:tracking-[0.4em] text-gold-bright">The 2026 Theme</div>
+                <p className="text-hero-shadow md:[text-shadow:none] mt-1 md:mt-2 font-display text-lg sm:text-3xl md:text-4xl leading-snug md:leading-tight text-ivory text-balance">
                   Rethinking Our Collective Destiny
                 </p>
               </div>
             </div>
-            <p className="mt-3 md:mt-6 max-w-[19rem] md:max-w-md text-[13px] md:text-base text-ivory/75 md:text-ivory/85 leading-normal md:leading-relaxed">
+            <p className="text-hero-shadow md:[text-shadow:none] mt-3 md:mt-6 max-w-[19rem] md:max-w-md text-[13px] md:text-base text-ivory/75 md:text-ivory/85 leading-normal md:leading-relaxed">
               A Carnival Calabar band of performance, costume, culture and community. Since 2004.
             </p>
             <div className="mt-5 md:mt-8 flex flex-row gap-2.5 sm:gap-4">
