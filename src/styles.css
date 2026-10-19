@@ -322,8 +322,8 @@ footer a:focus-visible {
    feathers into the blurred continuation, so there is no hard cut line. */
 @media (max-width: 767px) {
   .hero-photo {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 86%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0, #000 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 92%, transparent 100%);
   }
 }
 @keyframes hero-progress { from { width: 0; } to { width: 100%; } }
