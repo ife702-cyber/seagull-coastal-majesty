@@ -55,3 +55,4 @@
 - [x] Remove the SEAGULL — FOR SHOW / CARNIVAL CALABAR · 2026 / SINCE 2004 strip so the homepage flows straight from hero into Our Story.
 - [x] Rename "Last Week at Seagull" to "This Week at Seagull" on the homepage and in the editor labels.
 - [x] Keep the hero CTA on the internal /vote page; verify swipe, arrows, buttons, legibility and overflow at 320/375/390 and desktop.
+- [x] Restore the previous taller phone hero so the photo and all hero copy have room, keeping the photo behind the copy and Our Story directly after.
