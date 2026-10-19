@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Play, X } from "lucide-react";
 import { biporalMedia } from "@/assets/biporal";
+import { dryRunVideos } from "@/assets/dry-run";
 import galleryAddition from "@/assets/seagull-gallery-addition.mp4.asset.json";
 import galleryAdditionPoster from "@/assets/seagull-gallery-addition-poster.jpg.asset.json";
 import { img } from "@/assets/images";
@@ -54,7 +55,7 @@ type Item = {
 };
 
 type Section = {
-  group: "Carnival Calabar" | "BIPORAL × Seagull Band" | "Seagull Moments";
+  group: "Carnival Calabar" | "First Carnival Dry Run" | "BIPORAL × Seagull Band" | "Seagull Moments";
   eyebrow: string;
   title: string;
   items: Item[];
@@ -114,7 +115,7 @@ const bi = (src: string, caption: string, span = "row-span-2"): Item => ({ type:
 const biporalSections: Section[] = [
   {
     group: "BIPORAL × Seagull Band",
-    eyebrow: "Banana Island, Lagos",
+    eyebrow: "Previous event · Banana Island, Lagos",
     title: "BIPORAL Films",
     items: [
       bv(bp.featured, bp.featuredPoster, "The full Seagull Band performance at BIPORAL.", "col-span-2 row-span-2"),
@@ -134,7 +135,7 @@ const biporalSections: Section[] = [
   },
   {
     group: "BIPORAL × Seagull Band",
-    eyebrow: "Banana Island, Lagos",
+    eyebrow: "Previous event · Banana Island, Lagos",
     title: "BIPORAL Photographs",
     items: [
       bi(bp.hero, "The Seagull King and Queen at BIPORAL.", "col-span-2 row-span-2"),
@@ -146,8 +147,15 @@ const biporalSections: Section[] = [
   },
 ];
 
-// BIPORAL media appended after Carnival Calabar, before the archive.
-const sections: Section[] = [...baseSections.slice(0, 3), ...biporalSections, ...baseSections.slice(3)];
+const dryRunSection: Section = {
+  group: "First Carnival Dry Run",
+  eyebrow: "Big Qua Shopping Mall, Calabar",
+  title: "The First Dry Run",
+  items: dryRunVideos.map((v) => ({ type: "video", src: v.src, poster: v.poster, alt: v.caption, caption: v.caption, credit: "Video: Seagull Band, Carnival Calabar dry run", span: "row-span-2" })),
+};
+
+// Current dry run leads; BIPORAL (previous event) follows Carnival Calabar, before the archive.
+const sections: Section[] = [dryRunSection, ...baseSections.slice(0, 3), ...biporalSections, ...baseSections.slice(3)];
 const allItems = sections.flatMap((section) => section.items);
 
 // Third-party procession films hosted on YouTube. Not produced by Seagull Band.
@@ -211,7 +219,7 @@ function Gallery() {
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/35 to-charcoal/10" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 hidden w-1/4 bg-gradient-to-r from-charcoal to-transparent md:block" style={{ left: "50%" }} />
           <div className="relative flex min-h-[38rem] flex-col justify-end p-6 sm:p-10 md:min-h-[44rem] md:p-14">
-            <div className="eyebrow !text-gold">Featured</div>
+            <div className="eyebrow !text-gold">Previous event</div>
             <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.95] text-ivory sm:text-6xl lg:text-8xl">BIPORAL × SEAGULL BAND</h1>
             <p className="mt-5 font-display text-2xl text-ivory sm:text-3xl">When the Carnival Came to Banana Island</p>
             <p className="mt-3 text-sm text-ivory/80">Banana Island, Lagos · 3rd of October, 2026</p>
