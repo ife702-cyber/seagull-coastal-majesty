@@ -70,7 +70,7 @@ export function HeroFilm() {
           alt=""
           fetchPriority={index === active ? "high" : "low"}
           decoding="async"
-          style={{ objectPosition: photo.height > photo.width ? "50% 6%" : "50% 14%" }}
+          style={{ objectPosition: photo.height > photo.width ? "50% 0%" : "50% 4%" }}
           className="hero-photo absolute inset-0 h-full w-full object-contain"
         />
       </div>)}
