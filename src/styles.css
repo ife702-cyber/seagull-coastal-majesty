@@ -318,9 +318,13 @@ footer a:focus-visible {
 .hero-backdrop { filter: blur(26px) saturate(1.1) brightness(0.6); transform: scale(1.14); }
 /* Feather the photograph's own edges so it melts into the blurred continuation
    instead of ending on a hard line. */
-.hero-photo {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 89%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 5%, #000 89%, transparent 100%);
+/* On phones the photograph sits at the top of the frame and its lower edge
+   feathers into the blurred continuation, so there is no hard cut line. */
+@media (max-width: 767px) {
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 86%, transparent 100%);
+  }
 }
 @keyframes hero-progress { from { width: 0; } to { width: 100%; } }
 .hero-progress { animation: hero-progress 7s linear forwards; }

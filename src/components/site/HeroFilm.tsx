@@ -64,7 +64,7 @@ export function HeroFilm() {
           className="hero-backdrop absolute inset-0 h-full w-full object-cover"
         />
         {/* The entire photograph, at its own proportions, never scaled up. */}
-        <div className="absolute inset-0 flex items-start justify-center pt-4 md:items-center md:pt-0">
+        <div className="absolute inset-0 flex items-start justify-center md:items-center">
           <img
             data-photo-src={photo.src}
             src={loaded.has(index) || index === active ? photo.src : undefined}
