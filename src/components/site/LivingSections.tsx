@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Play, Quote, Sparkles } from "lucide-react";
 import { useSiteContent, useSiteSetting, type QuoteSettings, type SiteContent } from "@/lib/site-content";
 import { img } from "@/assets/images";
-import { biporalMedia } from "@/assets/biporal";
+import { dryRunEvent, dryRunVideos } from "@/assets/dry-run";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 function ExternalOrInternal({
@@ -34,7 +34,7 @@ function ExternalOrInternal({
 export function ThisWeekSection() {
   const { data: updates } = useSiteContent("weekly_update");
   const { data: quote } = useSiteSetting<QuoteSettings>("quote_of_the_week");
-  const [filmOpen, setFilmOpen] = useState(false);
+  const [film, setFilm] = useState<number | null>(null);
 
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
@@ -47,17 +47,17 @@ export function ThisWeekSection() {
         <div>
           <button
             type="button"
-            onClick={() => setFilmOpen(true)}
-            aria-label="Play the King and Queen film from BIPORAL"
+            onClick={() => setFilm(0)}
+            aria-label="Play the Carnival dry run film"
             className="group relative block w-full cursor-pointer overflow-hidden rounded-3xl ring-1 ring-border/40 text-left"
           >
             <div className="aspect-[4/3] sm:aspect-[5/4]">
               <img
-                src={biporalMedia.hero}
-                alt="Seagull Band King and Queen in ceremonial red and gold costumes at BIPORAL, Banana Island"
+                src={dryRunVideos[0].poster}
+                alt="Seagull Band dancer in red costume and feathered headdress at the Carnival dry run in Calabar"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.025]"
+                className="h-full w-full object-cover object-[50%_30%] transition duration-700 group-hover:scale-[1.025]"
               />
             </div>
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,16,24,0.35),transparent_45%)]" />
@@ -65,61 +65,67 @@ export function ThisWeekSection() {
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-crimson/90 ring-1 ring-ivory/30 transition group-hover:scale-110">
                 <Play className="h-4 w-4 fill-current" />
               </span>
-              Film and story
+              Watch the dry run
             </span>
           </button>
-          <Dialog open={filmOpen} onOpenChange={setFilmOpen}>
+          <Dialog open={film !== null} onOpenChange={(o) => !o && setFilm(null)}>
             <DialogContent className="max-w-sm border-none bg-transparent p-0 shadow-none sm:max-w-md">
-              <DialogTitle className="sr-only">King and Queen at BIPORAL</DialogTitle>
-              <QualityVideo
-                src={biporalMedia.latest.kingQueenCandid.src}
-                poster={biporalMedia.latest.kingQueenCandid.poster}
-                controls
-                autoPlay
-                playsInline
-                className="aspect-[9/16] w-full rounded-2xl object-cover ring-1 ring-border/40"
-              />
+              <DialogTitle className="sr-only">First Carnival Dry Run</DialogTitle>
+              {film !== null && (
+                <QualityVideo
+                  key={film}
+                  src={dryRunVideos[film].src}
+                  poster={dryRunVideos[film].poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="aspect-[9/16] w-full rounded-2xl object-cover ring-1 ring-border/40"
+                />
+              )}
             </DialogContent>
           </Dialog>
-          <div className="mt-3 grid grid-cols-3 gap-3" aria-hidden>
-            {[biporalMedia.latest.queenGuest, biporalMedia.stage[0], biporalMedia.stage[3]].map((image) => (
-              <img
-                key={image}
-                src={image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="aspect-square h-full w-full rounded-2xl object-cover ring-1 ring-border/30"
-              />
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => setFilm(1)}
+            aria-label="Play the second Carnival dry run film"
+            className="group relative mt-3 block w-full overflow-hidden rounded-2xl ring-1 ring-border/30"
+          >
+            <img
+              src={dryRunVideos[1].poster}
+              alt="Seagull Band dancers on the route at the Carnival dry run"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/7] h-full w-full object-cover object-[50%_35%]"
+            />
+            <span className="absolute bottom-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-crimson/90 text-ivory ring-1 ring-ivory/30">
+              <Play className="h-3.5 w-3.5 fill-current" />
+            </span>
+          </button>
         </div>
 
         <div className="lg:pl-4">
-          <div className="eyebrow !text-carnival">Last Week · 3rd of October, 2026</div>
-          <h3 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance">
-            BIPORAL × SEAGULL BAND
+          <div className="eyebrow !text-carnival">Current Activity · Carnival Calabar</div>
+          <h3 className="mt-4 font-display text-3xl sm:text-4xl md:text-5xl text-crimson leading-[1.08] text-balance uppercase">
+            {dryRunEvent.title}
           </h3>
           <p className="mt-3 font-display text-xl sm:text-2xl leading-snug text-foreground">
-            When the Carnival Came to Banana Island
+            {dryRunEvent.location}
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">Banana Island, Lagos · 3rd of October, 2026</p>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
-            <p>
-              Last week, Seagull Band brought the energy, colour and spectacle of Carnival Calabar
-              to Banana Island for the BIPORAL event.
-            </p>
-            <p>
-              The performance quickly became one of the standout moments of the evening, bringing
-              together music, movement, culture and the unmistakable Seagull spirit.
-            </p>
+            <p>{dryRunEvent.summary}</p>
           </div>
           <Link
-            to="/stories/biporal-banana-island"
+            to="/gallery"
             className="mt-9 inline-flex items-center gap-2 text-sm font-medium tracking-wide text-crimson underline-offset-4 hover:underline"
           >
-            READ THE STORY <ArrowRight className="h-4 w-4" />
+            SEE THE GALLERY <ArrowRight className="h-4 w-4" />
           </Link>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Previously:{" "}
+            <Link to="/stories/biporal-banana-island" className="text-crimson underline-offset-4 hover:underline">
+              BIPORAL × Seagull Band, Banana Island
+            </Link>
+          </p>
         </div>
       </div>
 
