@@ -193,10 +193,10 @@ function Home() {
               A Carnival Calabar band of performance, costume, culture and community. Since 2004.
             </p>
             <div className="mt-5 md:mt-8 flex flex-row gap-2.5 sm:gap-4">
-              <Link to="/vote" className="pointer-events-auto group inline-flex min-h-11 flex-1 items-center justify-center gap-2 bg-ivory px-4 py-3 text-[13px] md:flex-none md:gap-3 md:px-9 md:py-4 md:text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
+              <Link to="/vote" className="hero-cta pointer-events-auto group inline-flex min-h-11 flex-1 items-center justify-center gap-2 bg-ivory px-4 py-3 text-[13px] md:flex-none md:gap-3 md:px-9 md:py-4 md:text-sm font-medium tracking-wide text-crimson transition hover:bg-gold-bright">
                 Vote for Seagull <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </Link>
-              <Link to="/join" className="pointer-events-auto inline-flex min-h-11 flex-1 items-center justify-center border border-ivory/60 px-4 py-3 text-[13px] md:flex-none md:px-8 md:py-4 md:text-sm font-medium tracking-wide text-ivory transition hover:border-gold-bright hover:text-gold-bright">
+              <Link to="/join" className="hero-cta pointer-events-auto inline-flex min-h-11 flex-1 items-center justify-center border border-ivory/60 px-4 py-3 text-[13px] md:flex-none md:px-8 md:py-4 md:text-sm font-medium tracking-wide text-ivory transition hover:border-gold-bright hover:text-gold-bright">
                 Join the Band
               </Link>
             </div>

@@ -365,3 +365,9 @@ footer a:focus-visible {
   main .mt-10 { margin-top: 1.75rem; }
   main .gap-12, main .gap-16 { gap: 2rem; }
 }
+
+/* The smallest phones: keep both hero buttons on one line each. */
+@media (max-width: 380px) {
+  .hero-cta { font-size: 12px; padding-left: 0.65rem; padding-right: 0.65rem; gap: 0.35rem; white-space: nowrap; }
+  .hero-cta svg { width: 13px; height: 13px; }
+}
