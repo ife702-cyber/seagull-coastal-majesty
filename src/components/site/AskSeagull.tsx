@@ -24,6 +24,20 @@ export function AskSeagull() {
   const [open, setOpen] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [initial, setInitial] = useState<UIMessage[] | null>(null);
+  // On short screens the homepage buttons reach the bottom edge, so the
+  // assistant tab stays out of their way until the visitor scrolls past them.
+  const [outOfTheWay, setOutOfTheWay] = useState(false);
+
+  useEffect(() => {
+    const check = () => setOutOfTheWay(window.innerHeight < 700 && window.scrollY < 90);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open || conversationId) return;
@@ -48,7 +62,7 @@ export function AskSeagull() {
 
   return (
     <>
-      <button
+      {(open || !outOfTheWay) && <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close Ask Seagull" : "Ask Seagull a question"}
@@ -56,7 +70,7 @@ export function AskSeagull() {
       >
         {open ? <X className="size-5" /> : <MessageCircleQuestion className="size-5" />}
         <span className="hidden sm:inline">{open ? "Close" : "Ask Seagull"}</span>
-      </button>
+      </button>}
 
       {open && (
         <div
