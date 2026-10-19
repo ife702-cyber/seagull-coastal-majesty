@@ -51,16 +51,29 @@ export function HeroFilm() {
 
   return <>
     <div ref={frame} className="absolute inset-0 overflow-hidden bg-charcoal" aria-hidden="true">
-      {heroSlides.map((photo, index) => <img
+      {heroSlides.map((photo, index) => <div
         key={photo.src}
-        data-photo-src={photo.src}
-        src={loaded.has(index) || index === active ? photo.src : undefined}
-        alt=""
-        fetchPriority={index === active ? "high" : "low"}
-        decoding="async"
-        style={{ objectPosition: photo.focus }}
-        className={`hero-frame absolute inset-0 h-full w-full object-cover ${index === active ? "is-active" : ""}`}
-      />)}
+        className={`hero-slide absolute inset-0 ${index === active ? "is-active" : ""}`}
+      >
+        <img
+          src={loaded.has(index) || index === active ? photo.src : undefined}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          style={{ objectPosition: photo.focus }}
+          className="hero-backdrop absolute inset-0 h-full w-full object-cover"
+        />
+        {/* The entire photograph, at its own proportions, never scaled up. */}
+        <img
+          data-photo-src={photo.src}
+          src={loaded.has(index) || index === active ? photo.src : undefined}
+          alt=""
+          fetchPriority={index === active ? "high" : "low"}
+          decoding="async"
+          style={{ objectPosition: photo.focus }}
+          className="hero-photo absolute inset-0 h-full w-full object-contain"
+        />
+      </div>)}
     </div>
     <div className="absolute bottom-6 right-20 md:right-56 z-20 flex items-center gap-3 text-ivory">
       <Button variant="ghost" size="icon" className="rounded-none text-ivory hover:bg-ivory/10 hover:text-gold-bright" aria-label="Previous carnival photo" title="Previous photo" onClick={() => move(-1)}><ChevronLeft /></Button>

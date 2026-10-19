@@ -309,13 +309,17 @@ footer a:focus-visible {
 .marquee-track { animation: marquee 70s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
-/* Homepage hero film: slow crossfade with a restrained drift */
-.hero-frame { opacity: 0; transform: scale(1.04); transition: opacity 2.2s ease, transform 9s ease-out; }
-.hero-frame.is-active { opacity: 1; transform: scale(1.1); }
+/* Homepage hero film: slow crossfade, no drift — each photograph keeps its own
+   proportions and is never scaled up. */
+.hero-slide { opacity: 0; transition: opacity 2.2s ease; }
+.hero-slide.is-active { opacity: 1; }
+/* A blurred continuation of the same photograph fills the frame around the
+   whole image, so nothing sits on a flat panel. */
+.hero-backdrop { filter: blur(26px) saturate(1.1) brightness(0.6); transform: scale(1.14); }
 @keyframes hero-progress { from { width: 0; } to { width: 100%; } }
 .hero-progress { animation: hero-progress 7s linear forwards; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-frame { transition: none; transform: none !important; }
+  .hero-slide { transition: none; }
   .hero-progress { animation: none; width: 100%; }
 }
 
