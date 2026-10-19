@@ -64,15 +64,16 @@ export function HeroFilm() {
           className="hero-backdrop absolute inset-0 h-full w-full object-cover"
         />
         {/* The entire photograph, at its own proportions, never scaled up. */}
-        <img
-          data-photo-src={photo.src}
-          src={loaded.has(index) || index === active ? photo.src : undefined}
-          alt=""
-          fetchPriority={index === active ? "high" : "low"}
-          decoding="async"
-          style={{ objectPosition: photo.height > photo.width ? "50% 0%" : "50% 4%" }}
-          className="hero-photo absolute inset-0 h-full w-full object-contain"
-        />
+        <div className="absolute inset-0 flex items-start justify-center pt-4 md:items-center md:pt-0">
+          <img
+            data-photo-src={photo.src}
+            src={loaded.has(index) || index === active ? photo.src : undefined}
+            alt=""
+            fetchPriority={index === active ? "high" : "low"}
+            decoding="async"
+            className="hero-photo block max-h-full max-w-full"
+          />
+        </div>
       </div>)}
     </div>
     <div className="absolute bottom-6 right-20 md:right-56 z-20 flex items-center gap-3 text-ivory">

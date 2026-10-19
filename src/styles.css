@@ -316,6 +316,12 @@ footer a:focus-visible {
 /* A blurred continuation of the same photograph fills the frame around the
    whole image, so nothing sits on a flat panel. */
 .hero-backdrop { filter: blur(26px) saturate(1.1) brightness(0.6); transform: scale(1.14); }
+/* Feather the photograph's own edges so it melts into the blurred continuation
+   instead of ending on a hard line. */
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 74%, transparent 100%);
+}
 @keyframes hero-progress { from { width: 0; } to { width: 100%; } }
 .hero-progress { animation: hero-progress 7s linear forwards; }
 @media (prefers-reduced-motion: reduce) {
