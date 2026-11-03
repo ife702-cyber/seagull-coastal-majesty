@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
+import { MEMBERSHIP_LABEL } from "@/content/membership";
 import { ArrowRight, Sparkles, Music, Crown, Flame } from "lucide-react";
 
 export const Route = createFileRoute("/carnival-experience")({
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/carnival-experience")({
 const pillars = [
   { icon: Sparkles, title: "The Theme", body: "Each carnival, Seagull interprets the year's official theme through a bold visual language. 2026 brings Rethinking Our Collective Destiny, a meditation on unity and imagination." },
   { icon: Crown, title: "The Costumes", body: "Months of design, feather-work, beading and tailoring in the Seagull studio. Every silhouette is drawn to move, catch light, and read from across the parade." },
-  { icon: Music, title: "The Choreography", body: "5,000+ performers rehearsed into a single, breathing formation. Sections rotate, solos ignite, and the whole band moves as one on the 12-kilometre route." },
+  { icon: Music, title: "The Choreography", body: `${MEMBERSHIP_LABEL} performers rehearsed into a single, breathing formation. Sections rotate, solos ignite, and the whole band moves as one on the 12-kilometre route.` },
   { icon: Flame, title: "The Road March", body: "December in Calabar. Africa's Biggest Street Party. Seagull takes the parade in crimson and gold, an unforgettable, cinematic procession." },
 ];
 

@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "For over 20 years, Seagull Band has led the Calabar Carnival. 5,000+ members, award-winning performances, and a cultural legacy reaching millions.",
+          `For over 20 years, Seagull Band has led the Calabar Carnival. ${MEMBERSHIP_LABEL} members, award-winning performances, and a cultural legacy reaching millions.`,
       },
       { property: "og:title", content: "Seagull Band: Africa's Biggest Street Party" },
       {

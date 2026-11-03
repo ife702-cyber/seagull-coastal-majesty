@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
 import { carnivalOriginals } from "@/assets/carnival-originals";
+import { MEMBERSHIP_LABEL } from "@/content/membership";
 const leader = img.gxGala;
 const portraits = [carnivalOriginals.dance, carnivalOriginals.greeting, carnivalOriginals.leadershipGroup];
 import { Quote } from "lucide-react";
@@ -42,7 +43,7 @@ function Leadership() {
                 <div className="eyebrow mt-1">Years leading</div>
               </div>
               <div>
-                <div className="font-display text-4xl text-crimson">5,000+</div>
+                <div className="font-display text-4xl text-crimson">{MEMBERSHIP_LABEL}</div>
                 <div className="eyebrow mt-1">Members</div>
               </div>
               <div>

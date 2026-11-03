@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { nextStepIndex } from "./step-deck";
+import { MEMBERSHIP_LABEL } from "@/content/membership";
 
 const steps = [
   {
@@ -49,7 +50,7 @@ const steps = [
   {
     n: "08",
     title: "Carnival Experience",
-    body: "Take the road with 5,000+ members on the biggest street party in Africa.",
+    body: `Take the road with ${MEMBERSHIP_LABEL} members on the biggest street party in Africa.`,
     href: "/carnival-experience",
     label: "See the experience",
   },
