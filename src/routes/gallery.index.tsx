@@ -3,6 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Play, X } from "lucide-react";
 import { biporalMedia } from "@/assets/biporal";
 import { dryRunVideos } from "@/assets/dry-run";
+import {
+  december2026DryRuns,
+  december2026DryRunImages,
+  december2026DryRunVideos,
+} from "@/assets/december-2026-dry-runs";
 import galleryAddition from "@/assets/seagull-gallery-addition.mp4.asset.json";
 import galleryAdditionPoster from "@/assets/seagull-gallery-addition-poster.jpg.asset.json";
 import { img } from "@/assets/images";
@@ -52,10 +57,12 @@ type Item = {
   width?: number;
   height?: number;
   original?: boolean;
+  /** Show the whole image in its tile (posters, result sheets) instead of cropping it. */
+  contain?: boolean;
 };
 
 type Section = {
-  group: "Carnival Calabar" | "First Carnival Dry Run" | "BIPORAL × Seagull Band" | "Seagull Moments";
+  group: "Carnival Calabar 2026" | "Carnival Calabar" | "First Carnival Dry Run" | "BIPORAL × Seagull Band" | "Seagull Moments";
   eyebrow: string;
   title: string;
   items: Item[];
@@ -154,8 +161,42 @@ const dryRunSection: Section = {
   items: dryRunVideos.map((v) => ({ type: "video", src: v.src, poster: v.poster, alt: v.caption, caption: v.caption, credit: "Video: Seagull Band, Carnival Calabar dry run", span: "row-span-2" })),
 };
 
-// Current dry run leads; BIPORAL (previous event) follows Carnival Calabar, before the archive.
-const sections: Section[] = [dryRunSection, ...baseSections.slice(0, 3), ...biporalSections, ...baseSections.slice(3)];
+// Captions are still to come, so items carry neutral alt text and no visible caption.
+const decCredit = "Carnival Calabar dry runs, December 2026";
+const december2026Section: Section = {
+  group: "Carnival Calabar 2026",
+  eyebrow: "Calabar · December 2026",
+  title: december2026DryRuns.title,
+  items: [
+    ...december2026DryRunVideos.map(
+      (v, i): Item => ({
+        type: "video",
+        src: v.src,
+        poster: v.poster,
+        alt: `${december2026DryRuns.title}, video ${i + 1}`,
+        caption: "",
+        credit: `Video: ${decCredit}`,
+        span: "row-span-2",
+      }),
+    ),
+    ...december2026DryRunImages.map(
+      (p, i): Item => ({
+        type: "image",
+        src: p.src,
+        width: p.width,
+        height: p.height,
+        alt: `${december2026DryRuns.title}, image ${i + 1}`,
+        caption: "",
+        credit: decCredit,
+        contain: true,
+        span: p.width > p.height * 1.1 ? "col-span-2 row-span-2" : "row-span-2",
+      }),
+    ),
+  ],
+};
+
+// Newest collection leads, then the first dry run; BIPORAL (previous event) follows Carnival Calabar, before the archive.
+const sections: Section[] = [december2026Section, dryRunSection, ...baseSections.slice(0, 3), ...biporalSections, ...baseSections.slice(3)];
 const allItems = sections.flatMap((section) => section.items);
 
 // Third-party procession films hosted on YouTube. Not produced by Seagull Band.
@@ -245,8 +286,8 @@ function Gallery() {
               {section.items.map((item) => {
                 const itemIndex = allItems.indexOf(item);
                 return (
-                  <Button key={itemIndex} variant="ghost" onClick={() => openAt(itemIndex)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.caption}`} className={`group relative h-auto overflow-hidden rounded-sm p-0 focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 ${item.original ? "aspect-[1600/1068]" : item.span}`}>
-                    <img src={item.type === "video" ? item.poster : item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" className={`h-full w-full ${item.original ? "object-contain" : "object-cover"} transition duration-700 group-hover:scale-[1.02]`} />
+                  <Button key={itemIndex} variant="ghost" onClick={() => openAt(itemIndex)} aria-label={`Open ${item.type === "video" ? "video" : "photo"}: ${item.caption || item.alt}`} className={`group relative h-auto overflow-hidden rounded-sm p-0 focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 ${item.original ? "aspect-[1600/1068]" : item.span}`}>
+                    <img src={item.type === "video" ? item.poster : item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" className={`h-full w-full ${item.original || item.contain ? "object-contain" : "object-cover"} ${item.contain ? "bg-muted" : ""} transition duration-700 group-hover:scale-[1.02]`} />
                     <span className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80 md:opacity-0 md:transition md:group-hover:opacity-100 md:group-focus-visible:opacity-100" />
                     {item.type === "video" && <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-crimson"><Play className="h-4 w-4 fill-current" /></span>}
                     <span className="absolute inset-x-0 bottom-0 p-3 text-left text-xs leading-snug text-ivory md:translate-y-2 md:opacity-0 md:transition md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">{item.caption}</span>
@@ -296,7 +337,7 @@ function Gallery() {
           <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); step(1); }} aria-label="Next" className="absolute right-2 top-1/2 z-10 h-12 w-12 -translate-y-1/2 rounded-full border border-ivory/40 bg-crimson/60 text-ivory hover:bg-ivory hover:text-crimson md:right-6"><ChevronRight /></Button>
           {allItems[open].type === "video" ? <QualityVideo key={open} src={allItems[open].src} poster={allItems[open].poster} controls playsInline preload="metadata" wrapperClassName="relative max-w-full" className="max-h-[74vh] max-w-full object-contain" onClick={(event) => event.stopPropagation()} /> : <img key={open} src={allItems[open].src} alt={allItems[open].alt} decoding="async" draggable={false} className="max-h-[74vh] max-w-full select-none object-contain" onClick={(event) => event.stopPropagation()} />}
           {allItems[open].type === "image" && [seq[(pos + 1) % total], seq[(pos - 1 + total) % total]].map((k) => <link key={k} rel="preload" as="image" href={allItems[k].src} />)}
-          <div className="mt-5 max-w-2xl px-10 text-center text-ivory" onClick={(event) => event.stopPropagation()}><p>{allItems[open].caption}</p><p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-ivory/75">{allItems[open].credit} · {pos + 1} / {total}</p></div>
+          <div className="mt-5 max-w-2xl px-10 text-center text-ivory" onClick={(event) => event.stopPropagation()}>{allItems[open].caption && <p className="mb-2">{allItems[open].caption}</p>}<p className=" text-[10px] uppercase tracking-[0.2em] text-ivory/75">{allItems[open].credit} · {pos + 1} / {total}</p></div>
         </div>
       )}
     </PageShell>
