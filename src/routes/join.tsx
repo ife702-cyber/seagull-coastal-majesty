@@ -7,6 +7,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { startMembershipCheckout, getPaymentStatus } from "@/lib/payments.functions";
 
 import { MembershipJourney } from "@/components/site/MembershipJourney";
+import { MEMBERSHIP_LABEL } from "@/content/membership";
 import {
   registrationSchema,
   genders,
@@ -287,7 +288,7 @@ function Membership() {
         <div className="mx-auto max-w-7xl px-6 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs tracking-widest uppercase text-foreground/75">
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Secure Paystack Checkout</span>
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Flutterwave Verified</span>
-          <span className="inline-flex items-center gap-2"><Music2 className="h-4 w-4 text-carnival" /> 5,000+ Members Strong</span>
+          <span className="inline-flex items-center gap-2"><Music2 className="h-4 w-4 text-carnival" /> {MEMBERSHIP_LABEL} Members Strong</span>
         </div>
       </div>
 

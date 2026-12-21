@@ -13,6 +13,7 @@ import contact from "@/routes/contact.tsx?raw";
 import biporal from "@/routes/stories.biporal-banana-island.tsx?raw";
 import vote from "@/routes/vote.tsx?raw";
 import officialVoting from "@/content/voting.ts?raw";
+import membership from "@/content/membership.ts?raw";
 import home from "@/routes/index.tsx?raw";
 import articles from "@/content/articles.ts?raw";
 import press from "@/content/pressNews.ts?raw";
@@ -32,6 +33,7 @@ const sources: [string, string][] = [
   ["Contact", contact],
   ["Vote Seagull", vote],
   ["Official Seagull voting destination", officialVoting],
+  ["Verified membership figure (MEMBERSHIP_LABEL)", membership],
   ["News articles", articles],
   ["Press coverage", press],
 ];

@@ -23,7 +23,7 @@
 - [x] Inspect every public image page and verify desktop/mobile slider, story and Gallery.
 
 ## Safe content corrections
-- [x] Standardise verified membership references to 500+.
+- [x] Standardise verified membership references to 5,000+ (shared `MEMBERSHIP_LABEL` constant).
 - [x] Hide unconfirmed sponsor/partner claims while preserving records and sponsorship opportunities.
 - [x] Verify affected pages and report remaining unverified claims without changing payments or other facts.
 

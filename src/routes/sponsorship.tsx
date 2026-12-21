@@ -6,6 +6,7 @@ import { submitSponsorshipInquiry } from "@/lib/sponsorship.functions";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { ProposalDialog } from "@/components/site/ProposalDialog";
 import { img } from "@/assets/images";
+import { MEMBERSHIP_LABEL } from "@/content/membership";
 
 import {
   Users,
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/sponsorship")({
 });
 
 const whyPillars = [
-  { icon: Users, title: "Audience Reach", body: "5,000+ performers on the parade, 2M+ live spectators and an engaged diaspora audience across three continents." },
+  { icon: Users, title: "Audience Reach", body: `${MEMBERSHIP_LABEL} performers on the parade, 2M+ live spectators and an engaged diaspora audience across three continents.` },
   { icon: Tv, title: "Media Exposure", body: "National broadcast, tier-1 press coverage and premium digital storytelling reaching an estimated 40M viewers annually." },
   { icon: Plane, title: "Tourism Impact", body: "A cornerstone of Cross River State's cultural tourism economy, driving flights, hospitality and hospitality spend." },
   { icon: HeartHandshake, title: "Community Development", body: "Year-round employment for hundreds of artisans, dancers and youth across our academies and studios." },
@@ -50,7 +51,7 @@ const whyPillars = [
 const stats = [
   { top: "2M+", label: "Live parade audience" },
   { top: "40M", label: "Broadcast & digital reach" },
-  { top: "5,000+", label: "Performers & artisans" },
+  { top: MEMBERSHIP_LABEL, label: "Performers & artisans" },
   { top: "20+ yrs", label: "Of cultural legacy" },
 ];
 
