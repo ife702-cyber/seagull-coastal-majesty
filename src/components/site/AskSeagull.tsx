@@ -9,6 +9,7 @@ import { Shimmer } from "@/components/ai-elements/shimmer";
 import { SeagullMark } from "@/components/site/Logo";
 
 const KEY = "seagull-assistant-conversation";
+const TOKEN_KEY = "seagull-assistant-access-token";
 const SUGGESTIONS = [
   "When was Seagull Band founded?",
   "Who leads Seagull Band?",
@@ -20,10 +21,33 @@ function newId() {
   return crypto.randomUUID();
 }
 
+function newToken() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function prepareConversation(id: string, token: string) {
+  const registered = await fetch("/api/assistant/conversation", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId: id, conversationToken: token }),
+  });
+  if (registered.status === 409) return null;
+  if (!registered.ok) throw new Error("Could not prepare the conversation.");
+  const response = await fetch(`/api/assistant?id=${encodeURIComponent(id)}`, {
+    headers: { "X-Seagull-Conversation-Token": token },
+  });
+  if (!response.ok) throw new Error("Could not load the conversation.");
+  const data = (await response.json()) as { messages?: UIMessage[] };
+  return data.messages ?? [];
+}
+
 export function AskSeagull() {
   const [open, setOpen] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
+  const [conversationToken, setConversationToken] = useState<string | null>(null);
   const [initial, setInitial] = useState<UIMessage[] | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   // On short screens the homepage buttons reach the bottom edge, so the
   // assistant tab stays out of their way until the visitor scrolls past them.
   const [outOfTheWay, setOutOfTheWay] = useState(false);
@@ -41,23 +65,48 @@ export function AskSeagull() {
 
   useEffect(() => {
     if (!open || conversationId) return;
-    let id = localStorage.getItem(KEY);
-    if (!id) {
-      id = newId();
+    let cancelled = false;
+    setLoadError(null);
+    void (async () => {
+      let id = localStorage.getItem(KEY) ?? newId();
+      let token = localStorage.getItem(TOKEN_KEY) ?? newToken();
+      let messages = await prepareConversation(id, token);
+      if (messages === null) {
+        id = newId();
+        token = newToken();
+        messages = await prepareConversation(id, token);
+      }
+      if (messages === null) throw new Error("Could not create a private conversation.");
       localStorage.setItem(KEY, id);
-    }
-    setConversationId(id);
-    fetch(`/api/assistant?id=${id}`)
-      .then((r) => (r.ok ? r.json() : { messages: [] }))
-      .then((d) => setInitial(d.messages ?? []))
-      .catch(() => setInitial([]));
+      localStorage.setItem(TOKEN_KEY, token);
+      if (!cancelled) {
+        setInitial(messages);
+        setConversationId(id);
+        setConversationToken(token);
+      }
+    })().catch((error: unknown) => {
+      if (!cancelled) setLoadError(error instanceof Error ? error.message : "Could not load the conversation.");
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [open, conversationId]);
 
-  const reset = () => {
+  const reset = async () => {
+    setLoadError(null);
     const id = newId();
-    localStorage.setItem(KEY, id);
-    setInitial([]);
-    setConversationId(id);
+    const token = newToken();
+    try {
+      const messages = await prepareConversation(id, token);
+      if (messages === null) throw new Error("Could not create a private conversation.");
+      localStorage.setItem(KEY, id);
+      localStorage.setItem(TOKEN_KEY, token);
+      setInitial([]);
+      setConversationId(id);
+      setConversationToken(token);
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Could not start a new conversation.");
+    }
   };
 
   return (
@@ -90,8 +139,15 @@ export function AskSeagull() {
               <RotateCcw className="size-4" />
             </button>
           </header>
-          {conversationId && initial ? (
-            <ChatWindow key={conversationId} conversationId={conversationId} initial={initial} />
+          {conversationId && conversationToken && initial ? (
+            <ChatWindow
+              key={conversationId}
+              conversationId={conversationId}
+              conversationToken={conversationToken}
+              initial={initial}
+            />
+          ) : loadError ? (
+            <p className="flex flex-1 items-center justify-center px-6 text-center text-sm text-destructive">{loadError}</p>
           ) : (
             <div className="flex flex-1 items-center justify-center"><Shimmer>Loading…</Shimmer></div>
           )}
@@ -101,13 +157,13 @@ export function AskSeagull() {
   );
 }
 
-function ChatWindow({ conversationId, initial }: { conversationId: string; initial: UIMessage[] }) {
+function ChatWindow({ conversationId, conversationToken, initial }: { conversationId: string; conversationToken: string; initial: UIMessage[] }) {
   const [error, setError] = useState<string | null>(null);
   const [text, setText] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const transport = useMemo(
-    () => new DefaultChatTransport({ api: "/api/assistant", body: { conversationId } }),
-    [conversationId],
+    () => new DefaultChatTransport({ api: "/api/assistant", body: { conversationId, conversationToken } }),
+    [conversationId, conversationToken],
   );
   const { messages, sendMessage, status, stop } = useChat({
     id: conversationId,

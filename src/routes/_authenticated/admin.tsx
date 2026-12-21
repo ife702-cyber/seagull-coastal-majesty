@@ -7,6 +7,7 @@ import { Download, Loader2, LogOut, Search, Users } from "lucide-react";
 import { ContentManager } from "@/components/admin/ContentManager";
 import { SettingsManager } from "@/components/admin/SettingsManager";
 import { NotifyList } from "@/components/admin/NotifyList";
+import { safeCsvCell } from "@/lib/csv";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -68,9 +69,8 @@ const columns: { key: keyof Registration; label: string }[] = [
 ];
 
 function toCsv(rows: Registration[]) {
-  const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const head = columns.map((c) => esc(c.label)).join(",");
-  const body = rows.map((r) => columns.map((c) => esc(r[c.key])).join(",")).join("\n");
+  const head = columns.map((c) => safeCsvCell(c.label)).join(",");
+  const body = rows.map((r) => columns.map((c) => safeCsvCell(r[c.key])).join(",")).join("\n");
   return `${head}\n${body}`;
 }
 

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Download, Loader2, Mail } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { safeCsvCell } from "@/lib/csv";
 
 type Signup = { id: string; email: string; full_name: string | null; created_at: string };
 
@@ -21,10 +22,9 @@ export function NotifyList() {
   const rows = data ?? [];
 
   function exportCsv() {
-    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const csv = [
-      ["Name", "Email", "Joined"].map(esc).join(","),
-      ...rows.map((r) => [r.full_name, r.email, r.created_at].map(esc).join(",")),
+      ["Name", "Email", "Joined"].map(safeCsvCell).join(","),
+      ...rows.map((r) => [r.full_name, r.email, r.created_at].map(safeCsvCell).join(",")),
     ].join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     const a = document.createElement("a");

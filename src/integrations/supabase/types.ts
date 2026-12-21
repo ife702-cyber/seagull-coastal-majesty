@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      assistant_conversations: {
+        Row: {
+          access_token_hash: string
+          conversation_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token_hash: string
+          conversation_id: string
+          created_at?: string
+        }
+        Update: {
+          access_token_hash?: string
+          conversation_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       assistant_messages: {
         Row: {
           conversation_id: string

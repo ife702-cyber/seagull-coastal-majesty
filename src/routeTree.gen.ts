@@ -40,6 +40,7 @@ import { Route as NewsSlugRouteImport } from './routes/news.$slug'
 import { Route as StoriesBiporalBananaIslandRouteImport } from './routes/stories.biporal-banana-island'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as ApiAssistantConversationRouteImport } from './routes/api/assistant.conversation'
 import { Route as ApiPublicWebhooksFlutterwaveRouteImport } from './routes/api/public/webhooks/flutterwave'
 import { Route as ApiPublicWebhooksPaystackRouteImport } from './routes/api/public/webhooks/paystack'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -205,6 +206,12 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiAssistantConversationRoute =
+  ApiAssistantConversationRouteImport.update({
+    id: '/conversation',
+    path: '/conversation',
+    getParentRoute: () => ApiAssistantRoute,
+  } as any)
 const ApiPublicWebhooksFlutterwaveRoute =
   ApiPublicWebhooksFlutterwaveRouteImport.update({
     id: '/api/public/webhooks/flutterwave',
@@ -255,7 +262,7 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/api/assistant': typeof ApiAssistantRoute
+  '/api/assistant': typeof ApiAssistantRouteWithChildren
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/gallery/biporal-banana-island': typeof GalleryBiporalBananaIslandRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByFullPath {
   '/news/': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/assistant/conversation': typeof ApiAssistantConversationRoute
   '/api/public/webhooks/flutterwave': typeof ApiPublicWebhooksFlutterwaveRoute
   '/api/public/webhooks/paystack': typeof ApiPublicWebhooksPaystackRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -291,7 +299,7 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin': typeof AuthenticatedAdminRoute
-  '/api/assistant': typeof ApiAssistantRoute
+  '/api/assistant': typeof ApiAssistantRouteWithChildren
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/gallery/biporal-banana-island': typeof GalleryBiporalBananaIslandRoute
@@ -301,6 +309,7 @@ export interface FileRoutesByTo {
   '/news': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/assistant/conversation': typeof ApiAssistantConversationRoute
   '/api/public/webhooks/flutterwave': typeof ApiPublicWebhooksFlutterwaveRoute
   '/api/public/webhooks/paystack': typeof ApiPublicWebhooksPaystackRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -330,7 +339,7 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
-  '/api/assistant': typeof ApiAssistantRoute
+  '/api/assistant': typeof ApiAssistantRouteWithChildren
   '/beyond/gull-nest': typeof BeyondGullNestRoute
   '/beyond/touring-exhibition': typeof BeyondTouringExhibitionRoute
   '/gallery/biporal-banana-island': typeof GalleryBiporalBananaIslandRoute
@@ -340,6 +349,7 @@ export interface FileRoutesById {
   '/news/': typeof NewsIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/api/assistant/conversation': typeof ApiAssistantConversationRoute
   '/api/public/webhooks/flutterwave': typeof ApiPublicWebhooksFlutterwaveRoute
   '/api/public/webhooks/paystack': typeof ApiPublicWebhooksPaystackRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/news/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/assistant/conversation'
     | '/api/public/webhooks/flutterwave'
     | '/api/public/webhooks/paystack'
     | '/lovable/email/auth/preview'
@@ -415,6 +426,7 @@ export interface FileRouteTypes {
     | '/news'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/assistant/conversation'
     | '/api/public/webhooks/flutterwave'
     | '/api/public/webhooks/paystack'
     | '/lovable/email/auth/preview'
@@ -453,6 +465,7 @@ export interface FileRouteTypes {
     | '/news/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/api/assistant/conversation'
     | '/api/public/webhooks/flutterwave'
     | '/api/public/webhooks/paystack'
     | '/lovable/email/auth/preview'
@@ -481,7 +494,7 @@ export interface RootRouteChildren {
   VoteRoute: typeof VoteRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
-  ApiAssistantRoute: typeof ApiAssistantRoute
+  ApiAssistantRoute: typeof ApiAssistantRouteWithChildren
   BeyondGullNestRoute: typeof BeyondGullNestRoute
   BeyondTouringExhibitionRoute: typeof BeyondTouringExhibitionRoute
   NewsSlugRoute: typeof NewsSlugRoute
@@ -715,6 +728,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/assistant/conversation': {
+      id: '/api/assistant/conversation'
+      path: '/conversation'
+      fullPath: '/api/assistant/conversation'
+      preLoaderRoute: typeof ApiAssistantConversationRouteImport
+      parentRoute: typeof ApiAssistantRoute
+    }
     '/api/public/webhooks/flutterwave': {
       id: '/api/public/webhooks/flutterwave'
       path: '/api/public/webhooks/flutterwave'
@@ -777,6 +797,18 @@ const GalleryRouteChildren: GalleryRouteChildren = {
 const GalleryRouteWithChildren =
   GalleryRoute._addFileChildren(GalleryRouteChildren)
 
+interface ApiAssistantRouteChildren {
+  ApiAssistantConversationRoute: typeof ApiAssistantConversationRoute
+}
+
+const ApiAssistantRouteChildren: ApiAssistantRouteChildren = {
+  ApiAssistantConversationRoute: ApiAssistantConversationRoute,
+}
+
+const ApiAssistantRouteWithChildren = ApiAssistantRoute._addFileChildren(
+  ApiAssistantRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -799,7 +831,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
-  ApiAssistantRoute: ApiAssistantRoute,
+  ApiAssistantRoute: ApiAssistantRouteWithChildren,
   BeyondGullNestRoute: BeyondGullNestRoute,
   BeyondTouringExhibitionRoute: BeyondTouringExhibitionRoute,
   NewsSlugRoute: NewsSlugRoute,
