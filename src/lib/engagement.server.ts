@@ -184,38 +184,3 @@ export async function submitContactImpl(data: ContactMessageInput) {
 
   return { id: row.id };
 }
-
-/**
- * Confirms a paid registration by email. Safe to call from every payment
- * confirmation path: it only sends once per registration.
- */
-export async function sendRegistrationConfirmation(
-  registrationId: string,
-  payment?: { reference?: string | null; amount_usd?: number | null },
-) {
-  const { data: reg } = await supabaseAdmin
-    .from("registrations")
-    .select("id, full_name, email, tier, confirmation_email_status")
-    .eq("id", registrationId)
-    .maybeSingle();
-
-  if (!reg || reg.confirmation_email_status === "sent") return;
-
-  const status = await trySend(
-    "registration-confirmation",
-    reg.email,
-    {
-      name: reg.full_name,
-      tier: reg.tier || "Membership",
-      amount: payment?.amount_usd ? `$${payment.amount_usd}` : "",
-      reference: payment?.reference || "",
-    },
-    `registration-confirmation-${reg.id}`,
-    TEAM_EMAIL,
-  );
-
-  await supabaseAdmin
-    .from("registrations")
-    .update({ confirmation_email_status: status })
-    .eq("id", reg.id);
-}

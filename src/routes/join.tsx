@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { img } from "@/assets/images";
-import { Check, Sparkles, Shirt, ChevronDown, Quote, ShieldCheck, Music2, Calendar, Clock, Loader2 } from "lucide-react";
+import { Check, Sparkles, Shirt, ChevronDown, Quote, Music2, Calendar, Clock, Loader2 } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
-import { startMembershipCheckout, getPaymentStatus } from "@/lib/payments.functions";
+import { submitMembershipRegistration } from "@/lib/membership-registration.functions";
+import { prepareRegistrationSubmission } from "@/lib/membership-registration";
 
 import { MembershipJourney } from "@/components/site/MembershipJourney";
 import { MEMBERSHIP_LABEL } from "@/content/membership";
@@ -22,9 +24,9 @@ export const Route = createFileRoute("/join")({
     meta: [
       { property: "og:url", content: "https://seagullband.org/join" },
       { title: "Registration, Join Seagull Band 2026" },
-      { name: "description", content: "Register for Seagull Band 2026. Choose Souvenir Membership ($100) or Standard Membership ($50), with live Naira pricing, and complete your registration online." },
+      { name: "description", content: "Explore Seagull Band membership categories and complete the 2026 registration form online." },
       { property: "og:title", content: "Registration: Seagull Band 2026" },
-      { property: "og:description", content: "Souvenir and Standard membership options with live Naira pricing and online registration." },
+      { property: "og:description", content: "Explore Seagull Band membership categories and complete the 2026 registration form online." },
       { property: "og:image", content: img.g1 },
       { name: "twitter:image", content: img.g1 },
       { name: "twitter:card", content: "summary_large_image" },
@@ -56,7 +58,6 @@ const plans: {
   name: string;
   tag: string;
   icon: typeof Sparkles;
-  usd: number;
   image: string;
   body: string;
   perks: string[];
@@ -66,7 +67,6 @@ const plans: {
     name: "Souvenir Membership",
     tag: "Keep your costume",
     icon: Sparkles,
-    usd: 100,
     image: img.g1,
     body: "Participants receive a carnival costume and are allowed to keep it as a souvenir after the event.",
     perks: [
@@ -81,7 +81,6 @@ const plans: {
     name: "Standard Membership",
     tag: "Costume returned after carnival",
     icon: Shirt,
-    usd: 50,
     image: img.g4,
     body: "Participants receive a carnival costume for use during the event. The costume is to be returned after Carnival.",
     perks: [
@@ -104,10 +103,6 @@ const sections = [
 
 const faqs = [
   {
-    q: "How is my payment secured?",
-    a: "All payments are processed through Paystack or Flutterwave over TLS. Seagull Band never sees or stores your card details, and every transaction returns a receipt to your email.",
-  },
-  {
     q: "What is the difference between Souvenir and Standard membership?",
     a: "Souvenir members keep their costume after the event. Standard members wear the costume for Carnival and return it afterwards.",
   },
@@ -119,48 +114,7 @@ const faqs = [
     q: "What if my costume size changes?",
     a: "Fittings happen at the Mass Camp. Minor adjustments are made on-site by the studio at no extra cost.",
   },
-  {
-    q: "Can I get a refund?",
-    a: "Registration fees are refundable up to 30 days before the grand parade, less a small processing fee. After that, membership converts to a credit toward the following season.",
-  },
 ];
-
-
-
-
-const FALLBACK_RATE = 1550;
-
-function useUsdToNgn() {
-  const [rate, setRate] = useState<number>(FALLBACK_RATE);
-  const [live, setLive] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD");
-        const data = await res.json();
-        const ngn = data?.rates?.NGN;
-        if (!cancelled && typeof ngn === "number" && ngn > 0) {
-          setRate(ngn);
-          setLive(true);
-        }
-      } catch {
-        /* keep fallback */
-      }
-    };
-    load();
-    const id = setInterval(load, 1000 * 60 * 60);
-    return () => {
-      cancelled = true;
-      clearInterval(id);
-    };
-  }, []);
-
-  return { rate, live };
-}
-
-const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 
 const emptyForm: RegistrationInput = {
   full_name: "",
@@ -183,7 +137,6 @@ const emptyForm: RegistrationInput = {
 function Membership() {
   const [plan, setPlan] = useState<PlanKey>("souvenir");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const { rate, live } = useUsdToNgn();
 
   const selected = useMemo(() => plans.find((p) => p.key === plan)!, [plan]);
 
@@ -194,10 +147,8 @@ function Membership() {
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [provider, setProvider] = useState<"paystack" | "flutterwave">("paystack");
-  const [payment, setPayment] = useState<{ status: string; amountNgn: number; tier: string | null } | null>(null);
-  const startCheckout = useServerFn(startMembershipCheckout);
-  const checkStatus = useServerFn(getPaymentStatus);
+  const submitRegistration = useServerFn(submitMembershipRegistration);
+  const registrationMutation = useMutation({ mutationFn: submitRegistration });
 
   const set = <K extends keyof RegistrationInput>(key: K, value: RegistrationInput[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -208,29 +159,6 @@ function Membership() {
       tier: plan === "souvenir" ? "Souvenir Membership" : "Standard Membership",
     }));
   }, [plan]);
-
-  // Returning from a provider checkout: verify and show the outcome.
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const reference = params.get("reference") || params.get("tx_ref");
-    if (!reference) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await checkStatus({ data: { reference } });
-        if (!cancelled) {
-          setPayment(res);
-          setDone(true);
-          document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      } catch {
-        /* ignore */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [checkStatus]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -250,25 +178,18 @@ function Membership() {
     setErrors({});
     setSaving(true);
     const d = parsed.data;
-    const notes = [section ? `Preferred section: ${section}` : "", d.notes || ""]
-      .filter(Boolean)
-      .join(" | ");
+    const submission = prepareRegistrationSubmission(d, section);
     try {
-      const res = await startCheckout({
-        data: {
-          provider,
-          amount_usd: selected.usd as 100 | 50,
-          registration: { ...d, notes },
-        },
-      });
-      window.location.href = res.checkoutUrl;
+      await registrationMutation.mutateAsync({ data: submission });
+      setDone(true);
     } catch (err) {
-      setSaving(false);
       setServerError(
         err instanceof Error && err.message
           ? err.message
-          : "We couldn't start your payment. Please try again in a moment.",
+          : "We couldn't submit your registration. Please try again in a moment.",
       );
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -279,15 +200,13 @@ function Membership() {
       <PageHeader tone="palm"
         eyebrow="Registration 2026"
         title="Belong to the band."
-        intro="Two ways to walk with Seagull. Choose your membership, complete the registration form, and secure your place on the road."
+        intro="Two ways to walk with Seagull. Choose your membership, complete the registration form, and our membership desk will guide you through next steps."
         image={img.g1}
       />
 
       {/* Trust strip */}
       <div className="border-y border-border/60 bg-[color:var(--ivory-deep)]">
         <div className="mx-auto max-w-7xl px-6 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs tracking-widest uppercase text-foreground/75">
-          <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Secure Paystack Checkout</span>
-          <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-carnival" /> Flutterwave Verified</span>
           <span className="inline-flex items-center gap-2"><Music2 className="h-4 w-4 text-carnival" /> {MEMBERSHIP_LABEL} Members Strong</span>
         </div>
       </div>
@@ -300,10 +219,6 @@ function Membership() {
         <div className="max-w-2xl">
           <div className="eyebrow">Membership options</div>
           <h2 className="mt-3 font-display text-4xl md:text-5xl text-crimson leading-tight">Choose your membership.</h2>
-          <p className="mt-4 text-foreground/70">
-            Prices are set in US dollars. Naira equivalents update automatically with the current exchange rate
-            {live ? "" : " (indicative)"}.
-          </p>
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -329,8 +244,6 @@ function Membership() {
                   </div>
                 </div>
                 <div className="p-6 bg-ivory">
-                  <div className="font-display text-4xl text-crimson">${p.usd}</div>
-                  <div className="mt-1 text-sm text-carnival">{naira(p.usd * rate)}</div>
                   <p className="mt-4 text-sm text-foreground/75 leading-relaxed">{p.body}</p>
                   <ul className="mt-5 space-y-1.5">
                     {p.perks.map((k) => (
@@ -354,7 +267,7 @@ function Membership() {
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="eyebrow !text-gold">Registration</div>
-            <h2 className="mt-3 font-display text-4xl md:text-5xl text-ivory leading-tight">Reserve your place for 2026.</h2>
+            <h2 className="mt-3 font-display text-4xl md:text-5xl text-ivory leading-tight">Register for the 2026 season.</h2>
             <p className="mt-4 text-ivory/80 max-w-xl">
               You&apos;re registering for <span className="text-gold">{selected.name}</span>. Complete the form to secure your costume and section.
             </p>
@@ -365,22 +278,14 @@ function Membership() {
                   <Check className="h-6 w-6" />
                 </div>
                 <h3 className="mt-6 font-display text-3xl md:text-4xl text-ivory">
-                  {payment?.status === "paid"
-                    ? "Payment confirmed"
-                    : payment && payment.status !== "unknown"
-                      ? "Payment pending"
-                      : "Registration received"}
+                  Registration received
                 </h3>
                 <p className="mt-4 text-ivory/80 max-w-lg mx-auto">
-                  {payment?.status === "paid"
-                    ? `Thank you. Your ${payment.tier ?? "membership"} payment of ${naira(payment.amountNgn)} has been received. Our membership desk will contact you with rehearsal dates and costume details.`
-                    : payment && payment.status !== "unknown"
-                      ? "We have your registration, but we have not received a confirmed payment yet. If you were charged, it will confirm shortly and our membership desk will follow up."
-                      : "Thank you for registering with Seagull Band. Our membership desk will contact you with next steps, rehearsal dates and costume details."}
+                  Thank you for registering with Seagull Band. Our membership desk will contact you with next steps, rehearsal dates and costume details.
                 </p>
 
                 <button
-                  onClick={() => { setDone(false); setPayment(null); }}
+                  onClick={() => setDone(false)}
                   className="mt-8 inline-flex items-center gap-2 border border-ivory/40 px-6 py-3 text-sm tracking-widest uppercase text-ivory hover:bg-gold hover:text-crimson hover:border-gold transition"
                 >
                   Register another person
@@ -458,7 +363,7 @@ function Membership() {
               <Field label="Membership type" required>
                 <select aria-label="Membership type" value={plan} onChange={(e) => setPlan(e.target.value as PlanKey)} className="input">
                   {plans.map((p) => (
-                    <option key={p.key} value={p.key}>{`${p.name} ($${p.usd})`}</option>
+                    <option key={p.key} value={p.key}>{p.name}</option>
                   ))}
                 </select>
               </Field>
@@ -477,32 +382,6 @@ function Membership() {
 
               {serverError && <p className="md:col-span-2 text-sm text-gold">{serverError}</p>}
 
-              <div className="md:col-span-2 mt-4">
-                <div className="eyebrow !text-gold">Pay with</div>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {(["paystack", "flutterwave"] as const).map((p) => (
-                    <button
-                      key={p}
-                      type="button"
-                      onClick={() => setProvider(p)}
-                      aria-pressed={provider === p}
-                      className={`rounded-sm border px-5 py-4 text-left text-sm transition ${
-                        provider === p
-                          ? "border-gold bg-ivory/[0.12] text-ivory"
-                          : "border-ivory/25 text-ivory/70 hover:border-gold/60"
-                      }`}
-                    >
-                      <span className="block tracking-widest uppercase text-xs text-gold">
-                        {p === "paystack" ? "Paystack" : "Flutterwave"}
-                      </span>
-                      <span className="mt-1 block text-ivory/70 text-xs">
-                        {p === "paystack" ? "Card, bank transfer, USSD" : "Card, bank, mobile money"}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div className="md:col-span-2 mt-2 grid gap-3 sm:grid-cols-2">
                 <button
                   type="submit"
@@ -510,11 +389,11 @@ function Membership() {
                   className="group inline-flex items-center justify-center gap-3 bg-gold text-crimson px-6 py-4 text-sm tracking-widest uppercase font-medium hover:bg-ivory transition disabled:opacity-60"
                 >
                   {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {saving ? "Redirecting to checkout" : `Register and pay ${naira(selected.usd * rate)}`}
+                  {saving ? "Submitting registration" : "Submit registration"}
                 </button>
               </div>
               <p className="md:col-span-2 text-[11px] text-ivory/80">
-                You will be redirected to a secure {provider === "paystack" ? "Paystack" : "Flutterwave"} checkout. Seagull Band never sees your card details.
+                Our membership desk will contact you about the next steps for your registration.
               </p>
 
             </form>
@@ -556,17 +435,6 @@ function Membership() {
                   <div className="font-display text-3xl text-ivory">{selected.name}</div>
                   <div className="text-xs tracking-widest uppercase text-ivory/80">{selected.tag}</div>
                 </div>
-              </div>
-
-              <div className="mt-8 flex items-baseline justify-between border-b border-ivory/20 pb-4">
-                <span className="text-ivory/70 text-sm">Membership fee</span>
-                <div className="text-right">
-                  <div className="font-display text-3xl text-gold">${selected.usd}</div>
-                  <div className="mt-1 text-xs text-ivory/70">{naira(selected.usd * rate)}</div>
-                </div>
-              </div>
-              <div className="mt-2 text-xs text-ivory/80">
-                Naira equivalent at {naira(rate)} per $1{live ? ", updated live" : ", indicative rate"}.
               </div>
 
               <ul className="mt-6 space-y-3">
@@ -633,7 +501,7 @@ function Membership() {
             Register now, join us on the parade.
           </h2>
           <p className="mt-6 max-w-xl mx-auto text-ivory/85">
-            Complete registration in under three minutes and pay securely with Paystack or Flutterwave.
+            Complete the registration form and our membership desk will contact you about the next steps.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
